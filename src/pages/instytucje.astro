@@ -1,0 +1,468 @@
+---
+import Formularz from '../components/Formularz.astro';
+import Kroki from '../components/Kroki.astro';
+import Mapa from '../components/Mapa.astro';
+import Zgoda from '../components/Zgoda.astro';
+import ZnakMiejsca from '../components/ZnakMiejsca.astro';
+import Strona from '../layouts/Strona.astro';
+import { ETAPY } from '../data/etapy';
+---
+
+<Strona
+  tytul="Wzajemnia u Ciebie: dla bibliotek i domów kultury | Wzajemnia"
+  opis="Pomożemy Waszej bibliotece albo domowi kultury otworzyć grupy wzajemnego wsparcia, krok po kroku i bez psychologa w zespole."
+>
+  <section class="s-lil">
+    <div class="wrap grid-fit gap-48 items-center pt-56 pb-64" style="--min: 420px">
+      <div class="stack gap-20">
+        <p class="fs-15" style="font-weight: 700">
+          <a href="/">Strona główna</a> / Dla instytucji
+        </p>
+        <h1 class="h-xl">Wzajemnia u Ciebie</h1>
+        <p class="fs-20">
+          Wasza biblioteka albo dom kultury może stać się miejscem, do którego przychodzi się także po relacje i wsparcie. Pomożemy Wam to zrobić, krok po
+          kroku.
+        </p>
+        <p>Nie potrzebujesz psychologa w zespole. Model jest pomyślany dla osób animatorskich bez przygotowania psychologicznego.</p>
+        <div class="cluster gap-12">
+          <a class="btn b-braz" href="#kontakt-inst">
+            Umów rozmowę
+          </a>
+          <a class="btn b-obrys" href="#sciezka">
+            Zobacz drogę wdrożenia
+          </a>
+        </div>
+      </div>
+      <div class="mw-460" style="position: relative; justify-self: center; width: 100%">
+        <div class="ph bg-bez" style="aspect-ratio: 1 / 1; border-radius: 50%">
+          Zdjęcie: zespół biblioteki w kręgu, bez twarzy osób z grup
+        </div>
+        <div style="position: absolute; right: -24px; bottom: -24px">
+          <ZnakMiejsca />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dlaczego">
+    <div class="wrap pt-88 pb-40">
+      <div class="card k-ciem stack r-40 gap-32" style="padding: clamp(32px, 5vw, 64px)">
+        <div class="stack gap-14 mw-760">
+          <p class="eyebrow c-lila">Dlaczego Wzajemnia</p>
+          <h2 id="dlaczego" style="font-size: clamp(34px, 4vw, 52px)">
+            Od kryzysu do wspólnoty
+          </h2>
+          <p class="fs-20">
+            Samotność i kryzysy psychiczne dotyczą coraz większej części ludzi wokół Waszej instytucji. Łatwiej stawić im czoła we wspólnocie.
+          </p>
+        </div>
+        <div class="grid-fit gap-32 items-start" style="--min: 260px">
+          <div class="stack gap-10">
+            <p class="eyebrow c-bez-ciemny">Wyzwanie</p>
+            <p class="disp c-lila" style="font-size: clamp(26px, 2.8vw, 36px)">
+              multikryzys
+              <br />
+              osamotnienie
+              <br />
+              kryzysy psychiczne
+            </p>
+          </div>
+          <div class="stack gap-10">
+            <p class="eyebrow c-bez-ciemny">Odpowiedź</p>
+            <p class="disp c-zolty" style="font-size: clamp(26px, 2.8vw, 36px)">
+              łączenie
+              <br />
+              oddolność
+              <br />
+              wspólnota
+            </p>
+          </div>
+          <div class="stack gap-12" style="border-left: 3px solid var(--fiolet); padding-left: 24px">
+            <p class="fs-20" style="font-weight: 700">
+              Grupa daje ludziom regularny kontakt z osobami, które rozumieją, bo same przez to przechodzą. Instytucja daje jej miejsce i stałą porę.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="liczby" aria-labelledby="liczby-h">
+    <div class="wrap grid-fit pt-56 pb-72 items-center" style="--min: 480px; gap: 40px 64px">
+      <div class="flex gap-24 items-center wynik">
+        <div style="position: relative; width: 200px; height: 200px; flex-shrink: 0">
+          <svg viewBox="0 0 260 260" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <circle cx="130" cy="130" r="110" fill="none" stroke="var(--fiolet-jasny)" stroke-width="22" />
+            <circle
+              cx="130"
+              cy="130"
+              r="110"
+              fill="none"
+              stroke="var(--braz)"
+              stroke-width="22"
+              stroke-linecap="round"
+              stroke-dasharray="649 692"
+              transform="rotate(-90 130 130)"
+            />
+          </svg>
+          <span class="disp flex items-center fs-40 c-braz" style="position: absolute; inset: 0; justify-content: center">
+            93,9%
+          </span>
+        </div>
+        <div class="stack gap-10">
+          <h2 class="fs-26" id="liczby-h">
+            uczestniczek i uczestników czuje się mniej samotnie
+          </h2>
+          <p class="muted fs-16">ewaluacja zewnętrzna</p>
+        </div>
+      </div>
+      <figure class="card k-bez stack m-0 gap-14 r-32">
+        <blockquote class="disp m-0 fs-26" style="line-height: 1.25">
+          „[Jedno zdanie osoby animatorskiej z biblioteki pilotażu o tym, co grupa zmieniła w instytucji.]”
+        </blockquote>
+        <figcaption class="muted">[Imię], [biblioteka, miejscowość]</figcaption>
+      </figure>
+      <div class="grid-fit gap-24 pt-28" style="--min: 220px; grid-column: 1 / -1; border-top: 2px solid var(--fiolet-jasny)">
+        <div class="flex gap-14 items-center">
+          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
+            30
+          </span>
+          <span>grup wspieraliśmy od 2022 roku w Warszawie</span>
+        </div>
+        <div class="flex gap-14 items-center">
+          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
+            ok. 300
+          </span>
+          <span>osób w grupach, ze społeczności z 9 krajów</span>
+        </div>
+        <div class="flex gap-14 items-center">
+          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
+            20
+          </span>
+          <span>nowych grup w bibliotekach w 2026 roku</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sciezka" class="s-bez" aria-labelledby="sciezka-h">
+    <div class="wrap stack pt-88 pb-88 gap-32">
+      <div class="stack gap-12 mw-820">
+        <h2 class="h-lg" id="sciezka-h">
+          Droga wdrożenia: od decyzji do samodzielnej grupy
+        </h2>
+        <p class="fs-19">Siedem kropek, jak krzesła w kręgu. Kliknij, żeby zobaczyć, co się dzieje na każdym etapie i jak Wam pomożemy.</p>
+      </div>
+      <Kroki kroki={ETAPY.map((e, i) => ({ numer: i, nazwa: e.nazwa }))} class="etapy">
+        {ETAPY.map((e, i) => (
+          <div class="grid-fit" style="--min: 320px; gap: 24px 48px" data-panel={i} hidden={i !== 0}>
+            <div class="stack gap-16">
+              <p class="eyebrow c-fiolet">
+                Etap {i} z {ETAPY.length - 1}
+              </p>
+              <h3 class="tytul-etapu">{e.tytul}</h3>
+              <p class="fs-19">{e.opis}</p>
+            </div>
+            <div class="stack gap-16">
+              <div class="card k-lil r-20" style="padding: 20px 24px">
+                <strong>Po czym poznasz, że możesz iść dalej:</strong> {e.kamien}
+              </div>
+              <div class="stack gap-4">
+                <strong class="c-braz">Jak Wam pomożemy</strong>
+                <span>{e.pomoc}</span>
+              </div>
+              <p class="muted fs-16">W podręczniku: {e.rozdzial}</p>
+              <div class="cluster gap-12 mt-auto">
+                {i > 0 && (
+                  <button type="button" class="btn b-obrys" data-idz={i - 1}>
+                    Poprzedni
+                  </button>
+                )}
+                {i < ETAPY.length - 1 ? (
+                  <button type="button" class="btn b-fiolet" data-idz={i + 1}>
+                    Następny etap
+                  </button>
+                ) : (
+                  <a class="btn b-braz" href="#kontakt-inst">
+                    Porozmawiajmy
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </Kroki>
+    </div>
+  </section>
+  <section id="oferta" aria-labelledby="oferta-h">
+    <div class="wrap stack pt-88 pb-88 gap-32">
+      <h2 class="h-lg" id="oferta-h">
+        Co oferujemy
+      </h2>
+      <div class="grid-fit gap-24" style="--min: 320px">
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Warsztaty wdrożeniowe</h3>
+          <p>Dla zespołów instytucji: czym jest Wzajemnia, jak przygotować miejsce, jak towarzyszyć grupie i jak reagować w trudnych sytuacjach.</p>
+          <p class="muted fs-16">[Format: liczba godzin; u Was, na Jazdowie albo online] · [Koszt]</p>
+        </div>
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Wizyty studyjne na Jazdowie</h3>
+          <p>Przyjedźcie zobaczyć, jak działa Wzajemnia na co dzień: rozmowy z osobami animatorskimi i liderskimi, spacer po Osiedlu.</p>
+        </div>
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Superwizje dla zespołów</h3>
+          <p>Dla zespołów bibliotek i instytucji kultury, które już pracują z grupami. Prowadzimy je we dwójkę.</p>
+        </div>
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Konsultacje</h3>
+          <p>Rozmowa o Waszej sytuacji: od czego zacząć, jaką grupę wybrać, co zrobić, gdy na pierwsze spotkanie nikt nie przychodzi.</p>
+        </div>
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Podręcznik i poradnik</h3>
+          <p>
+            Bezpłatny podręcznik wdrożeniowy oraz poradnik facylitacji i moderacji.{' '}
+            <a class="bold" href="/wiedza#publikacje">
+              Pobierz
+            </a>
+          </p>
+        </div>
+        <div class="card k-bez stack r-32 gap-12">
+          <h3 class="fs-24">Sieć osób animatorskich</h3>
+          <p>Wymiana doświadczeń z osobami, które prowadzą Wzajemnie w innych miastach. [Forma: spotkania online, zjazdy]</p>
+        </div>
+      </div>
+      <div class="card k-fiol cluster r-32 items-center" style="gap: 20px 40px; padding: 36px 40px">
+        <div class="stack gap-6" style="flex: 1 1 420px">
+          <p class="eyebrow c-zolty">Najbliższy warsztat wdrożeniowy</p>
+          <p class="disp fs-30 c-bialy">[Data] · [Miejsce albo online]</p>
+          <p>Zapisy do [data]. Liczba miejsc ograniczona.</p>
+        </div>
+        <a class="btn b-zolty" href="#kontakt-inst">
+          Zapisz instytucję
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="miejsce" class="s-bez" aria-labelledby="miejsce-h">
+    <div class="wrap miejsce-uklad pt-88 pb-88">
+      <ZnakMiejsca />
+      <div class="stack gap-18">
+        <p class="eyebrow c-braz">Propozycja</p>
+        <h2 class="h-lg" id="miejsce-h">
+          Miejsce Wzajemni
+        </h2>
+        <p class="fs-19">
+          Znak dla instytucji, które dają grupom bezpieczne, stałe miejsce. Dla osoby szukającej grupy to sygnał: tu możesz przyjść spokojnie.
+        </p>
+        <ul class="plain grid-fit" style="--min: 260px; gap: 10px 28px">
+          <li class="flex gap-10 items-start">
+            <span class="bg-zolty" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Stała sala o
+            stałej porze
+          </li>
+          <li class="flex gap-10 items-start">
+            <span class="bg-pomarancz" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>
+            Przygotowana osoba animatorska z superwizją
+          </li>
+          <li class="flex gap-10 items-start">
+            <span class="bg-koral" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Grupy
+            bezpłatne i otwarte na nowe osoby
+          </li>
+          <li class="flex gap-10 items-start">
+            <span class="bg-lawenda" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Lista
+            miejsc pomocy na trudne sytuacje
+          </li>
+          <li class="flex gap-10 items-start">
+            <span class="bg-niebieski" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Język,
+            który zaprasza, a nie etykietuje
+          </li>
+          <li class="flex gap-10 items-start">
+            <span class="bg-zielony" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Opisana
+            dostępność miejsca
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="s-lil" aria-labelledby="miasta">
+    <div class="wrap pt-88 pb-88">
+      <Mapa ctaHref="#kontakt-inst" ctaTekst="Połączymy Was z tym zespołem">
+        <h2 id="miasta" class="h-lg">
+          Gdzie już działa Wzajemnia
+        </h2>
+        <p class="fs-19">
+          W 2026 roku w bibliotekach pilotażu w ośmiu miejscowościach powstało <strong class="c-fiolet">20 nowych grup</strong>. Kliknij punkt, żeby zobaczyć,
+          kto to zrobił.
+        </p>
+      </Mapa>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-inst">
+    <div class="wrap grid-fit pt-88 pb-72 gap-48 items-start" style="--min: 380px">
+      <div class="stack gap-14">
+        <h2 class="h-lg" id="faq-inst">
+          Pytania, które słyszymy najczęściej
+        </h2>
+        <p class="fs-19">Nie ma tu Twojego pytania? Napisz do nas albo umów rozmowę.</p>
+      </div>
+      <div>
+        <details open="">
+          <summary>Czy potrzebujemy psychologa?</summary>
+          <p>
+            Nie. Wzajemnia jest pomyślana dla osób animatorskich bez przygotowania psychologicznego. Ważne są: przygotowana osoba, superwizja i prosta lista
+            miejsc, do których można kogoś skierować, gdy temat przerasta grupę.
+          </p>
+        </details>
+        <details>
+          <summary>Ile czasu to zajmuje zespołowi?</summary>
+          <p>Potrzebny jest czas jednej osoby z zespołu i sala dostępna o stałej porze. [Ile godzin w tygodniu na starcie, ile później]</p>
+        </details>
+        <details>
+          <summary>Ile to kosztuje?</summary>
+          <p>
+            Udział w grupach jest zawsze bezpłatny dla uczestników. [Koszt warsztatów i wsparcia dla instytucji]. W podręczniku jest rozdział o źródłach
+            finansowania.
+          </p>
+        </details>
+        <details>
+          <summary>Co, jeśli nikt nie przyjdzie?</summary>
+          <p>To się zdarza i nie jest porażką. Rekrutację często trzeba prowadzić kilka razy. Startujemy, gdy jest minimum 6 osób gotowych przyjść.</p>
+        </details>
+        <details>
+          <summary>Dla kogo są grupy?</summary>
+          <p>
+            Dla grup wrażliwych, czyli osób w momencie życia, który wymaga więcej wsparcia, niż mają wokół siebie. To nie etykieta ani diagnoza, tylko sytuacja,
+            w której każdy może się kiedyś znaleźć.
+          </p>
+        </details>
+        <details>
+          <summary>Czy musimy być biblioteką?</summary>
+          <p>Nie. Wzajemnia działa w bibliotekach, domach kultury, lokalnych centrach i miejscach aktywności lokalnej.</p>
+        </details>
+        <details>
+          <summary>A co z danymi osobowymi i bezpieczeństwem?</summary>
+          <p>W podręczniku są wzory dokumentów: regulamin, zasady RODO i standardy ochrony małoletnich. Pomożemy je dopasować do Waszej instytucji.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt-inst" aria-labelledby="kontakt-inst-h">
+    <div class="wrap pt-24 pb-40">
+      <div class="card k-lil grid-fit gap-40 items-start" style="--min: 360px; padding: clamp(28px, 4vw, 56px)">
+        <div class="stack gap-18">
+          <h2 id="kontakt-inst-h" style="font-size: clamp(30px, 3.4vw, 42px)">
+            Porozmawiajmy o Waszej Wzajemni
+          </h2>
+          <p class="fs-19">Napisz kilka zdań o Waszej instytucji i o tym, na jakim etapie jesteście. Odezwiemy się, żeby umówić rozmowę.</p>
+          <div class="card stack bg-bialy gap-12 p-22">
+            <p class="eyebrow c-braz">Kto odpisze i kiedy</p>
+            <div class="flex gap-12 items-center">
+              <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0">
+                foto
+              </div>
+              <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0">
+                foto
+              </div>
+              <span>
+                <a class="bold" href="/o-nas#zespol">
+                  Wojciech Matejko i Zofia Stopa
+                </a>
+              </span>
+            </div>
+            <p>Odpowiadamy w ciągu 5 dni roboczych i proponujemy termin rozmowy.</p>
+          </div>
+          <p>
+            Wolisz mailem?{' '}
+            <a class="bold" href="mailto:wzajemnia@jazdow.pl">
+              wzajemnia@jazdow.pl
+            </a>
+          </p>
+        </div>
+        <div class="card bg-bialy">
+          <Formularz nazwa="instytucja">
+            <div>
+              <label for="bi-nazwa">Nazwa instytucji</label>
+              <input id="bi-nazwa" name="instytucja" autocomplete="organization" required type="text" />
+            </div>
+            <div class="grid-fit gap-16" style="--min: 200px">
+              <div>
+                <label for="bi-miasto">Miejscowość</label>
+                <input id="bi-miasto" name="miejscowosc" required type="text" />
+              </div>
+              <div>
+                <label for="bi-osoba">Imię i nazwisko</label>
+                <input id="bi-osoba" name="osoba" autocomplete="name" required type="text" />
+              </div>
+            </div>
+            <div class="grid-fit gap-16" style="--min: 200px">
+              <div>
+                <label for="bi-mail">E-mail</label>
+                <input id="bi-mail" name="email" autocomplete="email" required type="email" />
+              </div>
+              <div>
+                <label for="bi-tel">Telefon (nieobowiązkowo)</label>
+                <input id="bi-tel" name="telefon" autocomplete="tel" type="tel" />
+              </div>
+            </div>
+            <div>
+              <label for="bi-etap">Na jakim etapie jesteście?</label>
+              <select id="bi-etap" name="etap">
+                <option>Dopiero się zastanawiamy (etap 0)</option>
+                <option>Mamy decyzję i przygotowujemy się (etapy 1 i 2)</option>
+                <option>Wybieramy grupę i szukamy osób (etapy 3 i 4)</option>
+                <option>Grupa już się spotyka (etapy 5 i 6)</option>
+                <option>Chcemy zapisać się na warsztat wdrożeniowy</option>
+              </select>
+            </div>
+            <div>
+              <label for="bi-msg">Wiadomość</label>
+              <textarea id="bi-msg" name="wiadomosc" rows="4" style="min-height: 120px"></textarea>
+            </div>
+            <Zgoda id="bi-rodo">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</Zgoda>
+            <button class="btn b-braz self-start" type="submit">
+              Wyślij
+            </button>
+            <div class="stack gap-12" slot="sukces">
+              <h3 class="fs-26 c-fiolet">Dziękujemy!</h3>
+              <p>Dostaliśmy Twoją wiadomość. Odezwiemy się w ciągu 5 dni roboczych.</p>
+              <button type="button" class="btn b-obrys self-start" data-ponow>
+                Wyślij kolejną
+              </button>
+            </div>
+          </Formularz>
+        </div>
+      </div>
+    </div>
+  </section>
+</Strona>
+
+<style>
+  .miejsce-uklad {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 40px 64px;
+    align-items: center;
+  }
+  :global(.etapy) {
+    background: #fff;
+    border-radius: 32px;
+    padding: 40px;
+  }
+  .tytul-etapu {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  @media (max-width: 760px) {
+    .wynik {
+      flex-wrap: wrap;
+    }
+    .miejsce-uklad {
+      grid-template-columns: 1fr;
+    }
+    :global(.etapy) {
+      padding: 28px;
+    }
+  }
+</style>

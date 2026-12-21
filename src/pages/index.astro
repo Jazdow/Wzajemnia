@@ -1,0 +1,482 @@
+---
+import { Image } from 'astro:assets';
+import Filtr from '../components/Filtr.astro';
+import FotoKrag from '../components/FotoKrag.astro';
+import KartaGrupy from '../components/KartaGrupy.astro';
+import Krag from '../components/Krag.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Strona from '../layouts/Strona.astro';
+import krag from '../assets/krag-w-ogrodzie.jpg';
+import spacer from '../assets/spacer-jazdow.jpg';
+import wycinanka from '../assets/wycinanka.svg';
+import krawedz from '../assets/hero-krawedz.svg';
+import { GRUPY, TEMATY, przyjmuje, wTemacie } from '../data/grupy';
+
+const ILE_KART = 3;
+const odmiana = (n: number) => (n === 1 ? 'jest jeszcze 1 grupa' : n < 5 ? `są jeszcze ${n} grupy` : `jest jeszcze ${n} grup`);
+
+/** Zdanie o grupach, które nie zmieściły się na kartach. */
+function wiecej(temat: string) {
+  const grupy = wTemacie(temat);
+  const otwarte = grupy.filter(przyjmuje).length;
+  const reszta = grupy.length - Math.min(otwarte, ILE_KART);
+  if (!reszta) return undefined;
+  const ukryte = otwarte - ILE_KART;
+  if (ukryte > 0) return `Poza tymi ${odmiana(reszta)}: ${ukryte} otwarte albo z naborem, pozostałe z pełnym składem, w przerwie albo w przygotowaniu.`;
+  return `W tym temacie ${odmiana(reszta)} z pełnym składem, w przerwie albo w przygotowaniu.`;
+}
+const tematy = TEMATY.map((t) => ({ ...t, wiecej: wiecej(t.id) }));
+const karty = GRUPY.filter(przyjmuje);
+---
+
+<Strona
+  tytul="Wzajemnia: bezpłatne grupy wzajemnego wsparcia na Jazdowie"
+  opis="Wzajemnia to bezpłatne grupy wzajemnego wsparcia w drewnianych domkach na warszawskim Jazdowie. Siadamy w kręgu z osobami, które przechodzą przez to samo."
+>
+  <section class="hero" aria-labelledby="haslo">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <img class="hero-edge" src={krawedz.src} alt="" aria-hidden="true" />
+    <div class="wrap grid-fit gap-56 items-center pt-72 pb-88" style="--min: 440px; position: relative">
+      <div class="stack gap-22">
+        <p class="eyebrow flex items-center gap-10">
+          <Krag rozmiar={28} kropka={3.2} />
+          Wolny Jazdów · Warszawa · cała Polska
+        </p>
+        <h1 id="haslo">
+          <span class="haslo-wstep">Nawet w najtrudniejszych czasach</span>{' '}mamy siebie nawzajem
+        </h1>
+        <p class="fs-20 mw-560">
+          Wzajemnia to bezpłatne grupy wzajemnego wsparcia w drewnianych domkach na warszawskim Jazdowie. Siadamy w kręgu z osobami, które przechodzą przez to
+          samo. Bez eksperta z przodu.
+        </p>
+        <div class="cluster gap-12 pt-6">
+          <a class="btn b-braz" href="#szukaj">
+            Znajdź grupę dla siebie
+          </a>
+          <a class="btn b-obrys" href="#herbata">
+            Jak wygląda pierwszy raz
+          </a>
+        </div>
+        <p class="muted fs-17">Wiele osób przychodzi najpierw tylko na herbatę. Ty też możesz.</p>
+      </div>
+      <div class="mw-520" style="position: relative; justify-self: center; width: 100%">
+        <FotoKrag src={krag} alt="Spotkanie grupy w ogrodzie przy drewnianym domku na Jazdowie: kilka osób siedzi w kręgu na leżakach" pozycja="50% 60%">
+          <img class="wycinanka" src={wycinanka.src} alt="" />
+        </FotoKrag>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drzwi">
+    <div class="wrap stack pt-88 pb-40 gap-28">
+      <h2 class="h-lg" id="drzwi">
+        Z czym przychodzisz?
+      </h2>
+      <div class="grid-fit gap-24" style="--min: 300px">
+        <a class="door k-lil" href="#szukaj">
+          <Krag rozmiar={64} kropka={6.5} kolor="var(--zolty)" />
+          <span class="disp fs-30">Szukam grupy dla siebie</span>
+          <span>Zobacz, kto się spotyka, kiedy i gdzie. Na grupę otwartą możesz po prostu przyjść.</span>
+          <span class="go">
+            <i aria-hidden="true"></i>Znajdź grupę
+          </span>
+        </a>
+        <a class="door k-bez" href="/instytucje">
+          <Krag rozmiar={64} kropka={6.5} kolor="var(--koral)" />
+          <span class="disp fs-30">Pracuję w bibliotece albo domu kultury</span>
+          <span>Pomożemy Wam otworzyć Wzajemnię u siebie, krok po kroku, bez psychologa w zespole.</span>
+          <span class="go">
+            <i aria-hidden="true"></i>Wzajemnia u Ciebie
+          </span>
+        </a>
+        <a class="door k-bialy" href="/wiedza">
+          <Krag rozmiar={64} kropka={6.5} kolor="var(--zielony)" />
+          <span class="disp fs-30">Chcę założyć albo prowadzę grupę</span>
+          <span>Podręcznik, narzędzia i ścieżka od pomysłu do pierwszego spotkania. Wszystko za darmo.</span>
+          <span class="go">
+            <i aria-hidden="true"></i>Wiedza i narzędzia
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="szukaj" aria-labelledby="szukaj-h">
+    <div class="wrap stack pt-48 pb-80 gap-24">
+      <div class="cluster between items-baseline gap-12">
+        <h2 class="h-lg" id="szukaj-h">
+          Znajdź grupę w kilka sekund
+        </h2>
+        <a class="bold" href="/grupy">
+          Wszystkie grupy ({GRUPY.length})
+        </a>
+      </div>
+      <Filtr etykieta="Co jest Ci bliskie?" opcje={tematy} limit={ILE_KART}>
+        <div class="grid-fill gap-24" style="--min: 340px" aria-live="polite" data-lista="grupy">
+          {karty.map((g, i) => (
+            <KartaGrupy grupa={g} hidden={i >= ILE_KART} />
+          ))}
+        </div>
+        <p class="card k-bez" data-gdy-pusto="grupy" hidden>
+          W tym temacie nie ma teraz grupy otwartej.{' '}
+          <a href="/grupy#zaloz" class="bold">
+            Może założysz własną?
+          </a>{' '}
+          Pomożemy.
+        </p>
+        <div class="card k-bialy cluster items-center between" style="gap: 12px 28px; padding: 22px 28px" data-pokaz-wiecej>
+          <p class="ile-wiecej">{tematy[0].wiecej}</p>
+          <a class="btn b-obrys" href="/grupy#lista">
+            Zobacz i zostaw kontakt
+          </a>
+        </div>
+      </Filtr>
+    </div>
+  </section>
+
+  <section id="herbata" class="s-bez" aria-labelledby="herbata-h">
+    <div class="wrap stack pt-88 pb-88 gap-36">
+      <div class="stack gap-14 mw-760">
+        <h2 class="h-lg" id="herbata-h">
+          Wielu przychodzi najpierw tylko na herbatę
+        </h2>
+        <p class="fs-20">
+          I to jest w porządku. Nie musisz od razu mówić o sobie ani wiedzieć, czy zostaniesz. Przychodzisz, siadasz w kręgu, słuchasz. Tak to zwykle wygląda:
+        </p>
+      </div>
+      <ol class="trasa plain">
+        <li class="cstep">
+          <b class="bg-zolty">1</b>
+          <span>Przychodzisz</span>
+          <small class="fs-15" style="font-weight: 500">
+            herbata, krąg krzeseł, kilka osób
+          </small>
+        </li>
+        <li class="cstep">
+          <b class="bg-pomarancz">2</b>
+          <span>Rundka na początek</span>
+          <small class="fs-15" style="font-weight: 500">
+            z czym dziś przychodzisz; możesz powiedzieć „pas”
+          </small>
+        </li>
+        <li class="cstep">
+          <b class="bg-zielony">3</b>
+          <span>Rozmowa albo działanie</span>
+          <small class="fs-15" style="font-weight: 500">
+            mówimy od siebie, słuchamy bez oceniania
+          </small>
+        </li>
+        <li class="cstep">
+          <b class="bg-bialy" style="border: 3px solid var(--fiolet-sredni)">
+            4
+          </b>
+          <span>Rundka na koniec</span>
+          <small class="fs-15" style="font-weight: 500">
+            z czym wychodzisz do domu
+          </small>
+        </li>
+      </ol>
+      <div class="cluster items-center" style="gap: 12px 28px">
+        <p class="fs-19">Bezpłatnie, dobrowolnie, bez diagnozy na wejściu. Wzajemnia nie jest terapią ani pomocą kryzysową.</p>
+        <a class="bold" href="#pomoc">
+          Gdzie szukać pilnej pomocy
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="liczba">
+    <div class="wrap grid-fit pt-88 pb-56 items-center" style="--min: 360px; gap: 40px 64px">
+      <div style="position: relative; width: min(100%, 340px); aspect-ratio: 1 / 1; justify-self: center">
+        <svg viewBox="0 0 260 260" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <circle cx="130" cy="130" r="110" fill="none" stroke="var(--fiolet-jasny)" stroke-width="22" />
+          <circle
+            cx="130"
+            cy="130"
+            r="110"
+            fill="none"
+            stroke="var(--braz)"
+            stroke-width="22"
+            stroke-linecap="round"
+            stroke-dasharray="649 692"
+            transform="rotate(-90 130 130)"
+          />
+        </svg>
+        <div class="stack items-center" style="position: absolute; inset: 0; justify-content: center; text-align: center; padding: 22%">
+          <span id="liczba" class="disp c-braz" style="font-size: clamp(44px, 5vw, 64px); line-height: 1">
+            93,9%
+          </span>
+          <span class="fs-15" style="font-weight: 700">
+            czuje się mniej samotnie
+          </span>
+        </div>
+      </div>
+      <figure class="stack m-0 gap-18">
+        <Krag rozmiar={48} kropka={5} kolor="var(--koral)" />
+        <blockquote class="disp m-0" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.2">
+          [Jedno zdanie osoby z grupy o tym, co zmieniła grupa. Za zgodą.]
+        </blockquote>
+        <figcaption class="muted">
+          [Imię albo „osoba z grupy”], [nazwa grupy]. Wynik: ewaluacja zewnętrzna, odsetek osób z grup, które czują się mniej samotnie.
+        </figcaption>
+        <a class="bold" href="/instytucje#liczby">
+          Więcej liczb i wyniki ewaluacji
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="dzien">
+    <div class="wrap pt-40 pb-56">
+      <div class="card k-ciem dzien r-40" style="padding: clamp(32px, 5vw, 56px)">
+        <div class="stack gap-14 mw-680">
+          <p class="eyebrow c-zolty">Raz w roku</p>
+          <h2 class="h-lg" id="dzien">
+            Dzień Wzajemni na Jazdowie
+          </h2>
+          <p class="fs-19">
+            Jeden dzień, otwarte domki i wszystkie grupy w jednym miejscu. Możesz zajrzeć do każdej, posłuchać, zjeść coś dobrego i sprawdzić, czy to coś dla
+            Ciebie.
+          </p>
+          <p class="c-lila">[Termin 2027] · Osiedle Jazdów · wstęp wolny</p>
+          <a class="btn b-zolty self-start" href="#newsletter">
+            Daj mi znać o terminie
+          </a>
+        </div>
+        <Krag rozmiar={200} kropka={18} linia="var(--fiolet)" />
+      </div>
+    </div>
+  </section>
+  <section class="s-bez" aria-labelledby="aktualnosci">
+    <div class="wrap stack pt-88 pb-88 gap-28">
+      <div class="cluster between items-baseline gap-12">
+        <h2 class="h-lg" id="aktualnosci">
+          Co u nas słychać
+        </h2>
+        <a class="bold" href="/aktualnosci">
+          Wszystkie aktualności
+        </a>
+      </div>
+      <div class="grid-fit gap-24" style="--min: 300px">
+        <article class="card stack bg-bialy" style="padding: 0; overflow: hidden">
+          <Image
+            src={spacer}
+            alt="Trzy osoby idą ścieżką między drzewami na Osiedlu Jazdów"
+            widths={[400, 800]}
+            sizes="(max-width: 700px) 100vw, 400px"
+            style="width: 100%; height: 200px; object-fit: cover; object-position: 50% 55%; display: block"
+          />
+          <div class="stack p-24 gap-8">
+            <span class="muted fs-15" style="font-weight: 700">
+              18.11.2026 · Wydarzenie otwarte
+            </span>
+            <h3 class="fs-22">
+              <a class="c-ciemny" href="/aktualnosci">
+                Spotkanie otwarte Otwartego Kręgu JaZnów
+              </a>
+            </h3>
+          </div>
+        </article>
+        <article class="card stack bg-bialy" style="padding: 0; overflow: hidden">
+          <div class="ph" style="height: 200px; border-radius: 0; border-width: 0 0 2px 0">
+            Zdjęcie z biblioteki pilotażowej
+          </div>
+          <div class="stack p-24 gap-8">
+            <span class="muted fs-15" style="font-weight: 700">
+              2026 · Wzajemnia w Polsce
+            </span>
+            <h3 class="fs-22">
+              <a class="c-ciemny" href="/aktualnosci">
+                20 nowych grup w bibliotekach pilotażu
+              </a>
+            </h3>
+          </div>
+        </article>
+        <article class="card stack bg-bialy" style="padding: 0; overflow: hidden">
+          <div class="ph" style="height: 200px; border-radius: 0; border-width: 0 0 2px 0">
+            Zdjęcie z konferencji
+          </div>
+          <div class="stack p-24 gap-8">
+            <span class="muted fs-15" style="font-weight: 700">
+              [Data] · Konferencje
+            </span>
+            <h3 class="fs-22">
+              <a class="c-ciemny" href="/aktualnosci">
+                [Tytuł: wystąpienie na konferencji]
+              </a>
+            </h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Wolny Jazdów i wsparcie">
+    <div class="wrap grid-fit pt-88 pb-32 gap-24" style="--min: 340px">
+      <div class="card k-lil stack gap-16 p-40">
+        <div class="ph r-12 bg-bialy" style="height: 64px; width: 180px">
+          Logo Wolny Jazdów
+        </div>
+        <h2 class="fs-32">Jesteśmy częścią Wolnego Jazdowa</h2>
+        <p>
+          Wzajemnię prowadzi Partnerstwo Wolny Jazdów, federacja organizacji, które współgospodarują Osiedlem Jazdów: zieloną enklawą drewnianych domków
+          fińskich w centrum Warszawy. Jazdów od lat jest miejscem oddolnych innowacji: pierwszych ogrodów społecznościowych, miejskich pasiek i obywatelskich
+          konsultacji. Wzajemnia jest jedną z nich.
+        </p>
+        <a class="btn b-obrys self-start mt-auto" href="https://jazdow.pl">
+          Poznaj Wolny Jazdów
+        </a>
+      </div>
+      <div class="card k-braz stack gap-16 p-40">
+        <p class="eyebrow c-bez">Wesprzyj Wzajemnię</p>
+        <h2 style="font-size: clamp(32px, 3.4vw, 44px)">Buduj z nami świat bez samotności</h2>
+        <p>Udział w grupach jest bezpłatny i chcemy, żeby tak zostało. Twoja wpłata pomaga utrzymać miejsca spotkań na Jazdowie i otwierać nowe grupy.</p>
+        <div class="cluster gap-12 mt-auto pt-8">
+          <a class="btn b-zolty" href="/wesprzyj">
+            Wpłać darowiznę
+          </a>
+          <a class="btn b-jasny" href="/wesprzyj#procent">
+            Przekaż 1,5% podatku
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" aria-labelledby="newsletter-h">
+    <div class="wrap pt-24 pb-32">
+      <div class="card k-bez cluster items-end p-40" style="gap: 20px 40px">
+        <div class="stack gap-8" style="flex: 1 1 360px">
+          <h2 class="fs-28" id="newsletter-h">
+            Raz w miesiącu: nowe grupy i otwarte spotkania
+          </h2>
+          <p class="muted">Krótki list. Bez spamu, wypisujesz się jednym kliknięciem.</p>
+        </div>
+        <Newsletter id="b-nl" class="newsletter">
+          Dziękujemy! Sprawdź skrzynkę i potwierdź zapis.
+        </Newsletter>
+      </div>
+    </div>
+  </section>
+</Strona>
+
+<script>
+  import '../scripts/wybor-grupy';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--bez);
+  }
+  .hero-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: var(--fiolet-jasny);
+  }
+  .hero-edge {
+    position: absolute;
+    top: -4%;
+    height: 108%;
+    left: calc(50% - 150px);
+    width: 300px;
+  }
+  h1 {
+    font-size: clamp(40px, 5.2vw, 64px);
+  }
+  .haslo-wstep {
+    display: block;
+    font-size: 0.5em;
+    line-height: 1.2;
+    color: var(--fiolet);
+    margin-bottom: 0.2em;
+  }
+  .wycinanka {
+    position: absolute;
+    width: 52%;
+    right: -16%;
+    bottom: 2%;
+    pointer-events: none;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--fiolet-ciemny);
+    border-radius: 40px;
+    padding: 36px;
+    box-sizing: border-box;
+    transition: transform 0.15s;
+  }
+  .door:hover {
+    transform: translateY(-3px);
+  }
+  .go {
+    margin-top: auto;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .go i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--fiolet-ciemny);
+    position: relative;
+  }
+  .go i::after {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 13px;
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid #fff;
+    border-right: 3px solid #fff;
+    transform: rotate(45deg);
+  }
+
+  .ile-wiecej {
+    flex: 1 1 320px;
+  }
+
+  .dzien {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: center;
+  }
+  :global(.newsletter) {
+    flex: 1 1 420px;
+    font-size: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-bg {
+      width: 100%;
+    }
+    .hero-edge {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .dzien {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door {
+      transition: none;
+    }
+    .door:hover {
+      transform: none;
+    }
+  }
+</style>

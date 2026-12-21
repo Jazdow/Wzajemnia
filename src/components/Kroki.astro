@@ -1,0 +1,37 @@
+---
+/**
+ * Klikalna trasa kroków. W slocie po jednym panelu na krok, z atrybutem `data-panel={i}`
+ * i `hidden` na wszystkich poza pierwszym; przyciski `data-idz={i}` przechodzą dalej.
+ */
+interface Props { kroki: { numer: number; nazwa: string }[]; class?: string }
+const { kroki, class: klasa } = Astro.props;
+---
+
+<trasa-krokow class="stack gap-28">
+  <div class="trasa">
+    {kroki.map((k, i) => <button type="button" class="cstep" data-krok={i} aria-current={i === 0 ? 'step' : undefined}><b>{k.numer}</b><span>{k.nazwa}</span></button>)}
+  </div>
+  <div class:list={['card', klasa]} aria-live="polite"><slot /></div>
+</trasa-krokow>
+
+<script>
+  class TrasaKrokow extends HTMLElement {
+    connectedCallback() {
+      const kroki = this.querySelectorAll<HTMLElement>('[data-krok]');
+      const panele = this.querySelectorAll<HTMLElement>('[data-panel]');
+      const pokaz = (nr: string) => {
+        kroki.forEach((k) => (k.dataset.krok === nr ? k.setAttribute('aria-current', 'step') : k.removeAttribute('aria-current')));
+        panele.forEach((p) => (p.hidden = p.dataset.panel !== nr));
+      };
+      kroki.forEach((k) => k.addEventListener('click', () => pokaz(k.dataset.krok!)));
+      this.querySelectorAll<HTMLElement>('[data-idz]').forEach((b) =>
+        b.addEventListener('click', () => {
+          pokaz(b.dataset.idz!);
+          // Kliknięty przycisk właśnie zniknął, więc fokus przechodzi na nowy krok.
+          this.querySelector<HTMLElement>(`[data-krok="${b.dataset.idz}"]`)?.focus({ preventScroll: true });
+        }),
+      );
+    }
+  }
+  customElements.define('trasa-krokow', TrasaKrokow);
+</script>

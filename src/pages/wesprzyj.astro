@@ -1,0 +1,291 @@
+---
+import Strona from '../layouts/Strona.astro';
+
+const CZESTOTLIWOSCI = [
+  { opis: 'co miesiąc', nazwa: 'Co miesiąc' },
+  { opis: 'jednorazowo', nazwa: 'Jednorazowo' },
+];
+const KWOTY = [20, 50, 100, 200];
+const DOMYSLNA = 50;
+---
+
+<Strona tytul="Wesprzyj Wzajemnię" opis="Udział w grupach jest bezpłatny. Twoja wpłata pomaga utrzymać miejsca spotkań na Jazdowie i otwierać nowe grupy.">
+  <section class="s-lil">
+    <div class="wrap cluster pt-64 pb-80 gap-48 items-start">
+      <div class="stack gap-20" style="flex: 1 1 440px">
+        <p class="fs-15" style="font-weight: 700">
+          <a href="/">Strona główna</a> / Wesprzyj
+        </p>
+        <p class="eyebrow c-braz">Wesprzyj Wzajemnię</p>
+        <h1 class="h-xl">Buduj z nami świat bez samotności</h1>
+        <p class="fs-20">Udział w grupach jest bezpłatny. Chcemy, żeby tak zostało, także wtedy, gdy kończą się projekty i dotacje.</p>
+        <p>
+          Twoja wpłata to herbata na spotkaniu, ciepłe miejsce na Jazdowie i czas osób, które dbają, żeby grupy miały gdzie się spotykać. Wpłaty cykliczne,
+          nawet małe, dają nam najwięcej spokoju, bo pozwalają planować.
+        </p>
+        <div class="ph r-32 bg-bez gap-10" style="aspect-ratio: 16 / 9; flex-direction: column">
+          <span class="flex bg-braz items-center" aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; justify-content: center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5z" />
+            </svg>
+          </span>
+          <span class="bold">Film: dlaczego warto nas wesprzeć (ok. 1 minuty)</span>
+        </div>
+      </div>
+
+      <div class="card stack bg-bialy gap-20 p-36" style="flex: 1 1 420px; box-shadow: 0 2px 0 var(--bez-ciemny)">
+        <wplata-wzajemni>
+          <form class="stack gap-20">
+            <h2 class="fs-30">Wpłać darowiznę</h2>
+            <div class="czestotliwosc" role="group" aria-label="Jak często">
+              {CZESTOTLIWOSCI.map((c, i) => (
+                <button type="button" class="opt" aria-pressed={i === 0 ? 'true' : 'false'} data-czestotliwosc={c.opis}>
+                  {c.nazwa}
+                </button>
+              ))}
+            </div>
+            <div class="stack gap-8">
+              <span class="bold fs-15" id="kwota-h">
+                Kwota
+              </span>
+              <div class="grid-fit gap-10" style="--min: 84px" role="group" aria-labelledby="kwota-h">
+                {KWOTY.map((k) => (
+                  <button type="button" class="opt" aria-pressed={k === DOMYSLNA ? 'true' : 'false'} data-kwota={k}>
+                    {k} zł
+                  </button>
+                ))}
+                <button type="button" class="opt" aria-pressed="false" data-kwota="inna">
+                  Inna
+                </button>
+              </div>
+            </div>
+            <div data-inna hidden>
+              <label for="pw-kwota">Twoja kwota w złotych</label>
+              <input id="pw-kwota" type="number" min="5" step="1" inputmode="numeric" disabled required />
+            </div>
+            <div>
+              <label for="pw-mail">E-mail do potwierdzenia wpłaty</label>
+              <input id="pw-mail" type="email" autocomplete="email" required />
+            </div>
+            <div class="flex gap-10 items-start">
+              <input id="pw-news" type="checkbox" />
+              <label for="pw-news" class="m-0" style="font-weight: 500">
+                Chcę raz w miesiącu dostać krótki list o tym, co dzieje się we Wzajemni
+              </label>
+            </div>
+            <div class="card k-lil fs-19" style="padding: 16px 20px" aria-live="polite">
+              Wpłacasz <strong data-pokaz-kwote>{DOMYSLNA} zł</strong> <span data-pokaz-czestotliwosc>co miesiąc</span>.
+            </div>
+            <button type="submit" class="btn b-zolty fs-19" style="width: 100%; min-height: 56px">
+              Przejdź do płatności
+            </button>
+            <p class="muted fs-15">Płatność obsługuje [operator płatności]: BLIK, przelew, karta. Wpłatę cykliczną anulujesz w każdej chwili.</p>
+          </form>
+          <div class="stack gap-16" data-bramka tabindex="-1" hidden>
+            <h2 class="fs-28">Tu przekierujemy do bramki płatności</h2>
+            <p>
+              Kwota: <strong data-pokaz-kwote>{DOMYSLNA} zł</strong> <span data-pokaz-czestotliwosc>co miesiąc</span>.
+            </p>
+            <div class="ph r-16" style="height: 170px">
+              Ekran operatora płatności: BLIK, przelew, karta
+            </div>
+            <button type="button" class="btn b-obrys self-start" data-wroc>
+              Wróć i zmień kwotę
+            </button>
+          </div>
+        </wplata-wzajemni>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="naco">
+    <div class="wrap stack pt-88 pb-72 gap-32">
+      <h2 class="h-lg" id="naco">
+        Na co przeznaczamy wpłaty
+      </h2>
+      <div class="grid-fit gap-32" style="--min: 240px">
+        <div class="stack gap-10">
+          <span class="r-3 bg-zolty" aria-hidden="true" style="width: 44px; height: 6px; display: block"></span>
+          <h3 class="fs-22">Miejsca spotkań</h3>
+          <p>Ciepłe, bezpieczne miejsca w domkach na Jazdowie, w których grupy mogą się spotykać przez cały rok.</p>
+        </div>
+        <div class="stack gap-10">
+          <span class="r-3 bg-koral" aria-hidden="true" style="width: 44px; height: 6px; display: block"></span>
+          <h3 class="fs-22">Spotkania</h3>
+          <p>Herbata, drobny poczęstunek i materiały, z których korzystają grupy.</p>
+        </div>
+        <div class="stack gap-10">
+          <span class="r-3 bg-niebieski" aria-hidden="true" style="width: 44px; height: 6px; display: block"></span>
+          <h3 class="fs-22">Kultura dla grup</h3>
+          <p>Bezpłatne warsztaty i wydarzenia kulturalne dla osób z grup.</p>
+        </div>
+        <div class="stack gap-10">
+          <span class="r-3 bg-zielony" aria-hidden="true" style="width: 44px; height: 6px; display: block"></span>
+          <h3 class="fs-22">Nowe grupy</h3>
+          <p>Wsparcie grup na starcie: nabór, pierwsze spotkania, materiały.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-bez" aria-label="Inne formy wpłat">
+    <div class="wrap grid-fit pt-80 pb-80 gap-24" style="--min: 380px">
+      <div id="przelew" class="card stack bg-bialy gap-8 p-40">
+        <h2 class="fs-28">Przelew tradycyjny</h2>
+        <dl class="m-0">
+          <dt>Odbiorca</dt>
+          <dd>Związek Stowarzyszeń Partnerstwo Otwarty Jazdów</dd>
+          <dt>Numer konta</dt>
+          <dd>[Numer konta]</dd>
+          <dt>Tytuł przelewu</dt>
+          <dd>Darowizna na cele statutowe: Wzajemnia</dd>
+        </dl>
+      </div>
+      <div id="procent" class="card k-fiol stack gap-12 p-40">
+        <h2 class="fs-28">1,5% podatku</h2>
+        <p>Wolny Jazdów jest organizacją pożytku publicznego. W zeznaniu podatkowym wpisz:</p>
+        <div class="gap-12" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <div class="card bg-bialy c-ciemny" style="padding: 16px 20px">
+            <span class="fs-14 bold c-cichy">Numer KRS</span>
+            <br />
+            <span class="disp fs-24">[KRS]</span>
+          </div>
+          <div class="card bg-bialy c-ciemny" style="padding: 16px 20px">
+            <span class="fs-14 bold c-cichy">Cel szczegółowy</span>
+            <br />
+            <span class="disp fs-24">Wzajemnia</span>
+          </div>
+        </div>
+        <p class="c-bez">Nic Cię to nie kosztuje: część podatku, która i tak trafiłaby do budżetu, wspiera grupy na Jazdowie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="inaczej">
+    <div class="wrap stack pt-88 pb-96 gap-32">
+      <h2 class="h-lg" id="inaczej">
+        Możesz pomóc też inaczej
+      </h2>
+      <div class="grid-fit gap-24" style="--min: 260px">
+        <div class="card k-lil stack gap-10">
+          <h3 class="fs-22">Podaj dalej</h3>
+          <p>Prześlij informację o grupie komuś, komu może się przydać. To najskuteczniejsza rekrutacja.</p>
+          <a class="bold mt-auto" href="/grupy">
+            Lista grup
+          </a>
+        </div>
+        <div class="card k-bez stack gap-10">
+          <h3 class="fs-22">Podaruj rzeczy</h3>
+          <p>Przydadzą się poduszki do medytacji, maty, sprzęt kuchenny i wygodne siedziska. [Aktualna lista potrzeb]</p>
+        </div>
+        <div class="card k-lil stack gap-10">
+          <h3 class="fs-22">Firma albo instytucja?</h3>
+          <p>Porozmawiajmy o mecenacie, wolontariacie pracowniczym albo wsparciu konkretnej grupy.</p>
+          <a class="bold mt-auto" href="/kontakt">
+            Napisz do nas
+          </a>
+        </div>
+        <div class="card k-bez stack gap-10">
+          <h3 class="fs-22">Wolontariat</h3>
+          <p>[Czy i do czego przyjmujemy wolontariuszki i wolontariuszy]</p>
+        </div>
+      </div>
+      <p class="fs-19">
+        Wpłaty trafiają na konto Wolnego Jazdowa i są przeznaczane na działania Wzajemni. Sprawozdania publikujemy w zakładce{' '}
+        <a class="bold" href="/projekty">
+          Projekty i finansowanie
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</Strona>
+
+<script>
+  class WplataWzajemni extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const bramka = this.querySelector<HTMLElement>('[data-bramka]')!;
+      const inna = this.querySelector<HTMLElement>('[data-inna]')!;
+      const poleInna = inna.querySelector('input')!;
+      const wypisz = (gdzie: string, tekst: string) => this.querySelectorAll(gdzie).forEach((el) => (el.textContent = tekst));
+      const zaznacz = (grupa: string, wybrany: HTMLElement) =>
+        this.querySelectorAll(grupa).forEach((b) => b.setAttribute('aria-pressed', String(b === wybrany)));
+
+      this.querySelectorAll<HTMLElement>('[data-czestotliwosc]').forEach((b) =>
+        b.addEventListener('click', () => {
+          zaznacz('[data-czestotliwosc]', b);
+          wypisz('[data-pokaz-czestotliwosc]', b.dataset.czestotliwosc!);
+        }),
+      );
+      const pokazInna = () => wypisz('[data-pokaz-kwote]', `${poleInna.value || '…'} zł`);
+      this.querySelectorAll<HTMLElement>('[data-kwota]').forEach((b) =>
+        b.addEventListener('click', () => {
+          zaznacz('[data-kwota]', b);
+          const wlasna = b.dataset.kwota === 'inna';
+          inna.hidden = !wlasna;
+          poleInna.disabled = !wlasna;
+          if (wlasna) pokazInna();
+          else wypisz('[data-pokaz-kwote]', `${b.dataset.kwota} zł`);
+        }),
+      );
+      poleInna.addEventListener('input', pokazInna);
+
+      // TODO: po wyborze operatora przekierować stąd do bramki płatności.
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.hidden = true;
+        bramka.hidden = false;
+        bramka.focus();
+      });
+      this.querySelector('[data-wroc]')!.addEventListener('click', () => {
+        bramka.hidden = true;
+        form.hidden = false;
+        form.querySelector<HTMLElement>('[data-kwota][aria-pressed="true"]')?.focus();
+      });
+    }
+  }
+  customElements.define('wplata-wzajemni', WplataWzajemni);
+</script>
+
+<style>
+  .czestotliwosc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .opt {
+    min-height: 52px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 17px;
+    cursor: pointer;
+    box-sizing: border-box;
+    background: #fff;
+    color: var(--fiolet-ciemny);
+    border: 2px solid var(--obrys);
+  }
+  .opt:hover {
+    border-color: var(--fiolet);
+  }
+  .opt[aria-pressed='true'] {
+    background: var(--fiolet);
+    color: #fff;
+    border-color: var(--fiolet);
+  }
+  [data-bramka]:focus {
+    outline: none;
+  }
+  dt {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--cichy);
+    margin-top: 14px;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 19px;
+    font-weight: 800;
+  }
+</style>

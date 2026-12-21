@@ -1,0 +1,48 @@
+---
+import Krag from './Krag.astro';
+import logo from '../assets/logo.svg';
+
+const MENU = [
+  { href: '/instytucje', nazwa: 'Dla instytucji' },
+  { href: '/wiedza', nazwa: 'Wiedza i narzędzia' },
+  { href: '/aktualnosci', nazwa: 'Aktualności' },
+  { href: '/o-nas', nazwa: 'O nas' },
+  { href: '/kontakt', nazwa: 'Kontakt' },
+];
+const sciezka = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+// „Projekty i finansowanie” to podstrona „O nas”.
+const dzial = sciezka === '/projekty' ? '/o-nas' : sciezka;
+const biezaca = (href: string) => (dzial === href ? 'page' : undefined);
+---
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo"><img src={logo.src} width="78" height="76" alt="Wzajemnia, miejsce spotkań grupowych: strona główna" /></a>
+    <nav aria-label="Menu główne">
+      {MENU.map((m) => <a href={m.href} aria-current={biezaca(m.href)}>{m.nazwa}</a>)}
+    </nav>
+    <div class="akcje">
+      <a href="/wesprzyj" class="wesprzyj" aria-current={biezaca('/wesprzyj')}><span aria-hidden="true"></span>Wesprzyj</a>
+      <a class="btn b-braz znajdz" href="/grupy" aria-current={biezaca('/grupy')}><span aria-hidden="true"><Krag rozmiar={24} kropka={2.6} /></span>Znajdź grupę</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header { background: #fff; border-bottom: 1px solid var(--bez); }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { display: flex; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  nav a { color: var(--fiolet-ciemny); text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 2px; border-bottom: 3px solid transparent; }
+  nav a:hover { color: var(--fiolet); border-bottom-color: var(--fiolet-jasny); }
+  nav a[aria-current='page'] { color: var(--fiolet); border-bottom-color: var(--fiolet); }
+  .akcje { display: flex; align-items: center; gap: 14px; }
+  .wesprzyj { font-weight: 800; text-decoration: none; color: var(--fiolet-ciemny); display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+  .wesprzyj span { width: 14px; height: 14px; border-radius: 50%; background: var(--koral); }
+  .znajdz { border-radius: 999px; padding-left: 10px; }
+  .znajdz span { width: 30px; height: 30px; border-radius: 50%; background: var(--bez); display: flex; align-items: center; justify-content: center; }
+
+  @media (max-width: 760px) {
+    nav { order: 3; width: 100%; }
+  }
+</style>

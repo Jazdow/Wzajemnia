@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import Filtr from '../components/Filtr.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Strona from '../layouts/Strona.astro';
+import { AKTUALNOSCI, KATEGORIE } from '../data/aktualnosci';
+
+const nazwaKategorii = Object.fromEntries(KATEGORIE.map((k) => [k.id, k.nazwa]));
+---
+
+<Strona tytul="Aktualności | Wzajemnia" opis="Otwarte spotkania i wydarzenia, nabory do grup, konferencje i Wzajemnia w innych miastach.">
+  <section class="s-lil">
+    <div class="wrap stack pt-64 pb-64 gap-20">
+      <p class="fs-15" style="font-weight: 700">
+        <a href="/">Strona główna</a> / Aktualności
+      </p>
+      <h1 class="h-xl">Aktualności</h1>
+      <p class="fs-20 mw-820">
+        Co robimy: otwarte spotkania i wydarzenia, nabory do grup, konferencje i wystąpienia, Wzajemnia w innych miastach oraz projekty, dzięki którym działamy.
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Lista aktualności">
+    <div class="wrap cluster pt-64 pb-96 gap-48 items-start">
+      <div class="stack gap-24" style="flex: 999 1 600px; min-width: 0">
+        <Filtr etykieta="Pokaż:" opcje={KATEGORIE}>
+          <div class="stack gap-24" data-lista="wpisy">
+            {AKTUALNOSCI.map((w) => (
+              <article class="card k-bez cluster gap-24 p-20" data-tagi={w.kategoria}>
+                {w.zdjecie ? (
+                  <Image
+                    class="zdjecie"
+                    src={w.zdjecie.src}
+                    alt={w.zdjecie.alt}
+                    widths={[240, 480, 720]}
+                    sizes="(max-width: 700px) 100vw, 240px"
+                    style={`object-position: ${w.zdjecie.pozycja}`}
+                  />
+                ) : (
+                  <div class="ph zdjecie bg-bialy">Zdjęcie</div>
+                )}
+                <div class="stack gap-8" style="flex: 1 1 300px; min-width: 0; padding: 6px 4px">
+                  <span class="fs-15 bold c-braz">
+                    {w.data} · {nazwaKategorii[w.kategoria]}
+                  </span>
+                  <h2 class="fs-24">
+                    <a href="#" class="c-ciemny">
+                      {w.tytul}
+                    </a>
+                  </h2>
+                  <p>{w.lead}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Filtr>
+
+        <div>
+          <button type="button" class="btn b-obrys">
+            Starsze wpisy
+          </button>
+        </div>
+      </div>
+
+      <aside class="stack gap-24" style="flex: 1 1 320px">
+        <div class="card k-fiol stack gap-14">
+          <h2 class="fs-24">Najbliższe wydarzenia otwarte</h2>
+          <div class="stack gap-4 pb-14" style="border-bottom: 2px solid var(--fiolet-sredni)">
+            <strong class="c-zolty">[Data] · [Godzina]</strong>
+            <span style="font-weight: 700">[Nazwa wydarzenia]</span>
+            <span class="fs-16 c-lila">[Miejsce] · wstęp wolny</span>
+          </div>
+          <div class="stack gap-4 pb-14" style="border-bottom: 2px solid var(--fiolet-sredni)">
+            <strong class="c-zolty">Każda środa · 15:00</strong>
+            <span style="font-weight: 700">Otwarty Krąg JaZnów, osoby po pięćdziesiątce</span>
+            <span class="fs-16 c-lila">ul. Jazdów 10/5</span>
+          </div>
+          <a class="bold" href="#">
+            Dodaj do kalendarza
+          </a>
+        </div>
+        <div class="card k-lil stack gap-14">
+          <h2 class="fs-24">Raz w miesiącu na maila</h2>
+          <Newsletter id="pa-nl" pionowo>
+            Dziękujemy! Potwierdź zapis w mailu.
+          </Newsletter>
+        </div>
+        <div class="card k-bez stack gap-10">
+          <h2 class="fs-24">Dla mediów</h2>
+          <p>Krótki opis Wzajemni, zdjęcia do publikacji, logotypy i kontakt dla dziennikarek i dziennikarzy.</p>
+          <a class="bold" href="#">
+            Pobierz materiały prasowe
+          </a>
+          <a class="bold" href="mailto:wzajemnia@jazdow.pl">
+            wzajemnia@jazdow.pl
+          </a>
+        </div>
+        <div class="card k-bez stack gap-10">
+          <h2 class="fs-24">Obserwuj nas</h2>
+          <a class="bold" href="https://www.facebook.com/profile.php?id=61563483338002">
+            Wzajemnia na Facebooku
+          </a>
+          <a class="bold" href="#">
+            Instagram [link]
+          </a>
+          <a class="bold" href="https://jazdow.pl">
+            Wolny Jazdów
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Strona>
+
+<style>
+  .zdjecie {
+    flex: 0 0 240px;
+    width: 240px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  @media (max-width: 700px) {
+    .zdjecie {
+      flex: 1 1 100%;
+      width: 100%;
+      height: 200px;
+    }
+  }
+</style>

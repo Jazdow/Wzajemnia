@@ -1,0 +1,63 @@
+---
+import { MIASTA } from '../data/miasta';
+
+/** Mapa punktów Wzajemni z kartą wybranego miasta. Slot domyślny: nagłówek i wstęp. */
+interface Props { ctaHref: string; ctaTekst: string }
+const { ctaHref, ctaTekst } = Astro.props;
+const POLSKA = '22.2,101.8 65.4,91.0 98.7,77.5 132.0,55.0 168.0,41.5 204.0,27.1 250.1,19.9 262.3,50.5 284.4,63.1 320.5,55.0 370.4,59.5 425.8,65.8 497.9,63.1 528.4,77.5 536.7,100.0 545.0,140.5 558.9,172.0 558.9,212.5 520.0,248.5 545.0,268.3 539.5,316.0 558.9,356.5 572.7,377.2 547.8,415.0 520.0,424.0 497.9,469.0 489.6,500.5 491.2,541.0 459.1,527.5 431.3,507.7 395.3,515.8 359.3,511.3 339.9,525.7 331.6,507.7 309.4,491.5 278.9,498.7 265.0,464.5 237.3,453.7 215.1,428.5 187.4,424.0 170.8,416.8 176.3,433.0 156.9,444.7 134.7,417.7 143.1,397.0 109.8,388.0 65.4,376.3 55.5,377.2 63.8,329.5 49.9,271.0 42.2,221.5 18.3,199.0 33.3,158.5 22.2,101.8';
+---
+
+<mapa-wzajemni>
+  <div class="mapa">
+    <svg viewBox="0 0 588 560" aria-hidden="true"><polygon points={POLSKA} fill="var(--bez)" stroke="var(--fiolet)" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+    {MIASTA.map((m, i) => (
+      <Fragment>
+        <button type="button" class:list={['pin', { waw: m.id === 'waw' }]} style={`left: ${m.x}; top: ${m.y}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={m.miasto} data-miasto={m.id}></button>
+        <span class:list={['nazwa', { lewa: m.lewa }]} style={`left: ${m.x}; top: ${m.y}`} aria-hidden="true">{m.miasto}</span>
+      </Fragment>
+    ))}
+  </div>
+  <div class="stack gap-18">
+    <slot />
+    <div class="card karta" aria-live="polite">
+      {MIASTA.map((m, i) => (
+        <div class="stack gap-10" data-karta={m.id} hidden={i !== 0}>
+          <p class="eyebrow c-braz">{m.miasto}</p>
+          <h3>{m.instytucja}</h3>
+          <p>{m.opis}</p>
+        </div>
+      ))}
+      <a class="btn b-fiolet self-start" href={ctaHref}>{ctaTekst}</a>
+    </div>
+    <p class="muted fs-15">Kliknij punkt na mapie. Bordowy punkt to Jazdów, fioletowe to biblioteki pilotażu 2026.</p>
+  </div>
+</mapa-wzajemni>
+
+<script>
+  class MapaWzajemni extends HTMLElement {
+    connectedCallback() {
+      const piny = this.querySelectorAll<HTMLElement>('[data-miasto]');
+      const karty = this.querySelectorAll<HTMLElement>('[data-karta]');
+      piny.forEach((pin) =>
+        pin.addEventListener('click', () => {
+          piny.forEach((p) => p.setAttribute('aria-pressed', String(p === pin)));
+          karty.forEach((k) => (k.hidden = k.dataset.karta !== pin.dataset.miasto));
+        }),
+      );
+    }
+  }
+  customElements.define('mapa-wzajemni', MapaWzajemni);
+</script>
+
+<style>
+  mapa-wzajemni { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: center; }
+  .mapa { position: relative; width: 100%; aspect-ratio: 588 / 560; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; background: var(--fiolet); cursor: pointer; padding: 0; box-shadow: 0 0 0 2px var(--fiolet); }
+  .waw { background: var(--braz); box-shadow: 0 0 0 2px var(--braz); }
+  .pin[aria-pressed='true'] { background: var(--zolty); box-shadow: 0 0 0 3px var(--fiolet-ciemny); width: 32px; height: 32px; }
+  .nazwa { position: absolute; transform: translate(18px, -50%); font-size: 14px; font-weight: 800; white-space: nowrap; pointer-events: none; }
+  .lewa { transform: translate(calc(-100% - 18px), -50%); }
+  .karta { background: #fff; display: flex; flex-direction: column; gap: 10px; padding: 28px; }
+  h3 { font-size: 24px; }
+</style>

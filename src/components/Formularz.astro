@@ -1,0 +1,74 @@
+---
+import { EMAIL } from '../data/kontakt';
+
+/**
+ * Formularz wysyłany w tle na PUBLIC_FORM_ENDPOINT. Slot domyślny: pola i przycisk,
+ * slot `sukces`: podziękowanie (przycisk `data-ponow` wraca do formularza).
+ * Bez skonfigurowanego adresu niczego nie udaje: podaje e-mail.
+ */
+interface Props { nazwa: string; class?: string }
+const { nazwa, class: klasa } = Astro.props;
+---
+
+<formularz-wzajemni class={klasa}>
+  <form class="stack gap-16" method="post" action={`mailto:${EMAIL}`} enctype="text/plain" data-nazwa={nazwa}>
+    <slot />
+    <p class="blad" role="alert" hidden>Nie udało się wysłać formularza. Napisz do nas na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  </form>
+  <div data-sukces tabindex="-1" hidden><slot name="sukces" /></div>
+</formularz-wzajemni>
+
+<script>
+  const ADRES = import.meta.env.PUBLIC_FORM_ENDPOINT;
+
+  class FormularzWzajemni extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const sukces = this.querySelector<HTMLElement>('[data-sukces]')!;
+      const blad = this.querySelector<HTMLElement>('.blad')!;
+      const przycisk = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        blad.hidden = true;
+        przycisk.disabled = true;
+        try {
+          if (!ADRES) throw new Error('Brak PUBLIC_FORM_ENDPOINT');
+          const odpowiedz = await fetch(ADRES, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ formularz: form.dataset.nazwa, ...Object.fromEntries(new FormData(form)) }),
+          });
+          if (!odpowiedz.ok) throw new Error(`Status ${odpowiedz.status}`);
+          // `data-z-pola="nazwa"` w podziękowaniu pokazuje, co wybrano w formularzu.
+          sukces.querySelectorAll<HTMLElement>('[data-z-pola]').forEach((el) => {
+            const pole = form.elements.namedItem(el.dataset.zPola!);
+            if (pole instanceof HTMLSelectElement) el.textContent = pole.selectedOptions[0].text;
+          });
+          form.hidden = true;
+          sukces.hidden = false;
+          sukces.focus();
+        } catch (err) {
+          console.error(err);
+          blad.hidden = false;
+        } finally {
+          przycisk.disabled = false;
+        }
+      });
+
+      this.querySelector('[data-ponow]')?.addEventListener('click', () => {
+        form.reset();
+        sukces.hidden = true;
+        form.hidden = false;
+        form.querySelector<HTMLElement>('input, select, textarea')?.focus();
+      });
+    }
+  }
+  customElements.define('formularz-wzajemni', FormularzWzajemni);
+</script>
+
+<style>
+  formularz-wzajemni { display: block; }
+  .blad { background: #fff; color: var(--fiolet-ciemny); border: 3px solid var(--koral); border-radius: 12px; padding: 12px 16px; }
+  [data-sukces]:focus { outline: none; }
+</style>

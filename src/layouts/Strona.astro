@@ -1,0 +1,47 @@
+---
+import '@fontsource/albert-sans/500.css';
+import '@fontsource/albert-sans/700.css';
+import '@fontsource/albert-sans/800.css';
+import '@fontsource/onest/500.css';
+import '@fontsource/onest/700.css';
+import '@fontsource/onest/800.css';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '../styles/global.css';
+import Naglowek from '../components/Naglowek.astro';
+import PasekGorny from '../components/PasekGorny.astro';
+import PilnaPomoc from '../components/PilnaPomoc.astro';
+import Stopka from '../components/Stopka.astro';
+
+interface Props { tytul: string; opis: string }
+const { tytul, opis } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>{tytul}</title>
+    <meta name="description" content={opis} />
+    <meta property="og:title" content={tytul} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <PasekGorny />
+    <Naglowek />
+    <main id="tresc">
+      <slot />
+      <PilnaPomoc />
+    </main>
+    <Stopka />
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 30; background: var(--fiolet-ciemny); color: #fff; padding: 12px 16px; border-radius: 10px; }
+  .skip:focus { left: 16px; color: #fff; }
+</style>

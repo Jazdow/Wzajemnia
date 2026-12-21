@@ -1,0 +1,14 @@
+---
+/** Kropka w kręgu: znak grupy. */
+interface Props { kolor: string; maly?: boolean }
+const { kolor, maly = false } = Astro.props;
+---
+
+<span class:list={['znak', { maly }]} style={`--kolor: ${kolor}`}><i></i></span>
+
+<style>
+  .znak { width: 56px; height: 56px; border-radius: 50%; border: 6px solid var(--kolor); box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; }
+  i { width: 18px; height: 18px; border-radius: 50%; background: var(--kolor); }
+  .maly { width: 36px; height: 36px; border-width: 4px; }
+  .maly i { width: 11px; height: 11px; }
+</style>

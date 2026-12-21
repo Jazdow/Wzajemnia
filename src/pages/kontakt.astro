@@ -1,0 +1,196 @@
+---
+import Formularz from '../components/Formularz.astro';
+import Zgoda from '../components/Zgoda.astro';
+import Strona from '../layouts/Strona.astro';
+import { SPRAWY } from '../data/sprawy';
+---
+
+<Strona
+  tytul="Kontakt | Wzajemnia"
+  opis="Napisz do Wzajemni: w sprawie grupy, współpracy z instytucją albo mediów. Spotykamy się na Osiedlu Jazdów w Warszawie."
+>
+  <section class="s-lil">
+    <div class="wrap stack pt-64 pb-64 gap-20">
+      <p class="fs-15" style="font-weight: 700">
+        <a href="/">Strona główna</a> / Kontakt
+      </p>
+      <h1 class="h-xl">Kontakt</h1>
+      <p class="fs-20 mw-820">Napisz do nas. Odpowiada ktoś z zespołu, zwykle w ciągu [ilu] dni roboczych.</p>
+    </div>
+  </section>
+
+  <section aria-label="Formularz kontaktowy">
+    <div class="wrap cluster pt-72 pb-96 gap-48 items-start">
+      <div class="stack gap-24" style="flex: 999 1 560px; min-width: 0">
+        <h2 style="font-size: clamp(28px, 3vw, 38px)">W jakiej sprawie piszesz?</h2>
+        <wybor-sprawy class="stack gap-24">
+          <div class="grid-fit gap-10" style="--min: 210px">
+            {SPRAWY.map((s, i) => (
+              <button type="button" class="sprawa" aria-pressed={i === 0 ? 'true' : 'false'} data-sprawa={s.id}>
+                {s.nazwa}
+              </button>
+            ))}
+          </div>
+          <div aria-live="polite">
+            {SPRAWY.map(
+              (s, i) =>
+                s.tekst && (
+                  <div class="card k-bez cluster items-center" style="gap: 14px 28px; padding: 22px 26px" data-podpowiedz={s.id} hidden={i !== 0}>
+                    <p style="flex: 1 1 320px">{s.tekst}</p>
+                    <a class="btn b-fiolet" href={s.href}>
+                      {s.cta}
+                    </a>
+                  </div>
+                ),
+            )}
+          </div>
+        </wybor-sprawy>
+
+        <div class="card k-lil p-36">
+          <Formularz nazwa="kontakt">
+            <input type="hidden" name="sprawa" value={SPRAWY[0].id} data-pole-sprawa />
+            <div class="grid-fit gap-16" style="--min: 220px">
+              <div>
+                <label for="pk-imie">Imię lub pseudonim</label>
+                <input id="pk-imie" name="imie" autocomplete="nickname" required type="text" />
+              </div>
+              <div>
+                <label for="pk-mail">E-mail</label>
+                <input id="pk-mail" name="email" autocomplete="email" required type="email" />
+              </div>
+            </div>
+            <div>
+              <label for="pk-msg">Wiadomość</label>
+              <textarea id="pk-msg" name="wiadomosc" required rows="6" style="min-height: 170px"></textarea>
+            </div>
+            <Zgoda id="pk-rodo">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</Zgoda>
+            <button class="btn b-braz self-start" type="submit">
+              Wyślij wiadomość
+            </button>
+            <div class="stack gap-12" slot="sukces">
+              <h3 class="fs-26 c-fiolet">Dziękujemy, wiadomość dotarła</h3>
+              <p>
+                Odpowiemy na adres, który podano w formularzu. Jeśli sprawa jest pilna, napisz na{' '}
+                <a class="bold" href="mailto:wzajemnia@jazdow.pl">
+                  wzajemnia@jazdow.pl
+                </a>
+                .
+              </p>
+              <button type="button" class="btn b-obrys self-start" data-ponow>
+                Napisz kolejną
+              </button>
+            </div>
+          </Formularz>
+        </div>
+      </div>
+
+      <aside class="stack gap-24" style="flex: 1 1 320px">
+        <div class="card k-ciem stack gap-12">
+          <h2 class="fs-24 c-zolty">Jesteś w kryzysie?</h2>
+          <p>Nie czekaj na naszą odpowiedź. Zadzwoń:</p>
+          <ul class="stack m-0 gap-4" style="padding-left: 20px">
+            <li>
+              <a href="tel:800702222">
+                <strong>800 70 2222</strong>
+              </a>
+              , Centrum Wsparcia, całą dobę
+            </li>
+            <li>
+              <a href="tel:116123">
+                <strong>116 123</strong>
+              </a>
+              , telefon zaufania dla dorosłych
+            </li>
+            <li>
+              <a href="tel:116111">
+                <strong>116 111</strong>
+              </a>
+              , dla dzieci i młodzieży
+            </li>
+            <li>
+              <a href="tel:112">
+                <strong>112</strong>
+              </a>
+              , zagrożenie życia
+            </li>
+          </ul>
+        </div>
+        <div class="card k-bez stack gap-10">
+          <h2 class="fs-24">Gdzie się spotykamy</h2>
+          <p>
+            <strong>Osiedle Jazdów, Warszawa</strong>
+          </p>
+          <p class="muted">
+            Za Parkiem Ujazdowskim, niedaleko Agrykoli. Grupy spotykają się w drewnianych domkach na osiedlu, adres podajemy przy każdej grupie.
+          </p>
+          <div class="ph r-16 bg-bialy" style="height: 200px">
+            Mapa: wejście na osiedle i domki
+          </div>
+          <p>
+            <strong>Dojazd:</strong> [przystanki, linie]
+          </p>
+          <p>
+            <strong>Dostępność:</strong> [progi, toaleta, wózek]
+          </p>
+        </div>
+        <div class="card k-lil stack gap-10">
+          <h2 class="fs-24">E-mail i media</h2>
+          <a class="bold" href="mailto:wzajemnia@jazdow.pl">
+            wzajemnia@jazdow.pl
+          </a>
+          <a class="bold" href="https://www.facebook.com/profile.php?id=61563483338002">
+            Facebook: Wzajemnia
+          </a>
+          <a class="bold" href="#">
+            Instagram [link]
+          </a>
+          <a class="bold" href="https://jazdow.pl">
+            Wolny Jazdów
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Strona>
+
+<script>
+  class WyborSprawy extends HTMLElement {
+    connectedCallback() {
+      const sprawy = this.querySelectorAll<HTMLElement>('[data-sprawa]');
+      const pole = document.querySelector<HTMLInputElement>('[data-pole-sprawa]')!;
+      sprawy.forEach((s) =>
+        s.addEventListener('click', () => {
+          sprawy.forEach((x) => x.setAttribute('aria-pressed', String(x === s)));
+          this.querySelectorAll<HTMLElement>('[data-podpowiedz]').forEach((p) => (p.hidden = p.dataset.podpowiedz !== s.dataset.sprawa));
+          pole.value = s.dataset.sprawa!;
+        }),
+      );
+    }
+  }
+  customElements.define('wybor-sprawy', WyborSprawy);
+</script>
+
+<style>
+  .sprawa {
+    min-height: 56px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 17px;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    background: #fff;
+    color: var(--fiolet-ciemny);
+    border: 2px solid var(--fiolet-jasny);
+  }
+  .sprawa:hover {
+    border-color: var(--fiolet);
+  }
+  .sprawa[aria-pressed='true'] {
+    background: var(--fiolet);
+    color: #fff;
+    border-color: var(--fiolet);
+  }
+</style>

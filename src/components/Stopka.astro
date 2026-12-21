@@ -1,0 +1,74 @@
+---
+import logo from '../assets/logo-jasne.svg';
+import { EMAIL, FACEBOOK } from '../data/kontakt';
+
+const SKROTY = [
+  ['/grupy', 'Znajdź grupę'],
+  ['/instytucje', 'Dla instytucji'],
+  ['/wiedza', 'Wiedza i narzędzia'],
+  ['/aktualnosci', 'Aktualności'],
+  ['/o-nas', 'O nas'],
+  ['/projekty', 'Projekty i finansowanie'],
+  ['/wesprzyj', 'Wesprzyj'],
+];
+const LOGOTYPY = ['Logo Wolny Jazdów', 'Logo m.st. Warszawa', 'Logo NIW CRSO, NOWEFIO', 'Logo FERS, Inkubator', 'Logo BORIS'];
+---
+
+<footer class="s-ciem">
+  <div class="wrap kolumny">
+    <div class="marka">
+      <img src={logo.src} width="120" height="117" alt="Wzajemnia, miejsce spotkań grupowych" />
+      <span>Innowacja społeczna Wolnego Jazdowa</span>
+    </div>
+    <nav aria-label="Na skróty">
+      <strong>Na skróty</strong>
+      {SKROTY.map(([href, nazwa]) => <a href={href}>{nazwa}</a>)}
+    </nav>
+    <div>
+      <strong>Kontakt</strong>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <span>Osiedle Jazdów, Warszawa</span>
+      <a href={FACEBOOK}>Facebook</a>
+      <a href="#">Instagram [link]</a>
+    </div>
+    <div>
+      <strong class="zolty">W skrócie, w innych językach</strong>
+      <a href="/w-skrocie#etr">Tekst łatwy do czytania</a>
+      <a href="/w-skrocie#ua" lang="uk">Українська</a>
+      <a href="/w-skrocie#ru" lang="ru">Русский</a>
+      <a href="/w-skrocie#en" lang="en">English</a>
+    </div>
+  </div>
+  <div class="wrap dol">
+    <div class="logotypy">{LOGOTYPY.map((l) => <div class="ph">{l}</div>)}</div>
+    <div class="finansowanie">
+      <span>Wzajemnię prowadzi Partnerstwo Wolny Jazdów.</span>
+      <span>Sfinansowano ze środków Biura Kultury M.St. Warszawy.</span>
+      <span>Sfinansowano przez Narodowy Instytut Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego ze środków Rządowego Programu Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030.</span>
+      <span>„Wzajemnia, miejsce spotkań grupowych” jest innowacją społeczną stworzoną przez Wojciecha Matejko w ramach Wolnego Jazdowa, rozwijaną i wspieraną przez Fundację Stocznia, KIK, Ośrodek Ewaluacji w ramach Inkubatora pomysłów finansowanego z Programu Fundusze Europejskie dla Rozwoju Społecznego. Partnerem merytorycznym Wzajemni jest Stowarzyszenie BORIS.</span>
+      <span>Zdjęcia: Wiktoria Antsipawa.</span>
+    </div>
+    <div class="prawne">
+      <a href="#">Polityka prywatności</a>
+      <a href="#">Deklaracja dostępności</a>
+      <a href="/projekty">Sprawozdania</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { font-size: 16px; }
+  a { color: var(--bez); }
+  a:hover { color: var(--zolty); }
+  strong { color: #fff; }
+  .zolty { color: var(--zolty); }
+  .kolumny { padding-top: 64px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+  .kolumny > * { display: flex; flex-direction: column; gap: 8px; }
+  .kolumny > .marka { gap: 14px; }
+  .kolumny > :not(.marka) a { align-self: flex-start; }
+  .dol { padding-bottom: 48px; display: flex; flex-direction: column; gap: 20px; }
+  .logotypy { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ph { width: 150px; height: 60px; font-size: 13px; border-radius: 10px; background: #fff; border-style: solid; border-color: #fff; }
+  .finansowanie { font-size: 14px; color: var(--fiolet-jasny); display: flex; flex-direction: column; gap: 4px; }
+  .prawne { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+</style>

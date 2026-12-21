@@ -1,0 +1,33 @@
+---
+import Status from './Status.astro';
+import Znak from './Znak.astro';
+import type { Grupa } from '../data/grupy';
+
+interface Props { grupa: Grupa; hidden?: boolean }
+const { grupa: g, hidden = false } = Astro.props;
+const doFormularza = g.href === '#zostaw';
+---
+
+<article class="card k-bez" data-tagi={g.tematy.join(' ')} hidden={hidden}>
+  <div class="glowa">
+    <Znak kolor={g.kolor} />
+    <div><h3>{g.nazwa}</h3><span class="muted">{g.dlaKogo}</span></div>
+  </div>
+  <p class="motto">„{g.motto}”</p>
+  <div class="termin">
+    <div><strong>{g.dzien}, {g.godzina}</strong><br /><span class="muted">{g.miejsce}, Osiedle Jazdów</span></div>
+    <Status status={g.status} />
+  </div>
+  <a class="btn b-zolty self-start mt-auto" href={doFormularza ? '/grupy#zostaw' : g.href} data-wybierz-grupe={doFormularza ? g.id : undefined}>{g.cta}</a>
+</article>
+
+<style>
+  article { display: flex; flex-direction: column; gap: 14px; border-radius: 32px; }
+  .glowa { display: flex; gap: 16px; align-items: center; }
+  .glowa div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  h3 { font-size: 24px; }
+  .glowa .muted { font-size: 16px; }
+  .termin { background: #fff; border-radius: 20px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .termin strong { font-size: 19px; }
+  .termin .muted { font-size: 15px; }
+</style>
