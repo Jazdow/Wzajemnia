@@ -1,19 +1,13 @@
 ---
-import Krag from '../components/Krag.astro';
 import Strona from '../layouts/Strona.astro';
 ---
 
-<Strona tytul="Nie ma takiej strony | Wzajemnia" opis="Nie znaleźliśmy strony pod tym adresem.">
-  <section class="s-lil">
-    <div class="wrap stack pt-64 pb-64 gap-20">
-      <Krag rozmiar={72} kropka={6} />
-      <h1 class="h-xl">Nie ma takiej strony</h1>
-      <p class="fs-20">Adres mógł się zmienić albo wkradła się literówka. Możesz zacząć od jednego z tych miejsc.</p>
-      <div class="cluster gap-12">
-        <a class="btn b-braz" href="/grupy">Znajdź grupę</a>
-        <a class="btn b-obrys" href="/">Strona główna</a>
-        <a class="btn b-obrys" href="/kontakt">Napisz do nas</a>
-      </div>
-    </div>
-  </section>
+<Strona jezyk="pl" tytul="Nie ma takiej strony | Wzajemnia" opis="Tej strony nie ma albo zmieniła adres.">
+  <div class="wrap sek stos">
+    <h1>Nie ma takiej strony</h1>
+    <p class="lead">Mogła zmienić adres. Zacznij od strony głównej albo zobacz grupy.</p>
+    <p lang="en">This page does not exist. <a href="/en">Go to the home page</a>.</p>
+    <p lang="uk">Такої сторінки немає. <a href="/ua">Перейти на головну</a>.</p>
+    <p><a class="btn" href="/">Strona główna</a> <a class="btn2" href="/grupy">Znajdź grupę</a></p>
+  </div>
 </Strona>

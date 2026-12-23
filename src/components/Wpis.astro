@@ -1,0 +1,17 @@
+---
+import type { Aktualnosc } from '../data/aktualnosci';
+import Zdjecie from './Zdjecie.astro';
+
+interface Props extends Aktualnosc { duzy?: boolean }
+const { zdjecie, kadr, data, dzial, tytul, zajawka, adres, duzy = false } = Astro.props;
+const zewnetrzny = adres?.startsWith('http');
+---
+
+<article class="wp">
+  <Zdjecie class="zd" src={zdjecie} alt="" sizes={duzy ? '(max-width: 820px) 100vw, 66vw' : '200px'} style={kadr && `object-position: ${kadr}`} />
+  <div>
+    <div class="meta"><span>{data}</span><span class="pil">{dzial}</span></div>
+    <h2>{adres ? <a href={adres} target={zewnetrzny ? '_blank' : undefined} rel={zewnetrzny ? 'noopener' : undefined}>{tytul}</a> : tytul}</h2>
+    <p>{zajawka}</p>
+  </div>
+</article>

@@ -1,0 +1,138 @@
+---
+import type { Jezyk } from '../i18n/jezyki';
+
+/**
+ * Wybór wpłaty. Drugi ekran to miejsce na bramkę płatności: operator nie jest
+ * jeszcze wybrany, więc formularz niczego nie wysyła ani nie pobiera.
+ */
+interface Props { jezyk: Jezyk }
+const { jezyk } = Astro.props;
+const t = {
+  pl: {
+    tytul: 'Wpłać darowiznę',
+    miesiac: 'Co miesiąc', raz: 'Jednorazowo',
+    coMiesiac: 'co miesiąc', jednorazowo: 'jednorazowo',
+    kwota: 'Kwota', inna: 'Inna', twojaKwota: 'Twoja kwota w złotych',
+    email: 'E-mail do potwierdzenia wpłaty',
+    list: 'Chcę raz w miesiącu dostać krótki list o tym, co dzieje się we Wzajemni',
+    wplacasz: 'Wpłacasz', dalej: 'Przejdź do płatności',
+    patronite: ['Wpłatę cykliczną zatrzymasz w każdej chwili. Wolisz Patronite? Możesz tam wspierać ', 'cały Wolny Jazdów', '.'],
+    bramka: 'Tu przekierujemy do bramki płatności', kwotaEtykieta: 'Kwota:',
+    ekran: 'EKRAN OPERATORA PŁATNOŚCI: BLIK, przelew, karta', wroc: 'Wróć i zmień kwotę',
+  },
+  en: {
+    tytul: 'Make a donation',
+    miesiac: 'Monthly', raz: 'One-off',
+    coMiesiac: 'every month', jednorazowo: 'once',
+    kwota: 'Amount in Polish złoty (PLN)', inna: 'Other', twojaKwota: 'Your amount in złoty (PLN)',
+    email: 'Email for the payment confirmation',
+    list: 'I would like to receive a short letter once a month about what is happening at Wzajemnia',
+    wplacasz: 'You are giving', dalej: 'Go to payment',
+    patronite: ['You can stop a regular donation at any time. Do you prefer Patronite? You can support ', 'all of Wolny Jazdów', ' there.'],
+    bramka: 'Here we will redirect you to the payment page', kwotaEtykieta: 'Amount:',
+    ekran: 'PAYMENT PROVIDER’S SCREEN: BLIK, bank transfer, card', wroc: 'Go back and change the amount',
+  },
+  ua: {
+    tytul: 'Зробити внесок',
+    miesiac: 'Щомісяця', raz: 'Одноразово',
+    coMiesiac: 'щомісяця', jednorazowo: 'одноразово',
+    kwota: 'Сума', inna: 'Інша', twojaKwota: 'Ваша сума у злотих',
+    email: 'Електронна пошта для підтвердження внеску',
+    list: 'Хочу раз на місяць отримувати короткий лист про те, що відбувається у Wzajemnia',
+    wplacasz: 'Ви вносите', dalej: 'Перейти до оплати',
+    patronite: ['Регулярний внесок можна зупинити будь-коли. Зручніше через Patronite? Там можна підтримати ', 'увесь Wolny Jazdów', '.'],
+    bramka: 'Тут ми перенаправимо вас на сторінку оплати', kwotaEtykieta: 'Сума:',
+    ekran: 'ЕКРАН ПЛАТІЖНОГО ОПЕРАТОРА: BLIK, переказ, картка', wroc: 'Повернутися і змінити суму',
+  },
+}[jezyk];
+const czestotliwosci = [
+  { tekst: t.miesiac, opis: t.coMiesiac },
+  { tekst: t.raz, opis: t.jednorazowo },
+];
+const kwoty = [20, 50, 100, 200];
+const DOMYSLNA = 50;
+---
+
+<wplata-wzajemni class="wid">
+  <form class="kolumna" data-ekran="wybor">
+    <h2>{t.tytul}</h2>
+    <div class="wyb" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+      {czestotliwosci.map((c, i) => <button type="button" class:list={['op', { 'op-on': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-czestotliwosc={c.opis}>{c.tekst}</button>)}
+    </div>
+    <div role="group" aria-labelledby="w-kwoty">
+      <strong id="w-kwoty" style="display: block; font-size: 16px; margin-bottom: 8px">{t.kwota}</strong>
+      <div class="wyb" style="grid-template-columns: repeat(auto-fit, minmax(84px, 1fr))">
+        {kwoty.map((k) => <button type="button" class:list={['op', { 'op-on': k === DOMYSLNA }]} aria-pressed={k === DOMYSLNA ? 'true' : 'false'} data-kwota={k}>{k} zł</button>)}
+        <button type="button" class="op" aria-pressed="false" data-kwota="inna">{t.inna}</button>
+      </div>
+    </div>
+    <div data-inna hidden><label for="w-kwota">{t.twojaKwota}</label><input id="w-kwota" type="number" min="5" step="1" /></div>
+    <div><label for="w-mail">{t.email}</label><input id="w-mail" type="email" autocomplete="email" /></div>
+    <div class="zgo"><input id="w-news" type="checkbox" /><label for="w-news">{t.list}</label></div>
+    <div class="pod" aria-live="polite">{t.wplacasz} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</div>
+    <button type="submit" class="btn btn-zolty">{t.dalej}</button>
+    <p class="muted" style="font-size: 16px">{t.patronite[0]}<a href="https://patronite.pl/jazdow" target="_blank" rel="noopener">{t.patronite[1]}</a>{t.patronite[2]}</p>
+  </form>
+  <div class="kolumna platnosc" data-ekran="platnosc" hidden>
+    <h2 tabindex="-1">{t.bramka}</h2>
+    <p>{t.kwotaEtykieta} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</p>
+    <div class="ph" style="height: 220px">{t.ekran}</div>
+    <button type="button" class="btn2" data-wroc style="align-self: flex-start">{t.wroc}</button>
+  </div>
+</wplata-wzajemni>
+
+<script>
+  class WplataWzajemni extends HTMLElement {
+    connectedCallback() {
+      const wybor = this.querySelector<HTMLFormElement>('[data-ekran="wybor"]')!;
+      const platnosc = this.querySelector<HTMLElement>('[data-ekran="platnosc"]')!;
+      const inna = this.querySelector<HTMLElement>('[data-inna]')!;
+      const pole = inna.querySelector('input')!;
+
+      const zaznaczony = (atrybut: string) => this.querySelector<HTMLElement>(`[${atrybut}].op-on`)!;
+
+      const pokaz = () => {
+        const kwota = zaznaczony('data-kwota').dataset.kwota!;
+        const czyInna = kwota === 'inna';
+        inna.hidden = !czyInna;
+        pole.required = czyInna;
+        pole.disabled = !czyInna;
+        const suma = `${czyInna ? pole.value || '…' : kwota} zł`;
+        this.querySelectorAll('[data-suma]').forEach((el) => (el.textContent = suma));
+        this.querySelectorAll('[data-jak]').forEach((el) => (el.textContent = zaznaczony('data-czestotliwosc').dataset.czestotliwosc!));
+      };
+
+      this.querySelectorAll<HTMLButtonElement>('.op').forEach((op) =>
+        op.addEventListener('click', () => {
+          op.parentElement!.querySelectorAll('.op').forEach((o) => {
+            o.classList.toggle('op-on', o === op);
+            o.setAttribute('aria-pressed', String(o === op));
+          });
+          pokaz();
+          if (op.dataset.kwota === 'inna') pole.focus();
+        }),
+      );
+      pole.addEventListener('input', pokaz);
+
+      wybor.addEventListener('submit', (e) => {
+        e.preventDefault();
+        wybor.hidden = true;
+        platnosc.hidden = false;
+        platnosc.querySelector('h2')!.focus();
+      });
+      this.querySelector('[data-wroc]')!.addEventListener('click', () => {
+        platnosc.hidden = true;
+        wybor.hidden = false;
+        zaznaczony('data-kwota').focus();
+      });
+      pokaz();
+    }
+  }
+  customElements.define('wplata-wzajemni', WplataWzajemni);
+</script>
+
+<style>
+  .kolumna { display: flex; flex-direction: column; gap: 24px; }
+  .platnosc { gap: 22px; }
+  .platnosc h2:focus { outline: none; }
+</style>

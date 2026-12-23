@@ -1,0 +1,123 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import PasyLogotypow from '../../components/PasyLogotypow.astro';
+import Zdjecie from '../../components/Zdjecie.astro';
+import komitetPozytku from '../../assets/partnerzy/komitet-pozytku.png';
+import niw from '../../assets/partnerzy/niw.svg';
+import nowefio from '../../assets/partnerzy/nowefio.png';
+import wolnyJazdow from '../../assets/partnerzy/wolny-jazdow.png';
+import domekJazdow from '../../assets/zdjecia/domek-jazdow.jpg';
+import wojciech from '../../assets/zdjecia/wojciech.jpg';
+import zofia from '../../assets/zdjecia/zofia.jpg';
+import '../../styles/strony/o-nas.css';
+---
+
+<Strona jezyk="ua" strona="o-nas" tytul="Про нас | Wzajemnia" opis="Wzajemnia є соціальною інновацією, яка виросла на варшавському Яздові. Ми поєднуємо самодопомогу з культурою: групи взаємної підтримки зустрічаються в закладах культури, а заклади вчаться бути для них добрим господарем. Назва походить від польського слова «wzajemny», тобто «взаємний».">
+<section class="ona">
+<div class="wrap">
+<p class="okr"><a href="/ua">Головна сторінка</a> / Про нас</p>
+<div class="ona-g">
+<h1>Про нас</h1>
+<p class="duz">Wzajemnia є соціальною інновацією, яка виросла на варшавському Яздові. Ми поєднуємо самодопомогу з культурою: групи взаємної підтримки зустрічаються в закладах культури, а заклади вчаться бути для них добрим господарем. Назва походить від польського слова «wzajemny», тобто «взаємний».</p>
+</div>
+<nav aria-label="На цій сторінці">
+<a class="btn2" href="#historia">Звідки ми взялися</a>
+<a class="btn2" href="#zespol">Команда</a>
+<a class="btn2" href="#jazdow">Wolny Jazdów</a>
+<a class="btn2" href="#partnerzy">Партнери та спонсори</a>
+<a class="btn2" href="/ua/projekty">Проєкти та фінансування</a>
+</nav>
+</div>
+</section>
+
+<section id="historia" aria-labelledby="historia-h">
+<div class="wrap sek">
+<h2 id="historia-h">Звідки ми взялися</h2>
+<ol class="his">
+<li style="--h: #A9786C"><strong>2022</strong><span><b>Маніфест і перші групи.</b> Записуємо, у що віримо: самодопомога, поєднана з культурою, і установи, які дають їй місце надовго. У жовтні починаємо випробовувати Культурний центр самодопомоги (Kulturalne Centrum Samopomocy) на Яздові та в Dom Kultury Śródmieście. Нам допомагають Інкубатор Фундації Stocznia та Об’єднання BORIS.</span></li>
+<li style="--h: #853E36"><strong>2023</strong><span><b>Путівник і нагорода.</b> Завершуємо випробування і видаємо перший путівник для закладів культури. Восени отримуємо Варшавську нагороду культурної освіти в категорії «Інклюзивні процеси та доступність».</span></li>
+<li style="--h: #6E54A0"><strong>2024</strong><span><b>Перший грант від міста.</b> Завдяки підтримці Бюро культури столичного міста Варшави на Яздові діє вже 12 груп, а в них 142 людини.</span></li>
+<li style="--h: #8264A9"><strong>2025</strong><span><b>Нова назва.</b> З Фундацією Stocznia, KIK та Ośrodek Ewaluacji спрощуємо модель і готуємо її для бібліотек. Відтепер ми Wzajemnia, місце групових зустрічей.</span></li>
+<li style="--h: #6A4D8F"><strong>2026</strong><span><b>Wzajemnia в Польщі.</b> У восьми бібліотеках діє від 12 до 14 груп. Видаємо посібник і порадник із фасилітації. На Яздові зустрічається 13 груп, а впродовж року приходить понад 250 людей.</span></li>
+</ol>
+
+</div>
+</section>
+
+<section class="bez" aria-labelledby="wartosci">
+<div class="wrap sek">
+<h2 id="wartosci" style="margin-bottom: clamp(36px, 4vw, 52px)">Що для нас важливо</h2>
+<div class="wier" style="--lin: #C7A097">
+<div><h3>Суб’єктність і власна сила</h3><p>Люди в групах не є отримувачами допомоги. Вони самі вирішують, чим група займається і як діє.</p></div>
+<div><h3>Спільнота</h3><p>Групи людей зі схожим досвідом краще справляються з труднощами, бо спираються на власні та спільні ресурси.</p></div>
+<div><h3>Партнерство</h3><p>Групи й установи співпрацюють на рівних, з користю для обох сторін.</p></div>
+<div><h3>Доступність культури</h3><p>Культура існує також для людей у складній життєвій ситуації. Участь у групах і подіях для них безкоштовна.</p></div>
+<div><h3>Тривалість</h3><p>Замість разової допомоги постійна присутність: те саме місце, той самий час, упродовж довгого часу.</p></div>
+<div><h3>Спільне творення культури</h3><p>Групи не лише користуються програмою, а й самі створюють події та ініціативи.</p></div>
+</div>
+</div>
+</section>
+
+<section id="zespol" aria-labelledby="zespol-h">
+<div class="wrap sek">
+<h2 id="zespol-h">Команда</h2>
+<div class="zes">
+<article>
+<Zdjecie class="zes-f" src={wojciech} alt="Войцех Матейко, усміхнений чоловік в окулярах і світлій сорочці, за ним кольоровий знак Wzajemnia" />
+<div class="opis">
+<h3>Войцех Матейко</h3>
+<strong>Автор інновації, координатор програми, тренер</strong>
+<p>Соціолог, культурний аніматор і танцівник буто. Член правління і один із засновників Wolny Jazdów. Координував Відкритий університет Яздів, Фестиваль Відкритий Яздів і проєкти спільного управління селищем, а також започаткував загальнопольську мережу «Місцеві господарі» (Lokalni Gospodarze). Придумав Wzajemnia і впроваджував її на Яздові та у варшавських будинках культури, за що у 2023 році отримав Варшавську нагороду культурної освіти.</p>
+<a href="mailto:wojtek@jazdow.pl">wojtek@jazdow.pl</a>
+</div>
+</article>
+<article>
+<Zdjecie class="zes-f" src={zofia} alt="Зофія Стопа, жінка в рожевій шапці та темно-синій блузці, за нею кольоровий знак Wzajemnia" />
+<div class="opis">
+<h3>Зофія Стопа</h3>
+<strong>Фасилітаторка груп, тренерка</strong>
+<p>Антропологиня і культурна аніматорка. Закінчила Холістичну школу тренерів і курс Kioski Troski про психічне здоров’я, навчається у Школі тренерів груп підтримки Фундації Sto Pociech та в INTRA. Із 2023 року супроводжує групи взаємної підтримки у Wolny Jazdów. Вела зустрічі «Мистецтво спільноти», співпрацювала, зокрема, з Музеєм історії польських євреїв POLIN, Домом зустрічей з історією та Центром KARTA.</p>
+<a href="mailto:zofia@jazdow.pl">zofia@jazdow.pl</a>
+</div>
+</article>
+</div>
+<p class="lead" style="margin-top: clamp(48px, 5.4vw, 72px); max-width: 820px">Разом із нами Wzajemnia творять лідерки й лідери груп на Яздові та фасилітатори в бібліотеках і будинках культури.</p>
+
+</div>
+</section>
+
+<section id="jazdow" class="jaz" aria-labelledby="jazdow-h">
+<Zdjecie src={domekJazdow} alt="Верх дерев’яного фінського будиночка серед дерев, над ним світле небо" />
+<div class="wrap">
+<div class="jaz-t">
+<a class="jaz-l" href="https://wolnyjazdow.pl/" target="_blank" rel="noopener"><Zdjecie src={wolnyJazdow} alt="Wolny Jazdów" /></a>
+<h2 id="jazdow-h">Ми частина Wolny Jazdów</h2>
+<p>За Wzajemnia стоїть Wolny Jazdów, федерація громадських організацій, які спільно дбають про селище Яздів. Це зелений острівець дерев’яних фінських будиночків у центрі Варшави, за Уяздовським парком, перше житлове селище, збудоване в повоєнній Варшаві.</p>
+<p>Яздів уже багато років є місцем громадських інновацій: перших спільних городів, міських пасік і громадських консультацій. Групи Wzajemnia зустрічаються в осідку організації та в будиночках партнерських організацій у селищі.</p>
+<a href="https://jazdow.pl">Перейти на сайт Wolny Jazdów</a>
+
+</div>
+</div>
+</section>
+
+<section id="partnerzy" class="lila ptn" aria-labelledby="partnerzy-h">
+<div class="wrap">
+<h2 id="partnerzy-h">Партнери та спонсори</h2>
+<p class="lead" style="max-width: 820px; margin-top: 22px">Wzajemnia не з’явилася б без цих організацій та установ. Натисніть на логотип, щоб дізнатися про них.</p>
+</div>
+<PasyLogotypow jezyk="ua" tworza="Творять це з нами" finansuja="Фінансують нас" />
+<div class="wrap">
+<div class="wier" style="--lin: #A88CC2">
+<div><h3>Об’єднання BORIS</h3><p>Із 2022 року підтримує нас як експертний партнер. Має багаторічний досвід у самодопомозі.</p></div>
+<div><h3>Фундація Stocznia</h3><p>Веде Inkubator pomysłów (Інкубатор ідей), у якому Wzajemnia виникла і в якому далі розвивається.</p></div>
+<div><h3>FRSI</h3><p>Фундація розвитку інформаційного суспільства. Завдяки її мережі ми дійшли з Wzajemnia до бібліотек.</p></div>
+<div><h3>KIK та Ośrodek Ewaluacji</h3><p>Партнери Inkubator pomysłów. Ośrodek Ewaluacji дослідив, що Wzajemnia змінює в бібліотеках.</p></div>
+</div>
+<div class="niw">
+<div><h3>Цей сайт створено завдяки гранту</h3><p>Профінансовано Національним інститутом свободи - Центром розвитку громадянського суспільства з коштів Урядової програми Фонд громадянських ініціатив NOWEFIO на 2021–2030 роки.</p></div>
+<div class="niw-l"><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><img src={niw.src} alt="Національний інститут свободи, Центр розвитку громадянського суспільства" style="height: 46px"></a><a href="https://www.gov.pl/web/pozytek" target="_blank" rel="noopener"><Zdjecie src={komitetPozytku} alt="Комітет у справах суспільної користі" style="height: 38px" /></a><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={nowefio} alt="Програма NOWEFIO" style="height: 38px" /></a></div>
+</div>
+<p style="max-width: 820px; margin-top: 36px">Суми і проєкти описуємо в розділі <a href="/ua/projekty">Проєкти та фінансування</a>. Де діють наші групи, побачите <a href="/ua/instytucje#gdzie">на мапі</a>.</p>
+</div>
+</section>
+</Strona>

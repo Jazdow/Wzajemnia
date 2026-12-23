@@ -1,0 +1,73 @@
+---
+import { EMAIL } from '../data/kontakt';
+import type { Jezyk } from '../i18n/jezyki';
+import Formularz from './Formularz.astro';
+
+interface Props { jezyk: Jezyk }
+const { jezyk } = Astro.props;
+const t = {
+  pl: {
+    imie: 'Imię lub pseudonim',
+    email: 'E-mail',
+    wiadomosc: 'Wiadomość',
+    podpowiedz: 'Jeśli piszesz w sprawie grupy albo szkolenia, podaj nazwę.',
+    zgoda: 'Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.',
+    polityka: 'Polityka prywatności',
+    wyslij: 'Wyślij wiadomość',
+    pilne: 'Pilna sprawa? Nie czekaj na odpowiedź,',
+    numery: 'zobacz numery pomocy',
+    dziekujemy: 'Dziękujemy, wiadomość dotarła',
+    odpowiemy: 'Odpowiemy na adres, który podano w formularzu. Jeśli sprawa jest pilna, napisz na',
+    ponow: 'Napisz kolejną',
+  },
+  en: {
+    imie: 'Name or nickname',
+    email: 'Email',
+    wiadomosc: 'Message',
+    podpowiedz: 'If you are writing about a group or a training session, please give its name.',
+    zgoda: 'I agree to the processing of my data so that you can reply to my message.',
+    polityka: 'Privacy policy',
+    wyslij: 'Send message',
+    pilne: 'Is it urgent? Do not wait for our reply,',
+    numery: 'see the helpline numbers',
+    dziekujemy: 'Thank you, we have received your message',
+    odpowiemy: 'We will reply to the address given in the form. If the matter is urgent, write to',
+    ponow: 'Write another one',
+  },
+  ua: {
+    imie: 'Ім’я або псевдонім',
+    email: 'Електронна пошта',
+    wiadomosc: 'Повідомлення',
+    podpowiedz: 'Якщо пишете щодо групи або навчання, вкажіть назву.',
+    zgoda: 'Погоджуюся на обробку даних, щоб отримати відповідь на повідомлення.',
+    polityka: 'Політика конфіденційності',
+    wyslij: 'Надіслати повідомлення',
+    pilne: 'Термінова справа? Не чекайте на відповідь,',
+    numery: 'подивіться номери допомоги',
+    dziekujemy: 'Дякуємо, повідомлення отримано',
+    odpowiemy: 'Ми відповімо на адресу, вказану у формі. Якщо справа термінова, напишіть на',
+    ponow: 'Написати ще одне',
+  },
+}[jezyk];
+---
+
+<Formularz nazwa="kontakt" jezyk={jezyk}>
+  <div class="dwoje">
+    <div><label for="k-imie">{t.imie}</label><input id="k-imie" name="imie" type="text" autocomplete="name" /></div>
+    <div><label for="k-mail">{t.email}</label><input id="k-mail" name="email" type="email" autocomplete="email" required /></div>
+  </div>
+  <div>
+    <label for="k-msg">{t.wiadomosc}</label>
+    <p class="muted" id="k-msg-opis" style="margin: 0 0 8px; font-size: 16px">{t.podpowiedz}</p>
+    <textarea id="k-msg" name="wiadomosc" rows="6" style="min-height: 180px" aria-describedby="k-msg-opis" required></textarea>
+  </div>
+  {/* Adres polityki prywatności do uzupełnienia, gdy powstanie podstrona. */}
+  <div class="zgo"><input id="k-rodo" name="zgoda" value="tak" type="checkbox" required /><label for="k-rodo">{t.zgoda} <a href="#">{t.polityka}</a></label></div>
+  <button class="btn" type="submit" style="align-self: flex-start">{t.wyslij}</button>
+  <p>{t.pilne} <a href="#kryzys">{t.numery}</a>.</p>
+  <div slot="sukces" style="display: flex; flex-direction: column; gap: 14px; margin-top: 24px">
+    <h3>{t.dziekujemy}</h3>
+    <p>{t.odpowiemy} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    <button type="button" class="btn2" data-ponow style="align-self: flex-start">{t.ponow}</button>
+  </div>
+</Formularz>

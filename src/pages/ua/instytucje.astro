@@ -1,0 +1,209 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import MapaMiast from '../../components/MapaMiast.astro';
+import Zdjecie from '../../components/Zdjecie.astro';
+import ksiazki from '../../assets/zdjecia/ksiazki.jpg';
+import modelDomku from '../../assets/zdjecia/model-domku.jpg';
+import okladkaKrokPoKroku from '../../assets/zdjecia/okladka-krok-po-kroku.jpg';
+import okladkaPoradnikFacylitacji from '../../assets/zdjecia/okladka-poradnik-facylitacji.jpg';
+import wojciechMale from '../../assets/zdjecia/wojciech-male.jpg';
+import zofiaMale from '../../assets/zdjecia/zofia-male.jpg';
+import '../../styles/strony/instytucje.css';
+---
+
+<Strona jezyk="ua" strona="instytucje" tytul="Відкрийте Wzajemnia у себе | Wzajemnia" opis="Ми допоможемо вашій бібліотеці, будинку культури або іншій установі відкрити місце, де групи взаємної підтримки зустрічаються регулярно, безкоштовно й безпечно.">
+<section class="bez">
+<div class="wrap nag">
+<div class="nag-t">
+<p class="okr"><a href="/ua">Головна сторінка</a> / Відкрити у себе</p>
+<h1>Відкрийте Wzajemnia у себе</h1>
+<p class="lead">Ми допоможемо вашій бібліотеці, будинку культури або іншій установі відкрити місце, де групи взаємної підтримки зустрічаються регулярно, безкоштовно й безпечно.</p>
+<p>Вам не потрібен психолог у команді. Людину, яка супроводжуватиме групу взаємної підтримки, ми підготуємо до цієї ролі, а потім будемо поруч на кожному етапі.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a class="btn" href="#szkolenia">Переглянути навчання</a>
+<a class="btn2" href="#wiedza">Матеріали для завантаження</a>
+</div>
+</div>
+<div class="dom" style="--k: 38%">
+<span class="dach tylko-ozdoba" style="background: #853E36" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={modelDomku} alt="Маленька дерев’яна модель фінського будиночка стоїть на столі на сонці" style="object-position: 78% 50%" pierwsze /></div>
+</div>
+</div>
+</section>
+
+<section id="szkolenia" aria-labelledby="szkolenia-h">
+<div class="wrap sek">
+<h2 id="szkolenia-h">Навчання для установ</h2>
+<p class="lead" style="max-width: 1040px; margin-top: 18px">Почніть із безкоштовного воркшопу та перевірте, чи Wzajemnia є ідеєю для вас. Навчання із впровадження ми саме готуємо.</p>
+<div class="ter">
+<div class="ter-g"><h3>Найближчі ознайомчі воркшопи</h3><p>Три дати, та сама програма: ідея самодопомоги, як працює Wzajemnia, з чого почати у своїй установі та де знайти кошти. Безкоштовно, кількість місць обмежена.</p></div>
+<ol>
+<li><div><strong class="disp">26 січня</strong><span>вівторок, 10:00 до 16:00</span></div><div><strong>Варшава</strong><span>Селище Яздів (Osiedle Jazdów), адреса у формі</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdqH6pwvoeg3y6NHAKnKWo8JBcn6OwdkwMoj631tUVjjoJy2A/viewform" target="_blank" rel="noopener" aria-label="Записатися на воркшоп 26 січня у Варшаві (нова вкладка)">Записатися</a></li>
+<li><div><strong class="disp">2 лютого</strong><span>вівторок, 10:00 до 16:00</span></div><div><strong>Краків</strong><span>Cricoteka, ul. Nadwiślańska 2-4, разом із Psycholog w Kulturze</span></div><a class="btn btn-j" href="/ua/kontakt" aria-label="Напишіть нам щодо воркшопу 2 лютого в Кракові">Напишіть, щоб записатися</a></li>
+<li><div><strong class="disp">24 лютого</strong><span>середа, 10:00 до 16:00</span></div><div><strong>Варшава</strong><span>Селище Яздів (Osiedle Jazdów), адреса у формі</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdqH6pwvoeg3y6NHAKnKWo8JBcn6OwdkwMoj631tUVjjoJy2A/viewform" target="_blank" rel="noopener" aria-label="Записатися на воркшоп 24 лютого у Варшаві (нова вкладка)">Записатися</a></li>
+</ol>
+</div>
+<div class="szk">
+<div><h3>Перший крок до Wzajemnia</h3><p>Воркшоп для лідерок і лідерів самоорганізованих груп: як зібрати людей, як провести перші зустрічі, як ділитися відповідальністю.</p><p class="muted" style="font-size: 16px">Безкоштовно. Дати повідомляємо в <a href="/ua/aktualnosci">новинах</a>.</p></div>
+<div><h3>Супервізії для команд</h3><p>Для команд бібліотек і закладів культури, які вже працюють із групами. Ми проводимо їх удвох.</p></div>
+<div><h3>Навчальні візити на Яздів</h3><p>Приїжджайте подивитися, як Wzajemnia працює щодня: розмови з фасилітаторами та лідерами груп, прогулянка селищем.</p></div>
+<div><h3>Консультації</h3><p>Розмова про вашу ситуацію: з чого почати, яку групу обрати, що робити, коли на першу зустріч ніхто не приходить.</p></div>
+<div><h3>Мережа фасилітаторів</h3><p>Обмін досвідом із людьми, які ведуть Wzajemnia в інших містах. Ми зустрічаємося в закритій <a href="https://www.facebook.com/groups/2077676012773934" target="_blank" rel="noopener">групі у Facebook</a>.</p></div>
+</div>
+
+</div>
+</section>
+
+<section class="lila" aria-labelledby="dlaczego">
+<div class="wrap sek dla">
+<h2 id="dlaczego">Чому це варто</h2>
+<div class="dla-l">
+<div><h3>Відповідь на самотність</h3><p>Групи дають людям регулярний контакт із тими, хто розуміє, бо сам через це проходить. У нашому опитуванні 93,9% людей із груп відповіли, що почуваються менш самотніми.</p></div>
+<div><h3>Нова роль установи</h3><p>Бібліотека чи будинок культури стає місцем, куди приходять також по стосунки й підтримку, а не лише по книжку чи на заняття.</p></div>
+<div><h3>Згодом групи стають самостійними</h3><p>Установа є господарем місця, а група поступово бере на себе відповідальність за свої зустрічі.</p></div>
+<div><h3>Культура, створена разом</h3><p>Групи долучаються до програми установи й самі починають створювати події.</p></div>
+</div>
+</div>
+</section>
+
+<section class="licz" aria-labelledby="liczby-h" id="liczby">
+<div class="wrap" style="padding-top: clamp(60px, 6.4vw, 84px); padding-bottom: clamp(64px, 7vw, 92px)">
+<h2 id="liczby-h" style="font-size: clamp(30px, 3.4vw, 44px)">Wzajemnia в цифрах</h2>
+<div class="licz-l">
+<div><strong>30</strong><span>груп ми підтримали з 2022 року у Варшаві та на Яздові</span></div>
+<div><strong>~300</strong><span>людей у групах, зі спільнот 9 країн</span></div>
+<div><strong>12–14</strong><span>груп діяло у 2026 році у 8 бібліотеках Польщі, 10 із них виникли з нуля</span></div>
+<div><strong>93,9%</strong><span>учасниць і учасників почуваються менш самотніми (наше опитування, листопад 2025, 51 людина)</span></div>
+</div>
+
+</div>
+</section>
+
+<section id="sciezka" aria-labelledby="sciezka-h">
+<div class="wrap sek sci">
+<div class="stos">
+<h2 id="sciezka-h">Шлях до власної групи</h2>
+<p>Від рішення до самостійної групи, зазвичай приблизно за три місяці. Не потрібно робити все одразу. Увесь шлях описано в <a href="#wiedza">посібнику</a>.</p>
+
+</div>
+<div>
+<details><summary><span class="nr" style="--t: #E0D3E8; --n: #291D46">0<span style="position: absolute; opacity: 0">.</span></span>Рішення</summary><p>Ви обговорюєте в установі: навіщо вам Wzajemnia і чи знайдете ви для неї залу та час однієї людини. <strong>Рухайтеся далі, коли</strong> керівництво і команда хочуть спробувати.</p></details>
+<details><summary><span class="nr" style="--t: #CDB9DC; --n: #291D46">1<span style="position: absolute; opacity: 0">.</span></span>Підготовка установи</summary><p>Ви обираєте залу та людину, яка супроводжуватиме групу, розподіляєте ролі, упорядковуєте правила, захист персональних даних (RODO) і стандарти захисту неповнолітніх. <strong>Рухайтеся далі, коли</strong> є місце, людина і документи.</p></details>
+<details><summary><span class="nr" style="--t: #A88CC2; --n: #291D46">2<span style="position: absolute; opacity: 0">.</span></span>Навчання, вивчення потреб і вибір групи</summary><p>Фасилітатор чи фасилітаторка читає посібник і бере участь у навчанні та воркшопах, які ми готуємо. Уже під час них ви разом з’ясовуєте, кому в околиці потрібна група, що вже діє і хто може допомогти, та обираєте першу групу. <strong>Рухайтеся далі, коли</strong> ця людина почувається готовою і ви знаєте, для кого буде група.</p></details>
+<details><summary><span class="nr" style="--t: #8264A9; --n: #fff">3<span style="position: absolute; opacity: 0">.</span></span>Набір</summary><p>Ви оголошуєте набір простою, привітною мовою. Іноді його потрібно повторити. <strong>Рухайтеся далі, коли</strong> щонайменше 6 людей хочуть прийти.</p></details>
+<details><summary><span class="nr" style="--t: #6A4D8F; --n: #fff">4<span style="position: absolute; opacity: 0">.</span></span>Перші зустрічі</summary><p>Група знайомиться і записує свої домовленості. Зустрічі веде фасилітатор чи фасилітаторка. <strong>Рухайтеся далі, коли</strong> люди хочуть повертатися.</p></details>
+<details><summary><span class="nr" style="--t: #EFC726; --n: #291D46">5<span style="position: absolute; opacity: 0">.</span></span>Самостійна група</summary><p>Група поступово бере ведення на себе. Установа залишається господарем місця. <strong>Рухайтеся далі, коли</strong> група зустрічається сама, бо хоче.</p></details>
+</div>
+</div>
+</section>
+
+<section id="wiedza" class="bez" aria-labelledby="wiedza-h">
+<div class="wrap sek">
+<h2 id="wiedza-h">Матеріали для завантаження</h2>
+<div class="nas">
+<p class="etk">Від нас</p>
+<div class="nas-l">
+<article>
+<a class="okl" href="/pliki/wzajemnia-krok-po-kroku.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Zdjecie src={okladkaKrokPoKroku} alt="" /></a>
+<div>
+<h3>Wzajemnia крок за кроком</h3>
+<p>Посібник із впровадження для бібліотек та інших закладів культури: як підготуватися і створити групу. У ньому є сценарії перших зустрічей, зразки правил, 15 карток для рефлексії та джерела фінансування. Польською мовою.</p>
+<a class="btn" href="/pliki/wzajemnia-krok-po-kroku.pdf" target="_blank" rel="noopener">Завантажити польською, 1 МБ</a>
+<span class="muted">176 сторінок</span>
+</div>
+</article>
+<article>
+<a class="okl" href="/pliki/poradnik-facylitacji-i-moderacji.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Zdjecie src={okladkaPoradnikFacylitacji} alt="" /></a>
+<div>
+<h3>Посібник із фасилітації та модерації</h3>
+<p>Як підтримувати розмову, стосунки та розвиток групи: коло висловлювань, активне слухання, ролі в групі та складні моменти. Польською мовою.</p>
+<a class="btn" href="/pliki/poradnik-facylitacji-i-moderacji.pdf" target="_blank" rel="noopener">Завантажити польською, 0,5 МБ</a>
+<span class="muted">90 сторінок</span>
+</div>
+</article>
+</div>
+<p class="muted lic">Автори: Войцех Матейко і Зофія Стопа. Видавець: Фундація Stocznia, 2026. Ви можете вільно ними користуватися і поширювати їх, зазначаючи авторів (ліцензія CC BY 4.0).</p>
+
+</div>
+</div>
+<div class="inni" id="literatura">
+<div class="wrap">
+<div class="inni-g">
+<div><p class="etk">Від інших</p><h3>Безкоштовна література про самодопомогу</h3></div>
+<p>Це не наші видання. Ми зібрали ті, які варто знати і які можна безкоштовно прочитати в інтернеті.</p>
+</div>
+<div class="inni-l">
+<div>
+<h4>Польською мовою</h4>
+<ul>
+<li><a href="https://www.rcin.org.pl/ifis/dlibra/publication/21220/edition/32291/content" target="_blank" rel="noopener"><strong>Взаємна допомога як чинник розвитку</strong></a><span>Петро Кропоткін. Класика з початку XX століття, з якої багато чого почалося.</span></li>
+<li><a href="https://kn.pfron.org.pl/kne/articles/archive/nr-iii201932/512,Grupy-samopomocowe-osob-chorujacych-psychicznie.html" target="_blank" rel="noopener"><strong>Групи самодопомоги людей із психічними захворюваннями</strong></a><span>Aleksandra Zadrożna, квартальник „Niepełnosprawność”, PFRON, 2019</span></li>
+<li><a href="https://www.aps.edu.pl/media/2272077/grupa-wsparcia-trop.pdf" target="_blank" rel="noopener"><strong>Група підтримки TROP</strong></a><span>„Postępy Psychiatrii i Neurologii”, 2016. Про групу, яку ми приймаємо на Яздові</span></li>
+<li><a href="https://www.bag-selbsthilfe.de/fileadmin/user_upload/_Informationen_fuer_SELBSTHILFE-AKTIVE/Projekte/Migration/Was_ist_Selbsthife_polnisch.pdf" target="_blank" rel="noopener"><strong>Самодопомога, що це таке насправді?</strong></a><span>Коротка брошура польською, BAG Selbsthilfe, Німеччина</span></li>
+<li><a href="https://stowarzyszeniemudita.pl/wp-content/uploads/2024/06/Grupy-wsparcia_manual_Stowarzyszenie-Mudita-i-Mercy-Corps.pdf" target="_blank" rel="noopener"><strong>Групи підтримки для біженців, які мають інвалідність або члена родини з інвалідністю</strong></a><span>Покроковий посібник зі сценарієм і вправами, Stowarzyszenie Mudita, 2023</span></li>
+<li><a href="https://banksamopomocy.fam.org.pl/wp-content/uploads/2021/03/1.-Bank-Samopomocy-cz.1-skonwertowany.pdf" target="_blank" rel="noopener"><strong>Як створювати й вести групи самодопомоги старших людей</strong></a><span>Bank Samopomocy, частина 1. У <a href="http://samopomoc.fam.org.pl/wp-content/uploads/2020/11/2.-cz%C4%99sc-II-Materia%C5%82y-samopomoc..pdf" target="_blank" rel="noopener">частині 2</a>: перша зустріч, правила і сценарій</span></li>
+<li><a href="https://ejournals.eu/czasopismo/niepelnosprawnosc/artykul/co-mozna-wlasnymi-silami-przyklad-aktywnosci-samopomocowej-grupy-rodzicow-i-opiekunow-osob-z-autyzmem-i-zespolem-aspergera-z-olsztyna" target="_blank" rel="noopener"><strong>Що можна зробити власними силами?</strong></a><span>Bożena Chrostowska, 2018. Про групу самодопомоги батьків людей з аутизмом з Ольштина</span></li>
+<li><a href="http://www.osl.org.pl/jak-prowadzic-grupe-samopomocowa-w-procesie-osl/" target="_blank" rel="noopener"><strong>Як вести групу самодопомоги в процесі організації місцевої спільноти?</strong></a><span>Коротка стаття для людей, які організовують місцеву спільноту</span></li>
+<li class="pap"><strong>Від допомоги до самодопомоги</strong><span>Лише на папері: ред. Paweł Jordan, Centrum Wspierania Aktywności Lokalnej CAL, 2003. Запитайте в бібліотеці.</span></li>
+</ul>
+</div>
+<div>
+<h4>Англійською мовою</h4>
+<ul>
+<li lang="en"><a href="https://www.mind.org.uk/about-us/our-policy-work/side-by-side/peer-support-in-your-community-a-toolkit/" target="_blank" rel="noopener"><strong>Peer support in your community: a toolkit</strong></a><span>Mind</span></li>
+<li lang="en"><a href="https://mind.org.uk/about-us/our-policy-work/women-side-by-side/women-side-by-side-toolkit/introduction/" target="_blank" rel="noopener"><strong>Women Side by Side toolkit</strong></a><span>Mind</span></li>
+<li lang="en"><a href="https://scottishrecovery.net/?p=4754" target="_blank" rel="noopener"><strong>Peer Group Facilitation guides</strong></a><span>Scottish Recovery Network</span></li>
+<li lang="en"><a href="https://www.shareable.net/mutual-aid-101-toolkit-pdf/" target="_blank" rel="noopener"><strong>Mutual Aid 101: Solidarity, Survival, and Resistance</strong></a><span>Shareable, 2025</span></li>
+<li lang="en"><a href="https://commonslibrary.org/mutual-aid-an-introduction/" target="_blank" rel="noopener"><strong>Mutual Aid: An Introduction</strong></a><span>Josie Sparrow, Commons Library</span></li>
+<li lang="en"><a href="https://www.gutenberg.org/ebooks/4341" target="_blank" rel="noopener"><strong>Mutual Aid: A Factor of Evolution</strong></a><span>Петро Кропоткін, Project Gutenberg</span></li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section aria-labelledby="gdzie">
+<MapaMiast jezyk="ua">
+<h2 id="gdzie">Де вже працює Wzajemnia</h2>
+<p>У Варшаві Wzajemnia поки що працює в одному місці: у селищі Яздів, із 2022 року. У 2026 році групи зустрічалися також у восьми бібліотеках Польщі. На мапі ті, які ведуть їх далі і хочуть тут бути.</p>
+<Fragment slot="pod"><p>Натисніть на точку на мапі, щоб побачити контакт.</p></Fragment>
+</MapaMiast>
+</section>
+
+<section class="lila" aria-labelledby="faq-inst">
+<div class="wrap sek pie">
+<div class="stos">
+<h2 id="faq-inst" style="font-size: clamp(32px, 3.5vw, 46px)">Запитання, які ми чуємо найчастіше</h2>
+<p>Немає вашого запитання? Напишіть нам.</p>
+</div>
+<div class="faq faq-b">
+<details><summary>Чи потрібен нам психолог?</summary><p>Ні. Потрібна людина, підготовлена до ролі фасилітаторки чи фасилітатора групи взаємної підтримки. Цієї ролі можна навчитися на наших навчаннях і з посібника, психологічна освіта не є обов’язковою. Важливі також супервізія і простий перелік місць, куди можна скерувати людину, коли тема виходить за межі можливостей групи.</p></details>
+<details><summary>Скільки часу займає впровадження?</summary><p>За нашою оцінкою, близько трьох місяців: від рішення, через навчання і набір, до перших зустрічей групи. Мотивована команда може пройти цей шлях швидше.</p></details>
+<details><summary>Скільки годин на тиждень потрібно команді?</summary><p>Це залежить від того, як ви хочете працювати.</p><p><strong>Ви допомагаєте новій групі почати.</strong> Хтось із команди проводить набір і перші зустрічі. На час впровадження, з однією новою групою, це приблизно 5 до 6 годин на тиждень. Ми прагнемо, щоб згодом, коли група дає собі раду сама, вистачало 5 до 6 годин на місяць.</p><p><strong>Ви відчиняєте двері групам, які вже існують.</strong> Запрошуєте їх до себе, даєте залу в постійний час і дбаєте про місце, але в зустрічах участі не берете. Це від самого початку близько 5 до 6 годин на місяць. У посібнику ця роль називається нічна сторожа.</p></details>
+<details><summary>Скільки це коштує?</summary><p>Участь у групах завжди безкоштовна для учасниць і учасників. Вартість нашої підтримки залежить від бюджету вашої установи і може дуже відрізнятися, тому ми узгоджуємо її в розмові.</p><p>У посібнику ми показуємо можливі джерела фінансування. Ми й самі шукаємо кошти і час від часу оголошуємо набори, у яких установи впроваджують Wzajemnia безкоштовно. Щоб не пропустити наступний, <a href="/ua/aktualnosci#list-mailowy">підпишіться на розсилку</a>.</p></details>
+<details><summary>Що, якщо ніхто не прийде?</summary><p>Так буває, і це не поразка. Набір часто потрібно проводити кілька разів. Ми починаємо, коли щонайменше 6 людей готові прийти. Якщо група попри спроби не збирається, це теж інформація: можливо, у вашій околиці потрібна інша.</p></details>
+<details><summary>Для кого ці групи?</summary><p>Для людей із вразливих груп. Ми розуміємо це широко. Це люди, яких традиційно вважають такими, що їм загрожує виключення, наприклад люди з інвалідністю, з досвідом міграції або залежності. Це також люди в різні моменти життя, коли потрібно більше підтримки: після народження дитини, у хворобі, у жалобі, після переїзду, на початку пенсії. Це не ярлик і не діагноз, а ситуація, у якій колись може опинитися кожен.</p></details>
+<details><summary>Які установи можуть відкрити Wzajemnia?</summary><p>Бібліотеки та будинки культури, а також місцеві центри, осередки місцевої активності та інші заклади культури. Достатньо зали, доступної в постійний час, і людини з команди, яка подбає про групу.</p></details>
+<details><summary>А що з персональними даними і безпекою?</summary><p>У посібнику є зразки документів: правила, засади RODO і стандарти захисту неповнолітніх. Ми допоможемо пристосувати їх до вашої установи.</p></details>
+</div>
+</div>
+</section>
+
+<section id="kontakt-inst" aria-labelledby="kontakt-inst-h" style="padding: clamp(72px, 6.4vw, 84px) 0">
+<div class="kon kon-o">
+<div class="kon-t stos" style="gap: 24px">
+<h2 id="kontakt-inst-h">Поговорімо про вашу Wzajemnia</h2>
+<p>Напишіть кілька речень про вашу установу і про те, на якому ви етапі. Ми зв’яжемося з вами, щоб домовитися про розмову.</p>
+<div class="roz">
+<Zdjecie src={wojciechMale} alt="Войцех Матейко" />
+<Zdjecie src={zofiaMale} alt="Зофія Стопа" />
+<span>Розмови ведуть <a href="/ua/o-nas#zespol">Войцех Матейко і Зофія Стопа</a></span>
+</div>
+<a class="btn" href="/ua/kontakt">Напишіть нам</a>
+</div>
+<div class="kon-f"><Zdjecie class="foto" src={ksiazki} alt="Рука на розгорнутій книжці, поруч склянка і стос книжок на столі в саду" /></div>
+</div>
+</section>
+</Strona>

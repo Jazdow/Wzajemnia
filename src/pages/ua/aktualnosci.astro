@@ -1,0 +1,55 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Wpis from '../../components/Wpis.astro';
+import { aktualnosci } from '../../data/aktualnosci';
+import '../../styles/strony/aktualnosci.css';
+---
+
+<Strona jezyk="ua" strona="aktualnosci" tytul="Новини | Wzajemnia" opis="Що ми робимо: відкриті зустрічі та події, набори до груп, конференції та виступи, Wzajemnia в інших містах, а також проєкти, завдяки яким ми працюємо.">
+<section class="lila">
+<div class="wrap akt-n">
+<div class="stos" style="gap: 24px">
+<p class="okr"><a href="/ua">Головна сторінка</a> / Новини</p>
+<h1>Новини</h1>
+</div>
+<p class="lead">Що ми робимо: відкриті зустрічі та події, набори до груп, конференції та виступи, Wzajemnia в інших містах, а також проєкти, завдяки яким ми працюємо.</p>
+</div>
+</section>
+
+<section id="wpisy" aria-label="Список новин">
+<div class="wrap akt">
+<div>
+<div class="lis">
+{aktualnosci.ua.map((wpis, i) => <Wpis {...wpis} duzy={i === 0} />)}
+</div>
+<p>Свіжі новини публікуємо на <a href="https://www.facebook.com/profile.php?id=61563483338002" target="_blank" rel="noopener">сторінці Wzajemnia у Facebook</a>.</p>
+
+</div>
+
+<aside class="bok">
+<div class="wyd">
+<h2 id="wydarzenia">Найближчі відкриті події</h2>
+<div><strong>Неділя 27 грудня · 10:00</strong><span><a href="https://www.facebook.com/events/1176300661437752/" target="_blank" rel="noopener">Різдвяні колядки з хором Recha Hučyć</a></span><span style="font-size: 16px">Селище Яздів · вхід вільний</span></div>
+<div><strong>Вівторок 26 січня · 10:00</strong><span><a href="/ua/instytucje#szkolenia">Воркшоп для бібліотек та інших установ</a></span><span style="font-size: 16px">Селище Яздів · безкоштовно, за записом</span></div>
+<div><strong>Щосереди · 15:00</strong><span>Otwarty Krąg JaZnów, люди після п’ятдесяти</span><span style="font-size: 16px">Селище Яздів</span></div>
+</div>
+<div class="bez">
+<h2 id="list-mailowy">Раз на місяць на пошту</h2>
+<Newsletter id="a-nl" jezyk="ua" pionowo>Дякуємо! Підтвердьте підписку в листі.</Newsletter>
+</div>
+<div class="cz">
+<h2 id="media">Для медіа</h2>
+<p>Напишіть нам, і ми надішлемо пресреліз, фото для публікації та логотипи. Охоче домовимося також про розмову на Яздові.</p>
+<a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>
+</div>
+<div class="cz" style="margin-top: 12px">
+<h2 id="obserwuj">Стежте за нами</h2>
+<a href="https://www.facebook.com/profile.php?id=61563483338002">Wzajemnia у Facebook</a>
+<a href="https://www.instagram.com/wolny.jazdow/" target="_blank" rel="noopener">Instagram Wolny Jazdów</a>
+<a href="https://jazdow.pl">Wolny Jazdów</a>
+</div>
+</aside>
+</div>
+</section>
+</Strona>

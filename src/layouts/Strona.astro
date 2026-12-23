@@ -1,5 +1,6 @@
 ---
 import '@fontsource/albert-sans/500.css';
+import '@fontsource/albert-sans/600.css';
 import '@fontsource/albert-sans/700.css';
 import '@fontsource/albert-sans/800.css';
 import '@fontsource/onest/500.css';
@@ -11,37 +12,60 @@ import Naglowek from '../components/Naglowek.astro';
 import PasekGorny from '../components/PasekGorny.astro';
 import PilnaPomoc from '../components/PilnaPomoc.astro';
 import Stopka from '../components/Stopka.astro';
+import { adres, jezyki, lang, type Jezyk, type KluczStrony } from '../i18n/jezyki';
+import { teksty } from '../i18n/teksty';
 
-interface Props { tytul: string; opis: string }
-const { tytul, opis } = Astro.props;
+interface Props {
+  jezyk: Jezyk;
+  /** Klucz strony: zaznacza ją w menu i łączy wersje językowe. */
+  strona?: KluczStrony;
+  tytul: string;
+  opis: string;
+}
+const { jezyk, strona, tytul, opis } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pl">
+<html lang={lang(jezyk)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="same-origin" />
     <title>{tytul}</title>
     <meta name="description" content={opis} />
     <meta property="og:title" content={tytul} />
     <meta property="og:description" content={opis} />
-    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={{ pl: 'pl_PL', en: 'en_GB', ua: 'uk_UA' }[jezyk]} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      strona && Astro.site && (
+        <>
+          <link rel="canonical" href={new URL(adres(strona, jezyk), Astro.site)} />
+          {jezyki.map((j) => <link rel="alternate" hreflang={j.lang} href={new URL(adres(strona, j.kod), Astro.site)} />)}
+        </>
+      )
+    }
   </head>
   <body>
-    <a class="skip" href="#tresc">Przejdź do treści</a>
-    <PasekGorny />
-    <Naglowek />
-    <main id="tresc">
-      <slot />
-      <PilnaPomoc />
-    </main>
-    <Stopka />
+    <div class="dz" id="strona">
+      <script is:inline>
+        // Przed pierwszym rysowaniem, żeby zapisane ułatwienia dostępu nie mrugały.
+        try {
+          const p = JSON.parse(localStorage.getItem('wz-prefs')) || {};
+          const dz = document.getElementById('strona');
+          dz.classList.toggle('hc', !!p.hc);
+          dz.classList.toggle('ul', !!p.ul);
+          dz.style.zoom = p.size || 1;
+        } catch {}
+      </script>
+      <a class="skip" href="#tresc">{teksty[jezyk].doTresci}</a>
+      <PasekGorny jezyk={jezyk} strona={strona} />
+      <Naglowek jezyk={jezyk} strona={strona} />
+      <main id="tresc" tabindex="-1">
+        <slot />
+      </main>
+      <PilnaPomoc jezyk={jezyk} />
+      <Stopka jezyk={jezyk} />
+    </div>
   </body>
 </html>
-
-<style>
-  .skip { position: absolute; left: -9999px; top: 8px; z-index: 30; background: var(--fiolet-ciemny); color: #fff; padding: 12px 16px; border-radius: 10px; }
-  .skip:focus { left: 16px; color: #fff; }
-</style>

@@ -1,408 +1,114 @@
 ---
-import Filtr from '../components/Filtr.astro';
-import Formularz from '../components/Formularz.astro';
-import FotoKrag from '../components/FotoKrag.astro';
-import KartaGrupy from '../components/KartaGrupy.astro';
-import Mapa from '../components/Mapa.astro';
-import Status from '../components/Status.astro';
-import Zgoda from '../components/Zgoda.astro';
-import Znak from '../components/Znak.astro';
 import Strona from '../layouts/Strona.astro';
-import spacer from '../assets/spacer-jazdow.jpg';
-import { GRUPY, TEMATY, przyjmuje, wTemacie } from '../data/grupy';
-
-const tematy = TEMATY.map((t) => ({ id: t.id, nazwa: `${t.nazwa} (${wTemacie(t.id).length})` }));
-const otwarte = GRUPY.filter(przyjmuje);
-const pozostale = GRUPY.filter((g) => !przyjmuje(g));
+import KartaGrupy from '../components/KartaGrupy.astro';
+import Krzeslo from '../components/Krzeslo.astro';
+import MapaMiast from '../components/MapaMiast.astro';
+import Zdjecie from '../components/Zdjecie.astro';
+import { grupyOtwarte, grupyZamkniete } from '../data/grupy';
+import mieta from '../assets/zdjecia/mieta.jpg';
+import spacerWOgrodzie from '../assets/zdjecia/spacer-w-ogrodzie.jpg';
+import '../styles/strony/grupy.css';
 ---
 
-<Strona
-  tytul="Znajdź swoją grupę | Wzajemnia"
-  opis="Na Jazdowie spotyka się kilkanaście bezpłatnych grup wzajemnego wsparcia. Zobacz, kto się spotyka, kiedy i gdzie, i na które grupy możesz po prostu przyjść."
->
-  <section class="s-lil">
-    <div class="wrap grid-fit gap-48 items-center pt-56 pb-64" style="--min: 420px">
-      <div class="stack gap-20">
-        <p class="fs-15" style="font-weight: 700">
-          <a href="/">Strona główna</a> / Znajdź swoją grupę
-        </p>
-        <h1 class="h-xl">Znajdź swoją grupę</h1>
-        <p class="fs-20">Na Jazdowie spotyka się kilkanaście grup. Każda ma swój kolor, swoje zdanie i swój rytm. Wszystkie są bezpłatne.</p>
-        <div class="cluster gap-12">
-          <a class="btn b-braz" href="#lista">
-            Zobacz grupy
-          </a>
-          <a class="btn b-obrys" href="#pierwszy-raz">
-            Pierwszy raz? Czego się spodziewać
-          </a>
-        </div>
-        <div class="card flex wyjscie bg-bialy gap-14 items-center fs-16" style="padding: 16px 20px">
-          <span class="bg-ciemny c-bialy r-10 bold" aria-hidden="true" style="padding: 6px 12px; white-space: nowrap">
-            Szybkie wyjście ×
-          </span>
-          <span>
-            Przycisk <span class="na-gorze">na górze strony</span>
-            <span class="na-dole">na dole ekranu</span> od razu przenosi na stronę z pogodą. Przydaje się, gdy ktoś zagląda Ci przez ramię.
-          </span>
-        </div>
-      </div>
-      <div class="mw-460" style="justify-self: center; width: 100%">
-        <FotoKrag src={spacer} alt="Trzy osoby idą ścieżką między drzewami na Osiedlu Jazdów" pozycja="50% 58%" />
-      </div>
-    </div>
-  </section>
+<Strona jezyk="pl" strona="grupy" tytul="Znajdź swoją grupę | Wzajemnia" opis="Na Jazdowie spotykają się grupy wzajemnego wsparcia. Udział w każdej jest bezpłatny.">
+<section class="lila">
+<div class="wrap nag">
+<div class="nag-t">
+<p class="okr"><a href="/">Strona główna</a> / Znajdź swoją grupę</p>
+<h1>Znajdź swoją grupę</h1>
+<p class="lead">Na Jazdowie spotykają się grupy wzajemnego wsparcia. Udział w każdej jest bezpłatny.</p>
+</div>
+<div class="dom" style="--k: 62%">
+<span class="dach tylko-ozdoba" style="background: #6A4D8F" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={spacerWOgrodzie} alt="Trzy osoby, widziane od tyłu, idą przez zielony ogród na Jazdowie" style="object-position: 50% 78%" pierwsze /></div>
+</div>
+</div>
+</section>
+<section class="kro">
+<div class="wrap">
+<ol aria-label="Jak dołączyć do grupy">
+<li><span aria-hidden="true">1</span>Wybierz grupę</li>
+<li><span aria-hidden="true">2</span>Zgłoś się</li>
+<li><span aria-hidden="true">3</span>Przyjdź, zobacz, zdecyduj</li>
+</ol>
+</div>
+</section>
 
-  <section aria-labelledby="droga">
-    <div class="wrap stack pt-72 pb-40 gap-28">
-      <div class="cluster between items-baseline gap-12">
-        <h2 id="droga" style="font-size: clamp(28px, 3vw, 38px)">
-          Jak trafić do grupy
-        </h2>
-        <a class="bold" href="/wiedza#publikacje">
-          Schemat do wydruku (PDF)
-        </a>
-      </div>
-      <ol class="trasa plain">
-        <li class="cstep">
-          <b class="bg-zolty">1</b>
-          <span>Wybierz grupę</span>
-          <small class="fs-15" style="font-weight: 500">
-            albo napisz, podpowiemy
-          </small>
-        </li>
-        <li class="cstep">
-          <b class="bg-pomarancz">2</b>
-          <span>Sprawdź kropkę</span>
-          <small class="fs-15" style="font-weight: 500">
-            zielona: przyjdź, żółta: formularz, inna: zostaw kontakt
-          </small>
-        </li>
-        <li class="cstep">
-          <b class="bg-zielony">3</b>
-          <span>Przyjdź na herbatę</span>
-          <small class="fs-15" style="font-weight: 500">
-            możesz tylko posłuchać
-          </small>
-        </li>
-        <li class="cstep">
-          <b class="bg-lila">4</b>
-          <span>Zdecyduj</span>
-          <small class="fs-15" style="font-weight: 500">
-            zostajesz, wracasz albo szukasz dalej
-          </small>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section aria-labelledby="lista">
+<div class="wrap sek">
+<h2 id="lista">Grupy na Jazdowie</h2>
+<p class="lead" style="margin-top: 16px">Kliknij grupę, żeby zobaczyć więcej.</p>
+<h3 style="margin: 56px 0 8px; font-size: clamp(26px, 2.8vw, 34px)">Możesz dołączyć teraz</h3>
+<p style="margin-bottom: 24px">Do jednych grup trwa nabór, inne są otwarte przez cały czas.</p>
+<div class="kar">
+{grupyOtwarte.pl.map((grupa) => <KartaGrupy jezyk="pl" {...grupa} />)}
+</div>
+<h3 style="margin: 80px 0 8px; font-size: clamp(26px, 2.8vw, 34px)">Grupy zamknięte</h3>
+<p style="margin-bottom: 24px">Teraz nie przyjmują nowych osób. Zostaw kontakt, damy znać, gdy będzie nabór.</p>
+<div class="kar zam">
+{grupyZamkniete.pl.map((grupa) => <KartaGrupy jezyk="pl" {...grupa} />)}
+</div>
 
-  <section id="lista" aria-labelledby="lista-h">
-    <div class="wrap stack pt-48 pb-72 gap-24">
-      <h2 class="h-lg" id="lista-h">
-        Grupy na Jazdowie
-      </h2>
-      <Filtr etykieta="Co jest Ci bliskie?" opcje={tematy}>
-        <h3 class="fs-26 pt-16">Możesz przyjść albo się zgłosić</h3>
-        <p class="card k-bez" data-gdy-pusto="otwarte" hidden>
-          W tym temacie nie ma teraz grupy otwartej. Zajrzyj niżej albo{' '}
-          <a href="#zaloz" class="bold">
-            załóż własną
-          </a>
-          .
-        </p>
-        <div class="grid-fill gap-24" style="--min: 360px" data-lista="otwarte">
-          {otwarte.map((g) => (
-            <KartaGrupy grupa={g} />
-          ))}
-        </div>
-        <div class="stack gap-6 pt-32">
-          <h3 class="fs-26">Zbierają się, mają pełny skład albo przerwę</h3>
-          <p class="muted">Zostaw kontakt. Odezwiemy się, gdy zwolni się miejsce, ruszy nabór albo grupa wróci.</p>
-        </div>
-        <p class="muted" data-gdy-pusto="pozostale" hidden>
-          W tym temacie wszystkie grupy są teraz otwarte.
-        </p>
-        <div class="wiersze" data-lista="pozostale">
-          {pozostale.map((g) => (
-            <div class="wiersz" data-tagi={g.tematy.join(' ')}>
-              <Znak kolor={g.kolor} maly />
-              <div>
-                <strong class="fs-19">{g.nazwa}</strong>
-                <br />
-                <span class="muted fs-16">{g.motto}</span>
-              </div>
-              <Status status={g.status} />
-              <a class="btn b-obrys b-maly" href="#zostaw" data-wybierz-grupe={g.id} aria-label={`${g.cta}: ${g.nazwa}`}>
-                {g.cta}
-              </a>
-            </div>
-          ))}
-        </div>
-        <ul class="plain cluster fs-15 legenda">
-          <li>
-            <Status status="open" etykieta="Otwarta" /> przyjdź
-          </li>
-          <li>
-            <Status status="nabor" etykieta="Nabór" /> formularz
-          </li>
-          <li>
-            <Status status="soon" /> współtwórz od początku
-          </li>
-          <li>
-            <Status status="full" /> zostaw kontakt
-          </li>
-          <li>
-            <Status status="pause" etykieta="Przerwa" /> grupa wróci
-          </li>
-        </ul>
-      </Filtr>
-    </div>
-  </section>
-  <section id="zostaw" class="s-bez" aria-labelledby="zostaw-h">
-    <div class="wrap grid-fit pt-88 pb-88 gap-48 items-start" style="--min: 380px">
-      <div class="stack gap-18">
-        <h2 class="h-lg" id="zostaw-h">
-          Zostaw kontakt
-        </h2>
-        <p class="fs-19">Chcesz zapytać przed pierwszym przyjściem albo dołączyć do grupy, która ma teraz pełny skład? Napisz kilka słów.</p>
-        <div class="card stack bg-bialy gap-14 p-24">
-          <p class="eyebrow c-braz">Kto odpisze i kiedy</p>
-          <div class="flex gap-12 items-center">
-            <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0; border: 4px solid var(--zolty)">
-              foto
-            </div>
-            <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0; border: 4px solid var(--zolty)">
-              foto
-            </div>
-            <p>
-              <strong>Zofia Stopa albo Wojciech Matejko</strong>, zespół Wzajemni
-            </p>
-          </div>
-          <p>
-            Odpisujemy zwykle <strong>w ciągu 3 dni roboczych</strong>, z adresu wzajemnia@jazdow.pl. Wiadomość czytamy tylko my.
-          </p>
-        </div>
-      </div>
-      <div class="card bg-bialy">
-        <Formularz nazwa="grupa">
-          <div>
-            <label for="b-gr">Grupa</label>
-            <select id="b-gr" name="grupa" data-lista-grup>
-              {GRUPY.map((g) => (
-                <option value={g.id}>{g.nazwa}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label for="b-imie">Imię lub pseudonim</label>
-            <input id="b-imie" name="imie" autocomplete="nickname" required type="text" />
-          </div>
-          <div class="grid-fit gap-16" style="--min: 200px">
-            <div>
-              <label for="b-mail">E-mail</label>
-              <input id="b-mail" name="email" autocomplete="email" required type="email" />
-            </div>
-            <div>
-              <label for="b-tel">Telefon (nieobowiązkowo)</label>
-              <input id="b-tel" name="telefon" autocomplete="tel" type="tel" />
-            </div>
-          </div>
-          <div>
-            <label for="b-msg">Wiadomość (nieobowiązkowo)</label>
-            <textarea id="b-msg" name="wiadomosc" rows="3" style="min-height: 100px"></textarea>
-          </div>
-          <Zgoda id="b-rodo">Zgadzam się na przetwarzanie danych w celu odpowiedzi.</Zgoda>
-          <button class="btn b-braz self-start" type="submit">
-            Wyślij
-          </button>
-          <div class="stack gap-12" slot="sukces">
-            <h3 class="fs-26 c-fiolet">Dziękujemy!</h3>
-            <p>
-              Dostaliśmy Twoją wiadomość w sprawie grupy{' '}
-              <strong>
-                <span data-z-pola="grupa"></span>
-              </strong>
-              . Odezwiemy się w ciągu 3 dni roboczych.
-            </p>
-            <button type="button" class="btn b-obrys self-start" data-ponow>
-              Napisz w innej sprawie
-            </button>
-          </div>
-        </Formularz>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section id="pierwszy-raz" aria-labelledby="pierwszy">
-    <div class="wrap grid-fit pt-88 pb-72 gap-56" style="--min: 380px">
-      <div class="stack gap-18">
-        <h2 class="h-lg" id="pierwszy">
-          Pierwszy raz? Czego się spodziewać
-        </h2>
-        <p class="fs-20">Przyjście pierwszy raz do grupy bywa onieśmielające. To normalne. Poniżej odpowiedzi na pytania, które słyszymy najczęściej.</p>
-        <div class="card k-lil stack gap-10 p-28">
-          <h3 class="fs-22">Człowiek przed etykietą</h3>
-          <p>
-            Nie musisz się tu przedstawiać przez diagnozę ani tłumaczyć. Skoro tu jesteś, masz powód, żeby dziś być. Każda osoba decyduje, jak mówi o sobie i
-            swoim doświadczeniu.
-          </p>
-        </div>
-      </div>
-      <div>
-        <details open="">
-          <summary>Czy muszę się zapisywać?</summary>
-          <p>Na grupy otwarte nie. Możesz po prostu przyjść na najbliższe spotkanie. Jeśli wolisz, zostaw wcześniej kontakt albo napisz do nas.</p>
-        </details>
-        <details>
-          <summary>A jeśli grupa mi nie podejdzie?</summary>
-          <p>
-            To się zdarza i nie musisz się z tego tłumaczyć. Możesz spróbować innej grupy, wrócić za jakiś czas albo napisać do nas: pomożemy znaleźć coś, co
-            pasuje lepiej. Czasem dobra grupa to dopiero druga albo trzecia, której spróbujesz.
-          </p>
-        </details>
-        <details>
-          <summary>Mogę przyjść tylko posłuchać?</summary>
-          <p>Tak. Wiele osób przez pierwsze spotkania głównie słucha i pije herbatę. Nikt nie będzie Cię namawiać do mówienia.</p>
-        </details>
-        <details>
-          <summary>Czy muszę mówić o sobie?</summary>
-          <p>Nie. Udział w rundkach i ćwiczeniach jest dobrowolny. Możesz posłuchać, powiedzieć „pas” i wrócić za tydzień.</p>
-        </details>
-        <details>
-          <summary>Czy to terapia?</summary>
-          <p>
-            Nie. Nie ma terapeuty ani eksperta. Jest grupa osób z podobnym doświadczeniem, które wspierają się na równych zasadach. Jeśli potrzebujesz pomocy
-            specjalisty, pomożemy znaleźć miejsce, które ją oferuje.
-          </p>
-        </details>
-        <details>
-          <summary>Ile to kosztuje?</summary>
-          <p>Nic. Udział w grupach jest bezpłatny.</p>
-        </details>
-        <details>
-          <summary>Co się dzieje z tym, co powiem?</summary>
-          <p>To, co mówimy w grupie, zostaje w grupie. Ta zasada jest częścią kontraktu, który każda grupa spisuje na początku.</p>
-        </details>
-        <details>
-          <summary>Nie mówię dobrze po polsku</summary>
-          <p>
-            Część grup spotyka się w innych językach, na przykład po rosyjsku. <a href="/w-skrocie">Wzajemnia w skrócie po ukraińsku, rosyjsku i angielsku</a>.
-          </p>
-        </details>
-        <details>
-          <summary>Czy miejsce spotkań jest dostępne?</summary>
-          <p>[Do uzupełnienia: progi i schody, toaleta, wjazd wózkiem, pies asystujący, osoba towarzysząca]</p>
-        </details>
-      </div>
-    </div>
-  </section>
+<section id="zaloz" aria-labelledby="zaloz-h">
+<div class="wrap" style="padding-bottom: clamp(72px, 8.4vw, 112px)">
+<div class="zal">
+<div class="stos" style="gap: 24px">
+<h2 id="zaloz-h">Nie ma grupy dla Ciebie? Napisz do nas</h2>
+<p>Wiele naszych grup zaczęło się od jednej osoby, która przyszła z pomysłem. Dziś działa ich już u nas bardzo dużo, a nasze środki są ograniczone.</p>
+<p>Dlatego nie możemy obiecać, że nowa grupa powstanie. Napisz mimo to: przeczytamy Twój pomysł i odpiszemy, co jest teraz możliwe.</p>
+<a class="btn" href="/kontakt">Napisz do nas z pomysłem</a>
+</div>
+<div>
+<h3>Jeśli grupa ruszy, dostajesz od nas</h3>
+<ul>
+<li><Krzeslo /><span>Miejsce na spotkania na Jazdowie, bezpłatnie</span></li>
+<li><Krzeslo /><span>Wsparcie na starcie: pomoc w naborze i w pierwszych spotkaniach</span></li>
+<li><Krzeslo /><span>Materiały: kontrakt grupy, rundki, scenariusze pierwszych spotkań</span></li>
+<li><Krzeslo /><span>Wsparcie w rozwoju grupy, gdy już się spotykacie</span></li>
+<li><Krzeslo /><span>Możliwość włączania się w życie Wolnego Jazdowa</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 
-  <section class="s-lil" aria-labelledby="miasta">
-    <div class="wrap pt-88 pb-88">
-      <Mapa ctaHref="mailto:wzajemnia@jazdow.pl" ctaTekst="Napisz, połączymy Cię z biblioteką">
-        <h2 id="miasta" class="h-lg">
-          Wzajemnie w innych miastach
-        </h2>
-        <p class="fs-19">
-          Mieszkasz poza Warszawą? Wzajemnia działa też w bibliotekach w ośmiu miejscowościach. Kliknij punkt, żeby zobaczyć, gdzie i jak się skontaktować.
-        </p>
-      </Mapa>
-    </div>
-  </section>
+<section id="pierwszy-raz" class="bez" aria-labelledby="pierwszy">
+<div class="wrap sek pie">
+<div class="stos">
+<h2 id="pierwszy" style="font-size: clamp(34px, 4vw, 52px)"><span style="display: block">Pierwszy raz? </span>Czego się spodziewać</h2>
+<p>Przyjście pierwszy raz do grupy bywa onieśmielające. To normalne. Poniżej odpowiedzi na pytania, które słyszymy najczęściej.</p>
+<p>Wolisz najpierw zapytać? Napisz: <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>. Odpowie Ci ktoś z zespołu.</p>
 
-  <section id="zaloz" aria-labelledby="zaloz-h">
-    <div class="wrap grid-fit pt-88 pb-32 gap-24" style="--min: 380px; align-items: stretch">
-      <div class="card k-fiol stack gap-18 p-44">
-        <h2 id="zaloz-h" style="font-size: clamp(30px, 3.2vw, 42px)">
-          Nie ma grupy dla Ciebie? Załóż własną
-        </h2>
-        <p class="fs-19">Wiele naszych grup zaczęło się od jednej osoby, która przyszła z pomysłem. Pomożemy Ci zebrać grupę i ją uruchomić.</p>
-        <div class="cluster gap-12 mt-auto">
-          <a class="btn b-zolty" href="/kontakt">
-            Napisz do nas z pomysłem
-          </a>
-          <a class="btn b-jasny" href="/wiedza#krok">
-            Jak założyć grupę krok po kroku
-          </a>
-        </div>
-      </div>
-      <div class="card k-bez stack gap-14 p-44">
-        <h3 class="fs-24">Co od nas dostajesz</h3>
-        <ul class="stack m-0 gap-10" style="padding-left: 22px">
-          <li>Miejsce na spotkania w domku na Jazdowie, bezpłatnie</li>
-          <li>Wsparcie na starcie: pomoc w naborze i w pierwszych spotkaniach</li>
-          <li>Materiały: kontrakt grupy, rundki, scenariusze pierwszych spotkań</li>
-          <li>Wsparcie w rozwoju grupy, gdy już się spotykacie</li>
-          <li>Udział w życiu Wolnego Jazdowa i wspólnych inicjatywach</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<Zdjecie class="foto pie-f" src={mieta} alt="Gałązki mięty w ogrodzie na Jazdowie" style="border-radius: 28px; aspect-ratio: 1.3; margin-top: 20px; object-position: 50% 80%" />
+</div>
+<div class="faq">
+<details open=""><summary>Czy muszę się zapisywać?</summary><p>To zależy od grupy. Do części grup możesz po prostu przyjść, do innych trzeba się wcześniej zgłosić. Zobacz opis grupy na liście.</p></details>
+<details><summary>Czy muszę mówić o sobie?</summary><p>Nie. Udział w rundkach i ćwiczeniach jest dobrowolny. Możesz posłuchać, powiedzieć „pas” i wrócić za tydzień.</p></details>
+<details><summary>Czy to terapia?</summary><p>Nie. Grupy często same podkreślają, że to nie są spotkania terapeutyczne. Spotykają się osoby z podobnym doświadczeniem, które wspierają się na równych zasadach.</p><p>Jeśli grupa jest dla osób w trudniejszej sytuacji psychicznej, warunkiem udziału jest to, że jesteś w trakcie własnej terapii. Grupa jej nie zastąpi.</p><p>Jeśli potrzebujesz pomocy specjalisty, pomożemy znaleźć miejsce, które ją oferuje. W pilnej sytuacji zadzwoń: <a href="tel:800702222"><strong>800 70 2222</strong></a> (Centrum Wsparcia, całą dobę), <a href="tel:116123"><strong>116 123</strong></a> (telefon zaufania dla dorosłych, całą dobę), <a href="tel:116111"><strong>116 111</strong></a> (dla dzieci i młodzieży) albo <a href="tel:112"><strong>112</strong></a> (zagrożenie życia).</p></details>
+<details><summary>Ile to kosztuje?</summary><p>Nic. Udział w grupach jest bezpłatny. Bezpłatne są też wydarzenia kulturalne, które organizujemy dla osób z grup.</p></details>
+<details><summary>Co się dzieje z tym, co powiem?</summary><p>To, co mówimy w grupie, zostaje w grupie. Ta zasada jest częścią kontraktu, który każda grupa spisuje na początku wspólnej drogi.</p></details>
+<details><summary>Nie mówię dobrze po polsku</summary><p>Część grup spotyka się w innych językach, na przykład po rosyjsku. Napisz do nas, sprawdzimy, co jest możliwe.</p></details>
+<details><summary>Jak trafić na miejsce?</summary><p>Osiedle Jazdów jest za Parkiem Ujazdowskim, niedaleko Agrykoli i Ambasady Niemiec. Najbliższy przystanek to Plac Na Rozdrożu. Domki są ponumerowane, znajdziesz je na <a href="https://jazdow.pl/mapa/" target="_blank" rel="noopener">mapie osiedla</a>. Numer domku podamy Ci po zgłoszeniu do grupy.</p></details>
+<details><summary>Czy miejsce jest dostępne?</summary><p>Kilka domków na Jazdowie jest dostępnych: można do nich wjechać wózkiem i mają toaletę dla osób z niepełnosprawnościami. Napisz nam przy zgłoszeniu, czego potrzebujesz, a zorganizujemy spotkania w takim domku.</p><p>O tym, czy można przyjść z osobą towarzyszącą, decyduje grupa.</p></details>
+</div>
+</div>
+</section>
 
-  <section aria-labelledby="dane">
-    <div class="wrap pb-8" style="padding-top: 0">
-      <div class="card k-lil cluster items-center" style="gap: 12px 32px; padding: 24px 32px">
-        <h2 class="fs-22" id="dane">
-          Twoje dane są bezpieczne
-        </h2>
-        <p style="flex: 1 1 520px">
-          Pytamy tylko o imię lub pseudonim i e-mail. Nie przekazujemy danych nikomu, a wiadomości do kilku osób wysyłamy w ukrytej kopii.{' '}
-          <a class="bold" href="#">
-            Polityka prywatności
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
+<section aria-labelledby="miasta">
+<MapaMiast jezyk="pl">
+<h2 id="miasta">Wzajemnie w innych miastach</h2>
+<p>Mieszkasz poza Warszawą? W tych bibliotekach działają Wzajemnie, do których możesz się odezwać.</p>
+<Fragment slot="pod"><p>Kliknij punkt na mapie, żeby zobaczyć kontakt.</p></Fragment>
+</MapaMiast>
+</section>
+
+<section class="lila pyt" aria-labelledby="pytania">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 96px">
+<h2 id="pytania" style="font-size: clamp(28px, 3vw, 38px); margin-bottom: 20px">Masz pytania?</h2>
+<p>Napisz: <br><a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a></p>
+</div>
+</section>
 </Strona>
-
-<script>
-  import '../scripts/wybor-grupy';
-</script>
-
-<style>
-  .wiersze {
-    border-top: 2px solid var(--fiolet-jasny);
-  }
-  .wiersz {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    gap: 8px 24px;
-    align-items: center;
-    padding: 16px 4px;
-    border-bottom: 2px solid var(--fiolet-jasny);
-  }
-  .legenda {
-    padding-top: 12px;
-    gap: 10px 24px;
-  }
-  .legenda li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Na telefonie PasekGorny przypina szybkie wyjście do dołu ekranu. */
-  .na-dole {
-    display: none;
-  }
-
-  @media (max-width: 760px) {
-    .wyjscie {
-      flex-wrap: wrap;
-    }
-    .na-gorze {
-      display: none;
-    }
-    .na-dole {
-      display: inline;
-    }
-    .wiersz {
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: 16px;
-    }
-    .wiersz > :global(:nth-child(n + 3)) {
-      grid-column: 2;
-      justify-self: start;
-    }
-  }
-</style>

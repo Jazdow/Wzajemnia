@@ -1,204 +1,110 @@
 ---
 import Strona from '../layouts/Strona.astro';
+import Zdjecie from '../components/Zdjecie.astro';
+import fers from '../assets/partnerzy/fers.png';
+import inkubatorPomyslow from '../assets/partnerzy/inkubator-pomyslow.png';
+import komitetPozytku from '../assets/partnerzy/komitet-pozytku.png';
+import niw from '../assets/partnerzy/niw.svg';
+import nowefio from '../assets/partnerzy/nowefio.png';
+import warszawa from '../assets/partnerzy/warszawa.png';
+import '../styles/strony/projekty.css';
 ---
 
-<Strona tytul="Projekty i finansowanie | Wzajemnia" opis="Projekty, które realizujemy i zrealizowaliśmy, źródła finansowania Wzajemni oraz sprawozdania.">
-  <section class="s-lil">
-    <div class="wrap stack pt-64 pb-64 gap-20">
-      <p class="fs-15" style="font-weight: 700">
-        <a href="/">Strona główna</a> / <a href="/o-nas">O nas</a> / Projekty i finansowanie
-      </p>
-      <h1 class="h-xl">Projekty i finansowanie</h1>
-      <p class="fs-20 mw-860">
-        Wzajemnia działa dzięki środkom publicznym, partnerom i darczyńcom. Tu znajdziesz projekty, które realizujemy i zrealizowaliśmy, oraz sprawozdania z
-        nich. Chcemy, żeby było jasne, skąd mamy pieniądze i na co je wydajemy.
-      </p>
-    </div>
-  </section>
+<Strona jezyk="pl" strona="projekty" tytul="Projekty i finansowanie | Wzajemnia" opis="Wzajemnia działa dzięki środkom publicznym, partnerom i darczyńcom. Tu znajdziesz projekty, które realizujemy i zrealizowaliśmy, oraz sprawozdania z nich. Chcemy, żeby było jasne, skąd mamy pieniądze i na co je wydajemy.">
+<section class="bez">
+<div class="wrap pro-n">
+<p class="okr"><a href="/">Strona główna</a> / <a href="/o-nas">O nas</a> / Projekty i finansowanie</p>
+<h1>Projekty i finansowanie</h1>
+<p class="lead" style="max-width: 860px">Wzajemnia działa dzięki środkom publicznym, partnerom i darczyńcom. Tu znajdziesz projekty, które realizujemy i zrealizowaliśmy, oraz sprawozdania z nich. Chcemy, żeby było jasne, skąd mamy pieniądze i na co je wydajemy.</p>
+</div>
+</section>
 
-  <section aria-labelledby="projekty-h">
-    <div class="wrap stack pt-80 pb-64 gap-24">
-      <h2 class="h-lg" id="projekty-h">
-        Projekty ze środków publicznych
-      </h2>
-      <div class="tabela" tabindex="0" role="region" aria-labelledby="projekty-h">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Projekt</th>
-              <th scope="col">Finansowanie</th>
-              <th scope="col">Okres</th>
-              <th scope="col">Wartość</th>
-              <th scope="col">Dokumenty</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <strong class="fs-18">Wzajemnia, kultura wzajemnej troski</strong>
-                <br />
-                <span class="muted fs-16">Grupy na Jazdowie, superwizje, warsztaty i wydarzenia kulturalne dla grup</span>
-              </td>
-              <td>Biuro Kultury m.st. Warszawy</td>
-              <td>2026, przedłużony do 31.12.2026</td>
-              <td>[Kwota]</td>
-              <td>Sprawozdanie po rozliczeniu, w 2027 [link]</td>
-            </tr>
-            <tr>
-              <td>
-                <strong class="fs-18">Wzajemnia, miejsce spotkań grupowych w Wolnym Jazdowie</strong>
-                <br />
-                <span class="muted fs-16">Rozwój grup wzajemnego wsparcia na Jazdowie</span>
-              </td>
-              <td>Narodowy Instytut Wolności, Rządowy Program Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030</td>
-              <td>04.2026 do 11.2027</td>
-              <td>
-                <strong>299 950 zł</strong>
-              </td>
-              <td>Sprawozdanie częściowe [link]</td>
-            </tr>
-            <tr>
-              <td>
-                <strong class="fs-18">Akceleracja innowacji Wzajemnia</strong>
-                <br />
-                <span class="muted fs-16">Rozwój i ewaluacja modelu, pilotaż w bibliotekach</span>
-              </td>
-              <td>Inkubator pomysłów: Fundacja Stocznia, KIK, Ośrodek Ewaluacji; Program Fundusze Europejskie dla Rozwoju Społecznego</td>
-              <td>2025 do 2026</td>
-              <td>[Kwota]</td>
-              <td>Raport z ewaluacji [link]</td>
-            </tr>
-            <tr>
-              <td>
-                <strong class="fs-18">Kulturalne Centra Samopomocy</strong>
-                <br />
-                <span class="muted fs-16">Testowanie innowacji na Jazdowie i w warszawskich domach kultury</span>
-              </td>
-              <td>
-                Inkubator Innowacji Społecznych Fundacji Stocznia ze Stowarzyszeniem BORIS; Europejski Fundusz Społeczny i budżet państwa. Współfinansowanie:
-                Biuro Kultury m.st. Warszawy, program „Różnorodna Warszawa”
-              </td>
-              <td>2022 do 2023</td>
-              <td>[Kwota]</td>
-              <td>
-                <a class="bold" href="https://kcs.info.pl/assets/manifest-kcs.pdf">
-                  Manifest KCS
-                </a>
-                , sprawozdanie [link]
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+<section aria-labelledby="projekty-h">
+<div class="wrap sek">
+<h2 id="projekty-h">Projekty ze środków publicznych</h2>
+<table class="tab">
+<thead>
+<tr><th scope="col">Projekt</th><th scope="col">Finansowanie</th><th scope="col">Okres</th><th scope="col">Dotacja</th><th scope="col">Dokumenty</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="naz">Wzajemnia, miejsce spotkań grupowych w Wolnym Jazdowie</span>Rozwój grup wzajemnego wsparcia na Jazdowie i ta strona internetowa</td>
+<td data-l="Finansowanie">Narodowy Instytut Wolności, Rządowy Program Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030</td>
+<td data-l="Okres">04.2026 do 11.2027</td>
+<td data-l="Dotacja"><span class="kw">299 950 zł</span></td>
+<td data-l="Dokumenty">Sprawozdanie za 2026 rok dodamy po rozliczeniu</td>
+</tr>
+<tr>
+<td><span class="naz">Wzajemnia, kultura wzajemnej troski</span>Grupy na Jazdowie, superwizje, warsztaty i wydarzenia kulturalne dla grup</td>
+<td data-l="Finansowanie">Biuro Kultury m.st. Warszawy</td>
+<td data-l="Okres">2026, do 31 grudnia</td>
+<td data-l="Dotacja"><span class="kw">130 000 zł</span></td>
+<td data-l="Dokumenty">Sprawozdanie dodamy po rozliczeniu, w 2027 roku</td>
+</tr>
+<tr>
+<td><span class="naz">Akceleracja innowacji Wzajemnia</span>Rozwój i ewaluacja modelu, pilotaż w bibliotekach</td>
+<td data-l="Finansowanie">Inkubator pomysłów: Fundacja Stocznia, KIK, Ośrodek Ewaluacji; Program Fundusze Europejskie dla Rozwoju Społecznego</td>
+<td data-l="Okres">08.2025 do 2026</td>
+<td data-l="Dotacja"><span class="kw">W budżecie Inkubatora</span></td>
+<td data-l="Dokumenty"><a href="/instytucje#wiedza">Podręcznik i poradnik</a><br>Raport z ewaluacji: wkrótce</td>
+</tr>
+<tr>
+<td><span class="naz">Kulturalne Centrum Samopomocy, w stronę kultury inkluzywnej</span>11 grup i 206 osób na Jazdowie</td>
+<td data-l="Finansowanie">Biuro Kultury m.st. Warszawy</td>
+<td data-l="Okres">03.2025 do 11.2025</td>
+<td data-l="Dotacja"><span class="kw">130 000 zł</span></td>
+<td data-l="Dokumenty"><a href="https://jazdow.pl/sprawozdania/2025_sprawozdanie_merytoryczne_43147.pdf" target="_blank" rel="noopener">Sprawozdanie za 2025 rok</a></td>
+</tr>
+<tr>
+<td><span class="naz">Wspólnie. Grupy samopomocowe, ważny krok ku partycypacji społecznej</span>12 grup, 142 osoby i 150 spotkań na Jazdowie</td>
+<td data-l="Finansowanie">Biuro Kultury m.st. Warszawy</td>
+<td data-l="Okres">03.2024 do 12.2024</td>
+<td data-l="Dotacja"><span class="kw">130 000 zł</span></td>
+<td data-l="Dokumenty"><a href="https://jazdow.pl/sprawozdania/2024_sprawozdanie_merytoryczne_36087.pdf" target="_blank" rel="noopener">Sprawozdanie za 2024 rok</a></td>
+</tr>
+<tr>
+<td><span class="naz">Kulturalne Centrum Samopomocy</span>Testowanie innowacji na Jazdowie i w Domu Kultury Śródmieście</td>
+<td data-l="Finansowanie">Inkubator Innowacji Społecznych Fundacji Stocznia; Europejski Fundusz Społeczny i budżet państwa</td>
+<td data-l="Okres">2022 do 2023</td>
+<td data-l="Dotacja"><span class="kw">32 000 zł</span></td>
+<td data-l="Dokumenty"><a href="https://cdn.innowacjespoleczne.pl/app/public/docs/innovations/24399/Kulturalne_Centrum_Samopomocy_przewodnik_dost%C4%99pny.pdf" target="_blank" rel="noopener">Przewodnik z tego etapu</a></td>
+</tr>
+</tbody>
+</table>
 
-  <section class="s-bez" aria-labelledby="obowiazki">
-    <div class="wrap stack pt-80 pb-80 gap-28">
-      <h2 id="obowiazki" style="font-size: clamp(28px, 3vw, 38px)">
-        Informacja o finansowaniu
-      </h2>
-      <div class="grid-fit gap-24" style="--min: 340px">
-        <div class="card stack bg-bialy gap-14">
-          <div class="cluster gap-12">
-            <div class="ph fs-13 r-12 bg-bez" style="width: 170px; height: 68px">
-              Logo m.st. Warszawa
-            </div>
-          </div>
-          <p>Sfinansowano ze środków Biura Kultury M.St. Warszawy.</p>
-        </div>
-        <div class="card stack bg-bialy gap-14">
-          <div class="cluster gap-12">
-            <div class="ph fs-13 r-12 bg-bez" style="width: 170px; height: 68px">
-              Logo NIW CRSO
-            </div>
-            <div class="ph fs-13 r-12 bg-bez" style="width: 170px; height: 68px">
-              Logo NOWEFIO
-            </div>
-          </div>
-          <p>
-            Sfinansowano przez Narodowy Instytut Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego ze środków Rządowego Programu Fundusz Inicjatyw
-            Obywatelskich NOWEFIO na lata 2021–2030.
-          </p>
-        </div>
-        <div class="card stack bg-bialy gap-14">
-          <div class="cluster gap-12">
-            <div class="ph fs-13 r-12 bg-bez" style="width: 170px; height: 68px">
-              Logo FERS
-            </div>
-            <div class="ph fs-13 r-12 bg-bez" style="width: 170px; height: 68px">
-              Logo Inkubator pomysłów
-            </div>
-          </div>
-          <p>
-            „Wzajemnia, miejsce spotkań grupowych” jest innowacją społeczną stworzoną przez Wojciecha Matejko w ramach Wolnego Jazdowa, rozwijaną i wspieraną
-            przez Fundację Stocznia, KIK, Ośrodek Ewaluacji w ramach Inkubatora pomysłów finansowanego z Programu Fundusze Europejskie dla Rozwoju Społecznego.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section aria-labelledby="sprawozdania">
-    <div class="wrap grid-fit pt-80 pb-96 gap-24" style="--min: 380px">
-      <div class="card k-lil stack gap-14 p-40">
-        <h2 class="fs-28" id="sprawozdania">
-          Sprawozdania organizacji
-        </h2>
-        <p>Wzajemnię prowadzi Partnerstwo Wolny Jazdów, organizacja pożytku publicznego. Jej roczne sprawozdania merytoryczne i finansowe są jawne.</p>
-        <ul class="m-0 bold" style="padding-left: 22px">
-          <li>
-            <a href="#">Sprawozdanie za 2025 [link]</a>
-          </li>
-          <li>
-            <a href="#">Sprawozdanie za 2024 [link]</a>
-          </li>
-          <li>
-            <a href="#">Sprawozdanie za 2023 [link]</a>
-          </li>
-        </ul>
-        <a class="bold" href="https://jazdow.pl">
-          Więcej na stronie Wolnego Jazdowa
-        </a>
-      </div>
-      <div class="card k-braz stack gap-14 p-40">
-        <h2 class="fs-28">Darczyńcy i mecenasi</h2>
-        <p>Dziękujemy osobom i firmom, które wspierają Wzajemnię wpłatami, czasem i rzeczami do domku.</p>
-        <p class="c-bez">[Lista darczyńców, tylko za zgodą]</p>
-        <a class="btn b-zolty self-start mt-auto" href="/wesprzyj">
-          Dołącz do darczyńców
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="lila" aria-labelledby="obowiazki">
+<div class="wrap sek">
+<h2 id="obowiazki" style="font-size: clamp(30px, 3.6vw, 46px)">Informacja o finansowaniu</h2>
+<p class="lead" style="margin-top: 16px; max-width: 860px">Ta strona internetowa powstała dzięki dotacji Narodowego Instytutu Wolności.</p>
+<div class="inf">
+<div><div class="lo"><a href="https://um.warszawa.pl/" target="_blank" rel="noopener"><Zdjecie src={warszawa} alt="Miasto stołeczne Warszawa" style="height: 58px" /></a></div><p>Sfinansowano ze środków Biura Kultury M.St. Warszawy.</p></div>
+<div><div class="lo"><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><img src={niw.src} alt="Narodowy Instytut Wolności, Centrum Rozwoju Społeczeństwa Obywatelskiego" style="height: 40px"></a><a href="https://www.gov.pl/web/pozytek" target="_blank" rel="noopener"><Zdjecie src={komitetPozytku} alt="Komitet do spraw Pożytku Publicznego" style="height: 40px" /></a><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={nowefio} alt="Program NOWEFIO" style="height: 40px" /></a></div><p>Sfinansowano przez Narodowy Instytut Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego ze środków Rządowego Programu Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030.</p></div>
+<div><div class="lo"><a href="https://www.rozwojspoleczny.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={fers} alt="Fundusze Europejskie dla Rozwoju Społecznego, Rzeczpospolita Polska, dofinansowane przez Unię Europejską" style="height: 34px" /></a><a href="https://inkubatorpomyslow.org.pl/" target="_blank" rel="noopener"><Zdjecie src={inkubatorPomyslow} alt="Inkubator pomysłów" style="height: 34px" /></a></div><p>„Wzajemnia, miejsce spotkań grupowych” jest innowacją społeczną stworzoną przez Wojciecha Matejko w ramach Wolnego Jazdowa, rozwijaną i wspieraną przez Fundację Stocznia, KIK, Ośrodek Ewaluacji w ramach Inkubatora pomysłów finansowanego z Programu Fundusze Europejskie dla Rozwoju Społecznego.</p></div>
+</div>
+
+</div>
+</section>
+
+<section aria-labelledby="sprawozdania">
+<div class="wrap sek spr">
+<div>
+<h2 id="sprawozdania" style="font-size: clamp(32px, 4vw, 52px); margin-bottom: 20px">Sprawozdania organizacji</h2>
+<p style="max-width: 620px">Wzajemnię prowadzi Związek Stowarzyszeń Wolny Jazdów, organizacja pożytku publicznego. Jej roczne sprawozdania merytoryczne i finansowe są jawne.</p>
+<ul>
+<li><a href="https://jazdow.pl/sprawozdania/2025_sprawozdanie_merytoryczne_43147.pdf" target="_blank" rel="noopener">Sprawozdanie za 2025 rok</a></li>
+<li><a href="https://jazdow.pl/sprawozdania/2024_sprawozdanie_merytoryczne_36087.pdf" target="_blank" rel="noopener">Sprawozdanie za 2024 rok</a></li>
+<li><a href="https://jazdow.pl/sprawozdania/2023_finansowe.pdf" target="_blank" rel="noopener">Sprawozdanie finansowe za 2023 rok</a></li>
+</ul>
+<a href="https://jazdow.pl/sprawozdania/" target="_blank" rel="noopener" style="font-weight: 800">Wszystkie sprawozdania, także finansowe</a>
+</div>
+<div class="dar">
+<h2 id="darczyncy" style="font-size: clamp(32px, 3.6vw, 46px)">Darczyńcy i mecenasi</h2>
+<p>Na razie działamy głównie dzięki dotacjom. Każda z nich kiedyś się kończy, a grupy spotykają się dalej. Szukamy osób i firm, które pomogą nam utrzymać tę ciągłość.</p>
+<a class="btn" href="/mecenasi">Zostań darczynią albo darczyńcą</a>
+</div>
+</div>
+</section>
 </Strona>
-
-<style>
-  .tabela {
-    overflow-x: auto;
-    border-radius: 24px;
-    border: 2px solid var(--fiolet-jasny);
-  }
-  table {
-    width: 100%;
-    min-width: 880px;
-    border-collapse: collapse;
-    font-size: 17px;
-  }
-  th,
-  td {
-    text-align: left;
-    vertical-align: top;
-    padding: 18px 20px;
-    border-bottom: 2px solid var(--fiolet-jasny);
-  }
-  th {
-    font-size: 15px;
-    font-weight: 800;
-    background: var(--fiolet);
-    color: #fff;
-  }
-  tbody tr:nth-child(even) td {
-    background: #fbf7f7;
-  }
-</style>

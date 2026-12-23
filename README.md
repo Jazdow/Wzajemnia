@@ -1,33 +1,56 @@
-# Wzajemnia: strona www
+# Strona Wzajemni
 
-Statyczna strona w [Astro](https://astro.build). Wymaga Node 22.23.4 lub nowszego.
+Strona w [Astro](https://astro.build), statyczna, po polsku, angielsku i ukraińsku.
 
 ```bash
 npm install
-npm run dev      # podgląd: http://localhost:4321
-npm run check    # sprawdzenie typów
-npm run build    # gotowa strona w dist/
+npm run dev      # podgląd na http://localhost:4321
+npm run check    # kontrola typów
+npm run build    # gotowa strona w katalogu dist/
 ```
 
 ## Gdzie co jest
 
-- `src/pages/`: strony, jeden plik na adres
-- `src/data/`: treści, które się zmieniają (grupy, aktualności, miasta, kroki, etapy, publikacje, kontakt)
-- `src/components/`, `src/layouts/`: wspólne elementy, nagłówek i stopka
-- `src/styles/global.css`: kolory, typografia, przyciski, karty i klasy pomocnicze
+| Co | Gdzie |
+| --- | --- |
+| Grupy otwarte i zamknięte | `src/data/grupy.ts` |
+| Aktualności | `src/data/aktualnosci.ts` |
+| Miasta na mapie | `src/data/miasta.ts` |
+| Logotypy partnerów i finansujących | `src/data/logotypy.ts` |
+| E-mail, Facebook, Instagram | `src/data/kontakt.ts` |
+| Menu, stopka, numery pomocy | `src/i18n/teksty.ts` |
+| Treść podstron | `src/pages/` (polski), `src/pages/en/`, `src/pages/ua/` |
+| Style wspólne i style podstron | `src/styles/global.css`, `src/styles/strony/` |
+| Zdjęcia i logotypy | `src/assets/` |
+| PDF-y i film | `public/pliki/`, `public/film/` |
+
+Zmianę w treści trzeba wprowadzić w trzech językach. Podstrony mają w każdym języku tę samą
+nazwę, np. `/grupy`, `/en/grupy`, `/ua/grupy`.
 
 ## Formularze
 
-Formularze wysyłają dane jako JSON (POST) na adres z `PUBLIC_FORM_ENDPOINT` (patrz `.env.example`).
-Pole `formularz` mówi, który to formularz: `grupa`, `instytucja`, `kontakt` albo `newsletter`.
-Bez tego adresu strona pokazuje komunikat z adresem e-mail i niczego nie wysyła.
+Kontakt i newsletter wysyłają dane jako JSON (`POST`) na adres ze zmiennej
+`PUBLIC_FORM_ENDPOINT` (wzór w `.env.example`). Pole `formularz` ma wartość `kontakt` albo
+`newsletter`, a pole `jezyk` `pl`, `en` albo `ua`. Dopóki adresu nie ma, formularz pokazuje
+komunikat z adresem e-mail i niczego nie wysyła.
 
-## Wdrożenie (Cloudflare Workers)
+Wpłaty (`src/components/Wplata.astro`) kończą się ekranem zastępczym. Trzeba tam podłączyć
+bramkę płatności.
 
-Konfiguracja jest w `wrangler.jsonc`. Ustawienia w panelu Cloudflare:
+## Wdrożenie: GitHub i Cloudflare Worker
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-- Build variables: `PUBLIC_FORM_ENDPOINT` (Astro wstawia go podczas budowania)
+1. W panelu Cloudflare: Workers & Pages → Create → połącz repozytorium z GitHuba.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. Nazwa Workera musi być taka sama jak `name` w `wrangler.jsonc`.
+4. `PUBLIC_FORM_ENDPOINT` dodaj w zmiennych **budowania** (Build variables), nie w zmiennych Workera.
 
-**Przed oficjalnym startem** usuń `public/_headers`: ten plik ukrywa stronę przed wyszukiwarkami.
+Jeden plik na Workerze może mieć najwyżej 25 MiB. Film ma prawie tyle, więc dłuższą wersję
+trzeba będzie trzymać gdzie indziej (np. Cloudflare R2 albo Stream).
+
+## Przed startem
+
+- Usuń `public/_headers`: ten plik ukrywa stronę przed wyszukiwarkami.
+- Wpisz domenę w `astro.config.mjs` (`site`).
+- Dodaj politykę prywatności i deklarację dostępności. Linki w stopce i w formularzu
+  kontaktowym prowadzą na razie do `#`.
+- Ustaw `PUBLIC_FORM_ENDPOINT` i podłącz bramkę płatności.

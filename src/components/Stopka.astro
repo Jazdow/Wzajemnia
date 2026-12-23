@@ -1,74 +1,65 @@
 ---
-import logo from '../assets/logo-jasne.svg';
-import { EMAIL, FACEBOOK } from '../data/kontakt';
+import logo from '../assets/logo/logo-jasne.svg';
+import { EMAIL, FACEBOOK, INSTAGRAM } from '../data/kontakt';
+import { finansujacy, partnerzy } from '../data/logotypy';
+import { adres, type Jezyk } from '../i18n/jezyki';
+import { teksty } from '../i18n/teksty';
+import Logotyp from './Logotyp.astro';
 
-const SKROTY = [
-  ['/grupy', 'Znajdź grupę'],
-  ['/instytucje', 'Dla instytucji'],
-  ['/wiedza', 'Wiedza i narzędzia'],
-  ['/aktualnosci', 'Aktualności'],
-  ['/o-nas', 'O nas'],
-  ['/projekty', 'Projekty i finansowanie'],
-  ['/wesprzyj', 'Wesprzyj'],
+interface Props { jezyk: Jezyk }
+const { jezyk } = Astro.props;
+const { haslo, stopka: t } = teksty[jezyk];
+const logotypy = [
+  { nazwa: t.finansowanie, lista: finansujacy },
+  { nazwa: t.partnerzy, lista: partnerzy },
 ];
-const LOGOTYPY = ['Logo Wolny Jazdów', 'Logo m.st. Warszawa', 'Logo NIW CRSO, NOWEFIO', 'Logo FERS, Inkubator', 'Logo BORIS'];
 ---
 
-<footer class="s-ciem">
-  <div class="wrap kolumny">
+<footer class="stopa">
+  <div class="wrap stopa-g">
     <div class="marka">
-      <img src={logo.src} width="120" height="117" alt="Wzajemnia, miejsce spotkań grupowych" />
-      <span>Innowacja społeczna Wolnego Jazdowa</span>
+      <img src={logo.src} alt="Wzajemnia" />
+      <span class="haslo">{haslo}</span>
+      <span>{t.innowacja}</span>
     </div>
-    <nav aria-label="Na skróty">
-      <strong>Na skróty</strong>
-      {SKROTY.map(([href, nazwa]) => <a href={href}>{nazwa}</a>)}
+    <nav aria-label={t.skroty}>
+      <strong>{t.skroty}</strong>
+      {t.skrotyLinki.map((l) => <a href={l.adres}>{l.tekst}</a>)}
     </nav>
-    <div>
-      <strong>Kontakt</strong>
+    <div class="kol">
+      <strong>{t.kontakt}</strong>
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      <span>Osiedle Jazdów, Warszawa</span>
+      <span>Osiedle Jazdów<br />ul. Jazdów 10/5, Warszawa</span>
       <a href={FACEBOOK}>Facebook</a>
-      <a href="#">Instagram [link]</a>
-    </div>
-    <div>
-      <strong class="zolty">W skrócie, w innych językach</strong>
-      <a href="/w-skrocie#etr">Tekst łatwy do czytania</a>
-      <a href="/w-skrocie#ua" lang="uk">Українська</a>
-      <a href="/w-skrocie#ru" lang="ru">Русский</a>
-      <a href="/w-skrocie#en" lang="en">English</a>
+      <a href={INSTAGRAM}>{t.instagram}</a>
     </div>
   </div>
   <div class="wrap dol">
-    <div class="logotypy">{LOGOTYPY.map((l) => <div class="ph">{l}</div>)}</div>
-    <div class="finansowanie">
-      <span>Wzajemnię prowadzi Partnerstwo Wolny Jazdów.</span>
-      <span>Sfinansowano ze środków Biura Kultury M.St. Warszawy.</span>
-      <span>Sfinansowano przez Narodowy Instytut Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego ze środków Rządowego Programu Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030.</span>
-      <span>„Wzajemnia, miejsce spotkań grupowych” jest innowacją społeczną stworzoną przez Wojciecha Matejko w ramach Wolnego Jazdowa, rozwijaną i wspieraną przez Fundację Stocznia, KIK, Ośrodek Ewaluacji w ramach Inkubatora pomysłów finansowanego z Programu Fundusze Europejskie dla Rozwoju Społecznego. Partnerem merytorycznym Wzajemni jest Stowarzyszenie BORIS.</span>
-      <span>Zdjęcia: Wiktoria Antsipawa.</span>
+    <div class="stl">
+      {
+        logotypy.map(({ nazwa, lista }) => (
+          <div>
+            <strong>{nazwa}</strong>
+            <div>{lista.map((l) => <Logotyp logotyp={l} jezyk={jezyk} wysokosc={l.wStopce} />)}</div>
+          </div>
+        ))
+      }
     </div>
-    <div class="prawne">
-      <a href="#">Polityka prywatności</a>
-      <a href="#">Deklaracja dostępności</a>
-      <a href="/projekty">Sprawozdania</a>
+    <div class="noty">{t.noty.map((n) => <span set:html={n} />)}</div>
+    <div class="linki">
+      {/* Do uzupełnienia, gdy powstaną obie podstrony. */}
+      <a href="#">{t.prywatnosc}</a>
+      <a href="#">{t.deklaracja}</a>
+      <a href={adres('projekty', jezyk)}>{t.sprawozdania}</a>
     </div>
   </div>
 </footer>
 
 <style>
-  footer { font-size: 16px; }
-  a { color: var(--bez); }
-  a:hover { color: var(--zolty); }
-  strong { color: #fff; }
-  .zolty { color: var(--zolty); }
-  .kolumny { padding-top: 64px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
-  .kolumny > * { display: flex; flex-direction: column; gap: 8px; }
-  .kolumny > .marka { gap: 14px; }
-  .kolumny > :not(.marka) a { align-self: flex-start; }
-  .dol { padding-bottom: 48px; display: flex; flex-direction: column; gap: 20px; }
-  .logotypy { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ph { width: 150px; height: 60px; font-size: 13px; border-radius: 10px; background: #fff; border-style: solid; border-color: #fff; }
-  .finansowanie { font-size: 14px; color: var(--fiolet-jasny); display: flex; flex-direction: column; gap: 4px; }
-  .prawne { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+  .marka { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .marka img { width: 148px; height: auto; display: block; }
+  .haslo { font-size: 18px; }
+  .dol { padding-bottom: 44px; display: flex; flex-direction: column; gap: 24px; }
+  .noty { font-size: 14px; line-height: 1.55; display: flex; flex-direction: column; gap: 6px; max-width: 940px; }
+  .linki { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
 </style>

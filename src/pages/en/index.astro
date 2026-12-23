@@ -1,0 +1,185 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import Film from '../../components/Film.astro';
+import KragKrzesel from '../../components/KragKrzesel.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Ornament from '../../components/Ornament.astro';
+import Zdjecie from '../../components/Zdjecie.astro';
+import heroDol from '../../assets/grafika/hero-dol.svg';
+import heroKra from '../../assets/grafika/hero-kra.svg';
+import domekJazdow from '../../assets/zdjecia/domek-jazdow.jpg';
+import kragNaLezakach from '../../assets/zdjecia/krag-na-lezakach.jpg';
+import modelDomku from '../../assets/zdjecia/model-domku.jpg';
+import spacerWOgrodzie from '../../assets/zdjecia/spacer-w-ogrodzie.jpg';
+import zeszyt from '../../assets/zdjecia/zeszyt.jpg';
+import '../../styles/strony/glowna.css';
+---
+
+<Strona jezyk="en" strona="glowna" tytul="Wzajemnia: a place for group meetings" opis="Wzajemnia offers free peer support groups in the wooden houses of Jazdów in Warsaw. People with similar experiences meet there as equals, with no permanent leader.">
+<section class="hero">
+<div class="hero-pan"></div>
+<img class="hero-kra tylko-ozdoba" src={heroKra.src} alt="" width="381" height="675">
+<div class="wrap hero-g">
+<div class="hero-t">
+<h1><span class="pre">Even in the hardest times</span>we have each other</h1>
+<p class="lead">Wzajemnia offers free peer support groups in the wooden houses of Jazdów in Warsaw. People with similar experiences meet there as equals, with no permanent leader.</p>
+<p>We also help cultural institutions across Poland open places like this.</p>
+</div>
+<div class="hero-f">
+<img class="hero-dol tylko-ozdoba" src={heroDol.src} alt="">
+<Zdjecie class="foto" src={kragNaLezakach} alt="A circle of deckchairs in the garden by a wooden house at Jazdów, with people talking" style="object-position: 60% 50%" pierwsze />
+<Ornament />
+</div>
+</div>
+</section>
+
+<section class="mis" aria-labelledby="misja">
+<div class="wrap sek">
+<h2 id="misja">We build wellbeing <span class="b">together</span></h2>
+<p class="lead mis-w">To feel well, we need other people: someone who will listen, understand and be there.</p>
+<div class="mis-r a">
+<h3><span class="mis-e">The challenge</span>It is easy to end up facing everything alone</h3>
+<div class="stos">
+<p>We live in uncertain and divided times. More and more of our conversations happen on a screen, and there are few places where you can simply spend time with others.</p>
+<p>We feel it most when life changes: during illness, after a baby is born, in grief, after moving to a new country. Without the support of others, it is harder to look after your own wellbeing.</p>
+</div>
+</div>
+<div class="mis-r b">
+<h3><span class="mis-e">Our answer</span>We create places where people support each other</h3>
+<div class="stos">
+<p>At Wzajemnia, people with similar experiences meet regularly, listen to each other without judging and share what helps them. This strengthens everyday wellbeing: it gives people support, a sense that they can change things, and the feeling of being among their own.</p>
+<p>We open the wooden houses of Jazdów for these meetings, and across Poland we help cultural institutions make room for what local people want to do themselves. This is how groups grow into communities.</p>
+<p><strong>93.9% of people in our groups feel less lonely</strong> (our survey, 2025).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="drzwi">
+<div class="wrap" style="padding-bottom: clamp(76px, 8.4vw, 112px)">
+<h2 id="drzwi" style="text-align: center; margin-bottom: clamp(48px, 5vw, 72px)">What are you looking for?</h2>
+<div class="drz">
+<div class="dom" style="--k: 62%">
+<span class="dach tylko-ozdoba" style="background: #6A4D8F" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={spacerWOgrodzie} alt="Three people, seen from behind, walking through a green garden at Jazdów" style="object-position: 50% 74%" /></div>
+<div class="dom-t lila">
+<h3>I am interested in Wzajemnia at Jazdów</h3>
+<p>Would you like to join a group or start one here? See which groups are open to new people now.</p>
+<a class="btn" href="/en/grupy">See our groups</a>
+</div>
+</div>
+<div class="dom" style="--k: 38%">
+<span class="dach tylko-ozdoba" style="background: #853E36" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={modelDomku} alt="A small wooden model of a Finnish house standing on a table in the sun" style="object-position: 60% 60%" /></div>
+<div class="dom-t bez">
+<h3>I want to start Wzajemnia where I am</h3>
+<p>For libraries, cultural centres, other institutions and anyone who wants to open a place like this: training, knowledge and materials to download.</p>
+<a class="btn" href="/en/instytucje">Training and knowledge</a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section aria-labelledby="czym" style="padding-bottom: clamp(76px, 8.4vw, 112px)">
+<div class="kon">
+<div class="kon-f"><Zdjecie class="foto" src={zeszyt} alt="A hand writing in a notebook on a green tablecloth, with felt-tip pens beside it" /></div>
+<div class="kon-t stos">
+<h2 id="czym">How groups at Wzajemnia work</h2>
+<p>A group brings together people with similar experiences. They meet regularly, in the same place and at the same time. There is no expert leading it: everyone is equally responsible for the group.</p>
+<p>At the first meetings the group writes its own agreement: what matters to it and how it takes care of itself. In time, many groups also do something together at Jazdów.</p>
+<a class="btn2" href="/en/grupy" style="margin-top: 8px; font-size: 21px; min-height: 64px">Groups you can come to</a>
+
+</div>
+</div>
+</section>
+
+<section class="lila" aria-labelledby="spotkanie">
+<div class="wrap sek">
+<div class="spo">
+<div class="stos" style="gap: 28px">
+<h2 id="spotkanie">What a meeting looks like</h2>
+<p class="lead">You arrive, there is tea, a circle of chairs and a few people. We start with a round: everyone can say what they are bringing with them today, or just say “pass”. Then there is a conversation or a shared activity, and the group chooses the topic. We speak from our own experience and listen without judging. At the end there is one more round: what are you taking home?</p>
+<p class="lead"><strong>Taking part is free and voluntary. Nobody has to say more than they want to.</strong></p>
+
+</div>
+<KragKrzesel opis="Drawing: a circle of chairs seen from above, one chair is free" />
+</div>
+<div class="nie">
+<h3 style="font-size: clamp(28px, 3vw, 38px); line-height: 1.06">What these meetings are not</h3>
+<p class="lead">They are not therapy and they are not help for people in acute crisis. If you need urgent help, do not wait for a group meeting. Call: <a href="tel:800702222"><strong>800 70 2222</strong></a> (Support Centre, 24 hours a day), <a href="tel:116123"><strong>116 123</strong></a> (helpline for adults, 24 hours a day), <a href="tel:116111"><strong>116 111</strong></a> (for children and teenagers) or <a href="tel:112"><strong>112</strong></a> (danger to life).</p>
+</div>
+</div>
+</section>
+
+<section class="glo" aria-labelledby="glosy">
+<div class="wrap sek">
+<h2 id="glosy">Voices from the groups</h2>
+<div class="glo-l">
+<figure class="glo-d">
+<blockquote>“This group is there so that we can be together (…). To create something worth coming back to. Someone worth coming back to, because it is people who make a group.”</blockquote>
+<figcaption>Otylia, who started a group at Jazdów</figcaption>
+</figure>
+<figure class="glo-s">
+<blockquote>“I don’t have anything like this anywhere else. After the meeting my husband says: you always come back changed, you’re so different, full of energy, ready to act.”</blockquote>
+<figcaption>A member of a group at a library</figcaption>
+</figure>
+<figure>
+<blockquote>“[The group gave me] the feeling that my pain matters too, and the satisfaction that as a member of the group I was also valuable to other people.”</blockquote>
+<figcaption>A member of a group in Warsaw</figcaption>
+</figure>
+<figure>
+<blockquote>“It’s like a fairy tale when we meet in this small wooden house (…). We feel that this house is a place that is always open to us.”</blockquote>
+<figcaption>A member of a group of women from Belarus</figcaption>
+</figure>
+<figure>
+<blockquote>“All my life I had very little contact with the people of Człuchów. (…) It was there [in the group] that I got to know people: I walk down the street, I meet someone, I’m able to talk.”</blockquote>
+<figcaption>A member of a seniors’ group in Człuchów</figcaption>
+</figure>
+</div>
+
+</div>
+</section>
+
+<section class="bez" aria-labelledby="buduj">
+<div class="wrap sek bud">
+<div>
+<Film odtworz="Play the film: people from our groups talk about what the meetings give them. In Polish, 3 minutes 21 seconds" opis="Film in Polish: people from our groups talk about what the meetings give them">
+<strong>What does a group give you? Listen to people from our groups</strong>Film in Polish, 3 min 21 s
+</Film>
+
+</div>
+<div class="stos" style="gap: 24px">
+<h2 id="buduj">Build a world without loneliness with us</h2>
+<p>Taking part in the groups is free and we want to keep it that way. Your donation helps to keep the meeting places at Jazdów going and to open new groups.</p>
+<a class="btn btn-zolty" href="/en/wesprzyj">Support Wzajemnia</a>
+<a href="/en/wesprzyj#procent" style="font-weight: 800">Give 1.5% of your tax</a>
+</div>
+</div>
+</section>
+
+<section class="jaz" aria-labelledby="jazdow-h">
+<Zdjecie src={domekJazdow} alt="The gable of a wooden Finnish house among trees, bright sky above" sizes="100vw" />
+<div class="wrap">
+<div class="jaz-t">
+<h2 id="jazdow-h">We are part of Wolny Jazdów</h2>
+<p>Wzajemnia is run by Wolny Jazdów, a federation of organisations that co-manage the Jazdów estate: a green enclave of wooden Finnish houses in the centre of Warsaw. For years Jazdów has been a home of grassroots innovation: the first community gardens, city beehives and civic consultations. Wzajemnia is one of these ideas.</p>
+<a href="https://jazdow.pl">Get to know Wolny Jazdów</a>
+</div>
+</div>
+</section>
+
+<section class="new lila" aria-labelledby="newsletter">
+<div class="wrap">
+<div class="stos" style="gap: 12px">
+<h2 id="newsletter">Once a month: new groups and open meetings</h2>
+<p>A short letter. No spam, and you can unsubscribe with one click.</p>
+</div>
+<div>
+<Newsletter id="nl-mail" jezyk="en" przyklad="your@email.com">Thank you! Check your inbox and confirm your subscription.</Newsletter>
+
+</div>
+</div>
+</section>
+</Strona>

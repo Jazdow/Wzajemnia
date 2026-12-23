@@ -1,48 +1,79 @@
 ---
-import Krag from './Krag.astro';
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo/logo.svg';
+import { adres, type Jezyk, type KluczStrony } from '../i18n/jezyki';
+import { teksty } from '../i18n/teksty';
 
-const MENU = [
-  { href: '/instytucje', nazwa: 'Dla instytucji' },
-  { href: '/wiedza', nazwa: 'Wiedza i narzędzia' },
-  { href: '/aktualnosci', nazwa: 'Aktualności' },
-  { href: '/o-nas', nazwa: 'O nas' },
-  { href: '/kontakt', nazwa: 'Kontakt' },
-];
-const sciezka = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
-// „Projekty i finansowanie” to podstrona „O nas”.
-const dzial = sciezka === '/projekty' ? '/o-nas' : sciezka;
-const biezaca = (href: string) => (dzial === href ? 'page' : undefined);
+interface Props { jezyk: Jezyk; strona?: KluczStrony }
+const { jezyk, strona } = Astro.props;
+const t = teksty[jezyk];
+const sekcje = t.nawigacja.slice(0, -1);
+const wesprzyj = t.nawigacja.at(-1)!;
+const biezaca = (klucz: KluczStrony) => (klucz === strona ? 'page' : undefined);
 ---
 
-<header>
+<header class="gora">
   <div class="wrap">
-    <a href="/" class="logo"><img src={logo.src} width="78" height="76" alt="Wzajemnia, miejsce spotkań grupowych: strona główna" /></a>
-    <nav aria-label="Menu główne">
-      {MENU.map((m) => <a href={m.href} aria-current={biezaca(m.href)}>{m.nazwa}</a>)}
+    <a class="znak" href={adres('glowna', jezyk)}><img src={logo.src} alt={`Wzajemnia, ${t.haslo}: ${t.stronaGlowna}`} /></a>
+    <nav class="nav" aria-label={t.menuGlowne}>
+      {
+        sekcje.map((s) => (
+          <div class="dd">
+            <a href={adres(s.strona, jezyk)} aria-current={biezaca(s.strona)}>{s.tekst}</a>
+            <button type="button" class="dd-b" aria-label={`${s.tekst}: ${t.pokazPodstrony}`} aria-haspopup="true">
+              <span class="strz" aria-hidden="true" />
+            </button>
+            <div class="dd-list">{s.podstrony.map((p) => <a href={p.adres}>{p.tekst}</a>)}</div>
+          </div>
+        ))
+      }
     </nav>
-    <div class="akcje">
-      <a href="/wesprzyj" class="wesprzyj" aria-current={biezaca('/wesprzyj')}><span aria-hidden="true"></span>Wesprzyj</a>
-      <a class="btn b-braz znajdz" href="/grupy" aria-current={biezaca('/grupy')}><span aria-hidden="true"><Krag rozmiar={24} kropka={2.6} /></span>Znajdź grupę</a>
+    <div class="dd dd-right">
+      <a class="btn btn-zolty" href={adres(wesprzyj.strona, jezyk)} aria-current={biezaca(wesprzyj.strona)}>{wesprzyj.tekst}<span class="strz" aria-hidden="true"></span></a>
+      <div class="dd-list">{wesprzyj.podstrony.map((p) => <a href={p.adres}>{p.tekst}</a>)}</div>
     </div>
+    <a class="btn btn-zolty men-w" href={adres(wesprzyj.strona, jezyk)}>{wesprzyj.tekst}</a>
+    <button type="button" class="men-btn" aria-expanded="false" aria-controls="menu" data-otworz={t.menu} data-zamknij={t.zamknij}>{t.menu}</button>
   </div>
+  <nav class="men" id="menu" aria-label={t.menuGlowne} hidden>
+    <div class="wrap">
+      {
+        t.nawigacja.map((s) =>
+          s.strona === 'grupy' ? (
+            <a class="men-g" href={adres(s.strona, jezyk)}>{s.tekst}</a>
+          ) : (
+            <details>
+              <summary>{s.tekst}<span class="strz" aria-hidden="true" /></summary>
+              <div>
+                <a href={adres(s.strona, jezyk)}><strong>{s.tekst}</strong></a>
+                {s.podstrony.map((p) => <a href={p.adres}>{p.tekst}</a>)}
+              </div>
+            </details>
+          ),
+        )
+      }
+    </div>
+  </nav>
 </header>
 
-<style>
-  header { background: #fff; border-bottom: 1px solid var(--bez); }
-  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 12px; padding-bottom: 12px; }
-  .logo { display: flex; }
-  nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  nav a { color: var(--fiolet-ciemny); text-decoration: none; font-weight: 700; font-size: 16px; padding: 10px 2px; border-bottom: 3px solid transparent; }
-  nav a:hover { color: var(--fiolet); border-bottom-color: var(--fiolet-jasny); }
-  nav a[aria-current='page'] { color: var(--fiolet); border-bottom-color: var(--fiolet); }
-  .akcje { display: flex; align-items: center; gap: 14px; }
-  .wesprzyj { font-weight: 800; text-decoration: none; color: var(--fiolet-ciemny); display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
-  .wesprzyj span { width: 14px; height: 14px; border-radius: 50%; background: var(--koral); }
-  .znajdz { border-radius: 999px; padding-left: 10px; }
-  .znajdz span { width: 30px; height: 30px; border-radius: 50%; background: var(--bez); display: flex; align-items: center; justify-content: center; }
+<script>
+  const przycisk = document.querySelector<HTMLButtonElement>('.men-btn')!;
+  const menu = document.getElementById('menu')!;
 
-  @media (max-width: 760px) {
-    nav { order: 3; width: 100%; }
+  function ustaw(otwarte: boolean) {
+    menu.hidden = !otwarte;
+    przycisk.setAttribute('aria-expanded', String(otwarte));
+    przycisk.textContent = otwarte ? przycisk.dataset.zamknij! : przycisk.dataset.otworz!;
   }
-</style>
+
+  przycisk.addEventListener('click', () => ustaw(menu.hidden));
+  // Odnośnik do sekcji na tej samej stronie nie przeładowuje jej, więc menu trzeba zamknąć.
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) ustaw(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      ustaw(false);
+      przycisk.focus();
+    }
+  });
+</script>

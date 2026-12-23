@@ -1,46 +1,26 @@
 ---
-import Krag from './Krag.astro';
-import { TELEFONY } from '../data/kontakt';
+import type { Jezyk } from '../i18n/jezyki';
+import { teksty } from '../i18n/teksty';
+
+interface Props { jezyk: Jezyk }
+const t = teksty[Astro.props.jezyk].pomoc;
 ---
 
-<section id="pomoc" aria-labelledby="pomoc-h">
+<section class="sos" aria-label={t.pytanie}>
   <div class="wrap">
-    <div class="card k-bialy ramka">
-      <div class="opis">
-        <Krag rozmiar={72} kropka={6} kolor="var(--koral)" />
-        <div>
-          <h2 id="pomoc-h">Potrzebujesz pilnej pomocy?</h2>
-          <p>Grupa wsparcia nie zastąpi pomocy w kryzysie. Jeśli jest Ci bardzo ciężko, zadzwoń teraz, nie czekaj na spotkanie.</p>
-        </div>
-      </div>
-      <ul class="plain">
-        {TELEFONY.map((t) => (
-          <li>
-            <span class="kolko" aria-hidden="true" style={`--kolor: ${t.kolor}`}></span>
-            <span class="stack">
-              <a href={`tel:${t.numer.replaceAll(' ', '')}`} class="disp">{t.numer}</a>
-              <small>{t.opis}</small>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div class="sos-t">
+      <strong class="disp">{t.pytanie}</strong>
+      <span>{t.opis}</span>
+    </div>
+    <div class="sos-nr">
+      <span><span><a href="tel:800702222">800 70 2222</a> {t.lub} <a href="tel:116123">116 123</a></span>{t.dorosli}</span>
+      <span><a href="https://116sos.pl">116sos.pl</a>{t.czat}</span>
+      <span><a href="tel:116111">116 111</a>{t.dzieci}</span>
+      <span><a href="tel:112">112</a>{t.zycie}</span>
     </div>
   </div>
 </section>
 
 <style>
-  .wrap { padding-top: 32px; padding-bottom: 72px; }
-  .ramka { border: 3px solid var(--koral); border-radius: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 48px; align-items: center; }
-  .opis { display: flex; gap: 18px; align-items: center; }
-  .opis > div { display: flex; flex-direction: column; gap: 6px; }
-  h2 { font-size: 28px; }
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 24px; }
-  li { display: flex; gap: 14px; align-items: center; }
-  a { font-size: 26px; text-decoration: none; color: var(--fiolet-ciemny); }
-  small { font-size: 15px; }
-  .kolko { width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--kolor); box-sizing: border-box; flex-shrink: 0; background: radial-gradient(circle, var(--kolor) 9px, transparent 9.5px); }
-
-  @media (max-width: 360px) {
-    .opis { flex-wrap: wrap; }
-  }
+  .sos-t { display: flex; flex-direction: column; gap: 10px; }
 </style>

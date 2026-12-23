@@ -1,21 +1,29 @@
 ---
+import type { Jezyk } from '../i18n/jezyki';
 import Formularz from './Formularz.astro';
 
-interface Props { id: string; pionowo?: boolean; class?: string }
-const { id, pionowo = false, class: klasa } = Astro.props;
+/** Zapis na newsletter. Slot: podziękowanie po wysłaniu. */
+interface Props {
+  id: string;
+  jezyk: Jezyk;
+  przyklad?: string;
+  /** Pole i przycisk jedno pod drugim, w wąskiej kolumnie. */
+  pionowo?: boolean;
+}
+const { id, jezyk, przyklad, pionowo = false } = Astro.props;
+const t = {
+  pl: { email: 'Adres e-mail', zapisz: 'Zapisz mnie' },
+  en: { email: 'Email address', zapisz: 'Sign me up' },
+  ua: { email: 'Електронна адреса', zapisz: 'Підписатися' },
+}[jezyk];
 ---
 
-<Formularz nazwa="newsletter" class={klasa}>
-  <div class:list={['pola', { pionowo }]}>
-    <div class="email"><label for={id}>Adres e-mail</label><input id={id} name="email" type="email" autocomplete="email" placeholder={pionowo ? undefined : 'twoj@adres.pl'} required /></div>
-    <button class="btn b-fiolet" type="submit">Zapisz mnie</button>
-  </div>
-  <p slot="sukces" class="bold c-fiolet"><slot /></p>
+<Formularz nazwa="newsletter" jezyk={jezyk} class={pionowo ? 'pionowo' : undefined}>
+  <div><label for={id}>{t.email}</label><input id={id} name="email" type="email" autocomplete="email" placeholder={przyklad} required /></div>
+  <button class="btn" type="submit">{t.zapisz}</button>
+  <p slot="sukces" class:list={{ lead: !pionowo }}><strong><slot /></strong></p>
 </Formularz>
 
-<style>
-  .pola { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-  .email { flex: 1 1 240px; }
-  .pionowo { flex-direction: column; align-items: flex-start; }
-  .pionowo .email { flex: none; width: 100%; }
+<style is:global>
+  form.pionowo { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
 </style>

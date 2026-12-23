@@ -1,0 +1,55 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Wpis from '../../components/Wpis.astro';
+import { aktualnosci } from '../../data/aktualnosci';
+import '../../styles/strony/aktualnosci.css';
+---
+
+<Strona jezyk="en" strona="aktualnosci" tytul="News | Wzajemnia" opis="What we do: open meetings and events, groups looking for new people, conferences and talks, Wzajemnia in other cities, and the projects that make our work possible.">
+<section class="lila">
+<div class="wrap akt-n">
+<div class="stos" style="gap: 24px">
+<p class="okr"><a href="/en">Home</a> / News</p>
+<h1>News</h1>
+</div>
+<p class="lead">What we do: open meetings and events, groups looking for new people, conferences and talks, Wzajemnia in other cities, and the projects that make our work possible.</p>
+</div>
+</section>
+
+<section id="wpisy" aria-label="News list">
+<div class="wrap akt">
+<div>
+<div class="lis">
+{aktualnosci.en.map((wpis, i) => <Wpis {...wpis} duzy={i === 0} />)}
+</div>
+<p>We post regularly on the <a href="https://www.facebook.com/profile.php?id=61563483338002" target="_blank" rel="noopener">Wzajemnia Facebook page</a>.</p>
+
+</div>
+
+<aside class="bok">
+<div class="wyd">
+<h2 id="wydarzenia">Upcoming open events</h2>
+<div><strong>Sunday 27 December · 10:00</strong><span><a href="https://www.facebook.com/events/1176300661437752/" target="_blank" rel="noopener">Christmas carols with the Recha Hučyć choir</a></span><span style="font-size: 16px">Jazdów estate · free entry</span></div>
+<div><strong>Tuesday 26 January · 10:00</strong><span><a href="/en/instytucje#szkolenia">Workshop for libraries and other institutions</a></span><span style="font-size: 16px">Jazdów estate · free, sign-up required</span></div>
+<div><strong>Every Wednesday · 15:00</strong><span>Otwarty Krąg JaZnów, people over fifty</span><span style="font-size: 16px">Jazdów estate</span></div>
+</div>
+<div class="bez">
+<h2 id="list-mailowy">Once a month by email</h2>
+<Newsletter id="a-nl" jezyk="en" pionowo>Thank you! Please confirm your subscription in the email.</Newsletter>
+</div>
+<div class="cz">
+<h2 id="media">For the media</h2>
+<p>Write to us and we will send you a press release, photos for publication and logos. We will also gladly arrange an interview at Jazdów.</p>
+<a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>
+</div>
+<div class="cz" style="margin-top: 12px">
+<h2 id="obserwuj">Follow us</h2>
+<a href="https://www.facebook.com/profile.php?id=61563483338002">Wzajemnia on Facebook</a>
+<a href="https://www.instagram.com/wolny.jazdow/" target="_blank" rel="noopener">Wolny Jazdów on Instagram</a>
+<a href="https://jazdow.pl">Wolny Jazdów</a>
+</div>
+</aside>
+</div>
+</section>
+</Strona>

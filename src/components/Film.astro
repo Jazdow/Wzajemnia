@@ -1,0 +1,26 @@
+---
+import kadr from '../assets/zdjecia/film-kadr.jpg';
+import Zdjecie from './Zdjecie.astro';
+
+/** Plik filmu pobiera się dopiero po kliknięciu. Slot: podpis na okładce. */
+interface Props { odtworz: string; opis: string }
+const { odtworz, opis } = Astro.props;
+---
+
+<button type="button" class="film" aria-label={odtworz}>
+  <Zdjecie class="foto" src={kadr} alt="" />
+  <span class="graj tylko-ozdoba" aria-hidden="true"></span>
+  <span class="film-p"><slot /></span>
+</button>
+<template><video class="film-v" src="/film/wzajemnia.mp4" poster={kadr.src} controls autoplay playsinline aria-label={opis}></video></template>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.film').forEach((przycisk) => {
+    przycisk.addEventListener('click', () => {
+      const szablon = przycisk.nextElementSibling as HTMLTemplateElement;
+      const video = szablon.content.querySelector('video')!.cloneNode(true) as HTMLVideoElement;
+      przycisk.replaceWith(video);
+      video.focus();
+    });
+  });
+</script>

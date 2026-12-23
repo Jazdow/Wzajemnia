@@ -1,0 +1,47 @@
+---
+import { finansujacy, partnerzy } from '../data/logotypy';
+import type { Jezyk } from '../i18n/jezyki';
+import Logotyp from './Logotyp.astro';
+
+/** Dwa ruchome paski z logotypami. Trzy kopie listy dają ciągły ruch. */
+interface Props { jezyk: Jezyk; tworza: string; finansuja: string }
+const { jezyk, tworza, finansuja } = Astro.props;
+const t = {
+  pl: { stop: 'Zatrzymaj ruch', start: 'Uruchom ruch' },
+  en: { stop: 'Stop the animation', start: 'Start the animation' },
+  ua: { stop: 'Зупинити рух', start: 'Увімкнути рух' },
+}[jezyk];
+const paski = [
+  { naglowek: tworza, klasa: 'pas-l', lista: partnerzy },
+  { naglowek: finansuja, klasa: 'pas-p', lista: finansujacy },
+];
+---
+
+<div class="pasy">
+  {
+    paski.map(({ naglowek, klasa, lista }) => (
+      <>
+        <h3 class="pas-h">{naglowek}</h3>
+        <div class:list={['pas', klasa]}>
+          <div class="pas-t">
+            {[false, true, true, true].map((kopia) => (
+              <div class:list={['pas-g', { 'pas-k': kopia }]}>
+                {lista.map((l) => <Logotyp logotyp={l} jezyk={jezyk} wysokosc={l.wPasku} kopia={kopia} />)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </>
+    ))
+  }
+  <div class="wrap pas-s"><button type="button" class="btn2" data-stop={t.stop} data-start={t.start}>{t.stop}</button></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pas-s button').forEach((przycisk) => {
+    przycisk.addEventListener('click', () => {
+      const stoi = przycisk.closest('.pasy')!.classList.toggle('stoi');
+      przycisk.textContent = stoi ? przycisk.dataset.start! : przycisk.dataset.stop!;
+    });
+  });
+</script>

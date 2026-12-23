@@ -1,237 +1,123 @@
 ---
-import { Image } from 'astro:assets';
 import Strona from '../layouts/Strona.astro';
-import krag from '../assets/krag-w-ogrodzie.jpg';
+import PasyLogotypow from '../components/PasyLogotypow.astro';
+import Zdjecie from '../components/Zdjecie.astro';
+import komitetPozytku from '../assets/partnerzy/komitet-pozytku.png';
+import niw from '../assets/partnerzy/niw.svg';
+import nowefio from '../assets/partnerzy/nowefio.png';
+import wolnyJazdow from '../assets/partnerzy/wolny-jazdow.png';
+import domekJazdow from '../assets/zdjecia/domek-jazdow.jpg';
+import wojciech from '../assets/zdjecia/wojciech.jpg';
+import zofia from '../assets/zdjecia/zofia.jpg';
+import '../styles/strony/o-nas.css';
 ---
 
-<Strona
-  tytul="O nas | Wzajemnia"
-  opis="Wzajemnia to innowacja społeczna, która wyrosła na warszawskim Jazdowie. Poznaj zespół, historię, wartości i partnerów."
->
-  <section class="s-lil">
-    <div class="wrap stack pt-64 pb-64 gap-20">
-      <p class="fs-15" style="font-weight: 700">
-        <a href="/">Strona główna</a> / O nas
-      </p>
-      <h1 class="h-xl">O nas</h1>
-      <p class="fs-20 mw-860">
-        Wzajemnia to innowacja społeczna, która wyrosła na warszawskim Jazdowie. Łączymy samopomoc z kulturą: grupy wzajemnego wsparcia spotykają się w
-        instytucjach kultury, a instytucje uczą się być dla nich dobrym gospodarzem.
-      </p>
-      <nav class="cluster gap-10 pt-4" aria-label="Na tej stronie">
-        <a class="btn b-jasny" href="#historia">
-          Skąd się wzięliśmy
-        </a>
-        <a class="btn b-jasny" href="#zespol">
-          Zespół
-        </a>
-        <a class="btn b-jasny" href="#jazdow">
-          Wolny Jazdów
-        </a>
-        <a class="btn b-jasny" href="#partnerzy">
-          Partnerzy
-        </a>
-        <a class="btn b-fiolet" href="/projekty">
-          Projekty i finansowanie
-        </a>
-      </nav>
-    </div>
-  </section>
+<Strona jezyk="pl" strona="o-nas" tytul="O nas | Wzajemnia" opis="Wzajemnia to innowacja społeczna, która wyrosła na warszawskim Jazdowie. Łączymy samopomoc z kulturą: grupy wzajemnego wsparcia spotykają się w instytucjach kultury, a instytucje uczą się być dla nich dobrym gospodarzem.">
+<section class="ona">
+<div class="wrap">
+<p class="okr"><a href="/">Strona główna</a> / O nas</p>
+<div class="ona-g">
+<h1>O nas</h1>
+<p class="duz">Wzajemnia to innowacja społeczna, która wyrosła na warszawskim Jazdowie. Łączymy samopomoc z kulturą: grupy wzajemnego wsparcia spotykają się w instytucjach kultury, a instytucje uczą się być dla nich dobrym gospodarzem.</p>
+</div>
+<nav aria-label="Na tej stronie">
+<a class="btn2" href="#historia">Skąd się wzięliśmy</a>
+<a class="btn2" href="#zespol">Zespół</a>
+<a class="btn2" href="#jazdow">Wolny Jazdów</a>
+<a class="btn2" href="#partnerzy">Partnerzy i sponsorzy</a>
+<a class="btn2" href="/projekty">Projekty i finansowanie</a>
+</nav>
+</div>
+</section>
 
-  <section id="historia" aria-labelledby="historia-h">
-    <div class="wrap stack pt-88 pb-72 gap-36">
-      <h2 class="h-lg" id="historia-h">
-        Skąd się wzięliśmy
-      </h2>
-      <ol class="plain grid-fit gap-24" style="--min: 250px">
-        <li class="card k-bez stack gap-12">
-          <span class="disp fs-44 c-fiolet">2022</span>
-          <span class="bg-zolty" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; display: block"></span>
-          <h3 class="fs-21">Kulturalne Centra Samopomocy</h3>
-          <p>
-            Testujemy pomysł na Jazdowie oraz w Wolskim Domu Kultury i Domu Kultury Śródmieście, w Inkubatorze Innowacji Społecznych Fundacji Stocznia.
-            Partnerem merytorycznym zostaje Stowarzyszenie BORIS.
-          </p>
-        </li>
-        <li class="card k-bez stack gap-12">
-          <span class="disp fs-44 c-fiolet">2023</span>
-          <span class="bg-koral" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; display: block"></span>
-          <h3 class="fs-21">Manifest i pierwszy przewodnik</h3>
-          <p>Spisujemy, w co wierzymy: samopomoc bez sztywnych ram, połączona z kulturą, i instytucje, które dają jej miejsce na długo.</p>
-        </li>
-        <li class="card k-lil stack gap-12">
-          <span class="disp fs-44 c-fiolet">2025</span>
-          <span class="bg-niebieski" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; display: block"></span>
-          <h3 class="fs-21">Akceleracja i nowa nazwa</h3>
-          <p>Z Fundacją Stocznia, KIK i Ośrodkiem Ewaluacji rozwijamy model i badamy jego efekty. Od teraz jesteśmy Wzajemnią, miejscem spotkań grupowych.</p>
-        </li>
-        <li class="card k-fiol stack gap-12">
-          <span class="disp fs-44 c-zolty">2026</span>
-          <span class="bg-zielony" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; display: block"></span>
-          <h3 class="fs-21">Wzajemnia w Polsce</h3>
-          <p>Pilotaż w 8 bibliotekach i 20 nowych grup. Nowy podręcznik wdrożeniowy i poradnik facylitacji. Na Jazdowie spotyka się kilkanaście grup.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section id="historia" aria-labelledby="historia-h">
+<div class="wrap sek">
+<h2 id="historia-h">Skąd się wzięliśmy</h2>
+<ol class="his">
+<li style="--h: #A9786C"><strong>2022</strong><span><b>Manifest i pierwsze grupy.</b> Spisujemy, w co wierzymy: samopomoc połączona z kulturą i instytucje, które dają jej miejsce na długo. W październiku zaczynamy testować Kulturalne Centrum Samopomocy, na Jazdowie i w Domu Kultury Śródmieście. Pomagają nam Inkubator Fundacji Stocznia i Stowarzyszenie BORIS.</span></li>
+<li style="--h: #853E36"><strong>2023</strong><span><b>Przewodnik i nagroda.</b> Kończymy testy i wydajemy pierwszy przewodnik dla instytucji kultury. Jesienią dostajemy Warszawską Nagrodę Edukacji Kulturalnej w kategorii Procesy włączające i dostępność.</span></li>
+<li style="--h: #6E54A0"><strong>2024</strong><span><b>Pierwsza dotacja od miasta.</b> Dzięki wsparciu Biura Kultury m.st. Warszawy na Jazdowie działa już 12 grup, a w nich 142 osoby.</span></li>
+<li style="--h: #8264A9"><strong>2025</strong><span><b>Nowa nazwa.</b> Z Fundacją Stocznia, KIK i Ośrodkiem Ewaluacji upraszczamy model i przygotowujemy go dla bibliotek. Od teraz jesteśmy Wzajemnią, miejscem spotkań grupowych.</span></li>
+<li style="--h: #6A4D8F"><strong>2026</strong><span><b>Wzajemnia w Polsce.</b> W ośmiu bibliotekach działa od 12 do 14 grup. Wydajemy podręcznik i poradnik facylitacji. Na Jazdowie spotyka się 13 grup, a przez cały rok przychodzi ponad 250 osób.</span></li>
+</ol>
 
-  <section class="s-bez" aria-labelledby="wartosci">
-    <div class="wrap stack pt-88 pb-88 gap-32">
-      <h2 class="h-lg" id="wartosci">
-        Co jest dla nas ważne
-      </h2>
-      <div class="grid-fit gap-24" style="--min: 320px">
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Podmiotowość i sprawczość</h3>
-          <p>Osoby w grupach nie są odbiorcami pomocy. Same decydują, czym grupa się zajmuje i jak działa.</p>
-        </div>
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Wspólnotowość</h3>
-          <p>Grupy osób z podobnym doświadczeniem lepiej radzą sobie z trudnościami, bo opierają się na własnych i wspólnych zasobach.</p>
-        </div>
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Partnerstwo</h3>
-          <p>Grupy i instytucje współpracują na równych zasadach, z korzyścią dla obu stron.</p>
-        </div>
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Dostępność kultury</h3>
-          <p>Kultura jest także dla osób w trudnej sytuacji życiowej. Udział w grupach i wydarzeniach dla nich jest bezpłatny.</p>
-        </div>
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Długofalowość</h3>
-          <p>Zamiast doraźnej pomocy stała obecność: to samo miejsce, ta sama pora, przez długi czas.</p>
-        </div>
-        <div class="card stack bg-bialy gap-8">
-          <h3 class="fs-22 c-fiolet">Współtworzenie kultury</h3>
-          <p>Grupy nie tylko korzystają z programu, ale same tworzą wydarzenia i inicjatywy.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section id="zespol" aria-labelledby="zespol-h">
-    <div class="wrap stack pt-88 pb-72 gap-32">
-      <h2 class="h-lg" id="zespol-h">
-        Zespół
-      </h2>
-      <div class="grid-fit gap-24" style="--min: 400px">
-        <article class="card k-lil cluster gap-24 p-28">
-          <div class="ph bg-bez r-20" style="flex: 0 0 190px; height: 230px">
-            Zdjęcie: Wojciech
-          </div>
-          <div class="stack gap-10" style="flex: 1 1 220px">
-            <h3 class="fs-28">Wojciech Matejko</h3>
-            <span class="bold c-braz">Autor innowacji, koordynator merytoryczny, trener</span>
-            <p>
-              Socjolog i animator społeczności, od lat związany z Jazdowem. Stworzył model Wzajemni i rozwija go razem z grupami i instytucjami w całej Polsce.
-              [Dwa zdania od Wojciecha]
-            </p>
-            <a class="bold" href="mailto:wzajemnia@jazdow.pl">
-              wzajemnia@jazdow.pl
-            </a>
-          </div>
-        </article>
-        <article class="card k-lil cluster gap-24 p-28">
-          <div class="ph bg-bez r-20" style="flex: 0 0 190px; height: 230px">
-            Zdjęcie: Zofia
-          </div>
-          <div class="stack gap-10" style="flex: 1 1 220px">
-            <h3 class="fs-28">Zofia Stopa</h3>
-            <span class="bold c-braz">Trenerka</span>
-            <p>
-              Towarzyszy grupom na Jazdowie i zespołom instytucji we wdrożeniach. Razem z Wojciechem prowadzi superwizje dla zespołów bibliotek i instytucji
-              kultury. [Dwa zdania od Zofii]
-            </p>
-            <a class="bold" href="mailto:wzajemnia@jazdow.pl">
-              wzajemnia@jazdow.pl
-            </a>
-          </div>
-        </article>
-      </div>
-      <p class="fs-19">Wzajemnię współtworzą też liderki i liderzy grup na Jazdowie oraz osoby animatorskie w bibliotekach i domach kultury.</p>
-    </div>
-  </section>
+<section class="bez" aria-labelledby="wartosci">
+<div class="wrap sek">
+<h2 id="wartosci" style="margin-bottom: clamp(36px, 4vw, 52px)">Co jest dla nas ważne</h2>
+<div class="wier" style="--lin: #C7A097">
+<div><h3>Podmiotowość i sprawczość</h3><p>Osoby w grupach nie są odbiorcami pomocy. Same decydują, czym grupa się zajmuje i jak działa.</p></div>
+<div><h3>Wspólnotowość</h3><p>Grupy osób z podobnym doświadczeniem lepiej radzą sobie z trudnościami, bo opierają się na własnych i wspólnych zasobach.</p></div>
+<div><h3>Partnerstwo</h3><p>Grupy i instytucje współpracują na równych zasadach, z korzyścią dla obu stron.</p></div>
+<div><h3>Dostępność kultury</h3><p>Kultura jest także dla osób w trudnej sytuacji życiowej. Udział w grupach i wydarzeniach dla nich jest bezpłatny.</p></div>
+<div><h3>Długofalowość</h3><p>Zamiast doraźnej pomocy stała obecność: to samo miejsce, ta sama pora, przez długi czas.</p></div>
+<div><h3>Współtworzenie kultury</h3><p>Grupy nie tylko korzystają z programu, ale same tworzą wydarzenia i inicjatywy.</p></div>
+</div>
+</div>
+</section>
 
-  <section id="jazdow" aria-labelledby="jazdow-h">
-    <div class="wrap pt-24 pb-72">
-      <div class="card k-ciem grid-fit gap-40 items-center" style="--min: 380px; padding: clamp(28px, 4vw, 56px)">
-        <div class="stack gap-18">
-          <div class="ph r-12 bg-bialy" style="height: 64px; width: 190px; border-style: solid; border-color: #fff">
-            Logo Wolny Jazdów
-          </div>
-          <h2 id="jazdow-h" style="font-size: clamp(30px, 3.4vw, 42px)">
-            Jesteśmy częścią Wolnego Jazdowa
-          </h2>
-          <p>
-            Wzajemnię prowadzi Partnerstwo Wolny Jazdów, federacja organizacji społecznych, które współgospodarują Osiedlem Jazdów. To zielona enklawa
-            drewnianych domków fińskich w centrum Warszawy, za Parkiem Ujazdowskim, pierwsze osiedle zbudowane w powojennej Warszawie.
-          </p>
-          <p>
-            Jazdów od lat jest miejscem oddolnych innowacji: pierwszych ogrodów społecznościowych, miejskich pasiek i obywatelskich konsultacji. Grupy Wzajemni
-            spotykają się w drewnianych domkach na osiedlu, w siedzibie Wolnego Jazdowa i u organizacji partnerskich.
-          </p>
-          <a class="btn b-zolty self-start" href="https://jazdow.pl">
-            Przejdź do strony Wolnego Jazdowa
-          </a>
-        </div>
-        <Image
-          class="r-32"
-          src={krag}
-          alt="Drewniany domek na Osiedlu Jazdów, przed nim grupa osób siedzi w kręgu na leżakach"
-          widths={[600, 1100]}
-          sizes="(max-width: 900px) 100vw, 520px"
-          style="display: block; height: auto; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%"
-        />
-      </div>
-    </div>
-  </section>
+<section id="zespol" aria-labelledby="zespol-h">
+<div class="wrap sek">
+<h2 id="zespol-h">Zespół</h2>
+<div class="zes">
+<article>
+<Zdjecie class="zes-f" src={wojciech} alt="Wojciech Matejko, uśmiechnięty mężczyzna w okularach i jasnej koszuli, za nim kolorowy znak Wzajemni" />
+<div class="opis">
+<h3>Wojciech Matejko</h3>
+<strong>Autor innowacji, koordynator merytoryczny, trener</strong>
+<p>Socjolog, animator kultury i tancerz butoh. Członek zarządu i jeden z założycieli Wolnego Jazdowa. Koordynował Otwarty Uniwersytet Jazdów, Festiwal Otwarty Jazdów i projekty współzarządzania osiedlem, zainicjował też ogólnopolską sieć Lokalnych Gospodarzy. Wymyślił Wzajemnię i wdrażał ją na Jazdowie i w warszawskich domach kultury, za co w 2023 roku dostał Warszawską Nagrodę Edukacji Kulturalnej.</p>
+<a href="mailto:wojtek@jazdow.pl">wojtek@jazdow.pl</a>
+</div>
+</article>
+<article>
+<Zdjecie class="zes-f" src={zofia} alt="Zofia Stopa, kobieta w różowej czapce i granatowej bluzce, za nią kolorowy znak Wzajemni" />
+<div class="opis">
+<h3>Zofia Stopa</h3>
+<strong>Animatorka grup, trenerka</strong>
+<p>Antropolożka i animatorka kultury. Ukończyła Holistyczną Szkołę Trenerów i kurs Kioski Troski o zdrowiu psychicznym, szkoli się w Szkole Trenerów Grup Wsparcia Fundacji Sto Pociech i INTRA. Od 2023 roku jest animatorką grup wzajemnego wsparcia w Wolnym Jazdowie. Prowadziła spotkania „Sztuka Wspólnoty”, współpracowała między innymi z Muzeum Historii Żydów Polskich, Domem Spotkań z Historią i Ośrodkiem Karta.</p>
+<a href="mailto:zofia@jazdow.pl">zofia@jazdow.pl</a>
+</div>
+</article>
+</div>
+<p class="lead" style="margin-top: clamp(48px, 5.4vw, 72px); max-width: 820px">Wzajemnię współtworzą też liderki i liderzy grup na Jazdowie oraz osoby animatorskie w bibliotekach i domach kultury.</p>
 
-  <section id="partnerzy" class="s-bez" aria-labelledby="partnerzy-h">
-    <div class="wrap stack pt-88 pb-96 gap-32">
-      <h2 class="h-lg" id="partnerzy-h">
-        Partnerzy
-      </h2>
-      <div class="grid-fit gap-24" style="--min: 250px">
-        <div class="card stack bg-bialy gap-10">
-          <div class="ph r-12 bg-bez" style="height: 76px">
-            Logo BORIS
-          </div>
-          <strong class="fs-19">Stowarzyszenie BORIS</strong>
-          <span class="muted">Partner merytoryczny Wzajemni od 2022 roku</span>
-        </div>
-        <div class="card stack bg-bialy gap-10">
-          <div class="ph r-12 bg-bez" style="height: 76px">
-            Logo Stocznia
-          </div>
-          <strong class="fs-19">Fundacja Stocznia</strong>
-          <span class="muted">Inkubator innowacji i akceleracja modelu</span>
-        </div>
-        <div class="card stack bg-bialy gap-10">
-          <div class="ph r-12 bg-bez" style="height: 76px">
-            Logo KIK
-          </div>
-          <strong class="fs-19">KIK</strong>
-          <span class="muted">Inkubator pomysłów</span>
-        </div>
-        <div class="card stack bg-bialy gap-10">
-          <div class="ph r-12 bg-bez" style="height: 76px">
-            Logo Ośrodek Ewaluacji
-          </div>
-          <strong class="fs-19">Ośrodek Ewaluacji</strong>
-          <span class="muted">Ewaluacja i badanie efektów</span>
-        </div>
-      </div>
-      <p class="fs-19">
-        Współpracujemy z bibliotekami i domami kultury w całej Polsce.{' '}
-        <a class="bold" href="/instytucje">
-          Zobacz, gdzie działa Wzajemnia
-        </a>
-        . Kto nas finansuje, opisujemy w zakładce{' '}
-        <a class="bold" href="/projekty">
-          Projekty i finansowanie
-        </a>
-        .
-      </p>
-    </div>
-  </section>
+</div>
+</section>
+
+<section id="jazdow" class="jaz" aria-labelledby="jazdow-h">
+<Zdjecie src={domekJazdow} alt="Szczyt drewnianego domku fińskiego wśród drzew, nad nim jasne niebo" />
+<div class="wrap">
+<div class="jaz-t">
+<a class="jaz-l" href="https://wolnyjazdow.pl/" target="_blank" rel="noopener"><Zdjecie src={wolnyJazdow} alt="Wolny Jazdów" /></a>
+<h2 id="jazdow-h">Jesteśmy częścią Wolnego Jazdowa</h2>
+<p>Wzajemnię prowadzi Wolny Jazdów, federacja organizacji społecznych, które współgospodarują Osiedlem Jazdów. To zielona enklawa drewnianych domków fińskich w centrum Warszawy, za Parkiem Ujazdowskim, pierwsze osiedle zbudowane w powojennej Warszawie.</p>
+<p>Jazdów od lat jest miejscem oddolnych innowacji: pierwszych ogrodów społecznościowych, miejskich pasiek i obywatelskich konsultacji. Grupy Wzajemni spotykają się w siedzibie organizacji i w domkach organizacji partnerskich na Osiedlu.</p>
+<a href="https://jazdow.pl">Przejdź do strony Wolnego Jazdowa</a>
+
+</div>
+</div>
+</section>
+
+<section id="partnerzy" class="lila ptn" aria-labelledby="partnerzy-h">
+<div class="wrap">
+<h2 id="partnerzy-h">Partnerzy i sponsorzy</h2>
+<p class="lead" style="max-width: 820px; margin-top: 22px">Wzajemnia nie powstałaby bez tych organizacji i instytucji. Kliknij logo, żeby je poznać.</p>
+</div>
+<PasyLogotypow jezyk="pl" tworza="Tworzą to z nami" finansuja="Finansują nas" />
+<div class="wrap">
+<div class="wier" style="--lin: #A88CC2">
+<div><h3>Stowarzyszenie BORIS</h3><p>Od 2022 roku wspiera nas merytorycznie. Ma wieloletnie doświadczenie w samopomocy.</p></div>
+<div><h3>Fundacja Stocznia</h3><p>Prowadzi Inkubator pomysłów, w którym Wzajemnia powstała i w którym dalej się rozwija.</p></div>
+<div><h3>FRSI</h3><p>Fundacja Rozwoju Społeczeństwa Informacyjnego. Dzięki jej sieci dotarliśmy z Wzajemnią do bibliotek.</p></div>
+<div><h3>KIK i Ośrodek Ewaluacji</h3><p>Partnerzy Inkubatora pomysłów. Ośrodek Ewaluacji sprawdził, co Wzajemnia zmienia w bibliotekach.</p></div>
+</div>
+<div class="niw">
+<div><h3>Ta strona powstała dzięki dotacji</h3><p>Sfinansowano przez Narodowy Instytut Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego ze środków Rządowego Programu Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021–2030.</p></div>
+<div class="niw-l"><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><img src={niw.src} alt="Narodowy Instytut Wolności, Centrum Rozwoju Społeczeństwa Obywatelskiego" style="height: 46px"></a><a href="https://www.gov.pl/web/pozytek" target="_blank" rel="noopener"><Zdjecie src={komitetPozytku} alt="Komitet do spraw Pożytku Publicznego" style="height: 38px" /></a><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={nowefio} alt="Program NOWEFIO" style="height: 38px" /></a></div>
+</div>
+<p style="max-width: 820px; margin-top: 36px">Kwoty i projekty opisujemy w zakładce <a href="/projekty">Projekty i finansowanie</a>. Gdzie działają nasze grupy, zobaczysz <a href="/instytucje#gdzie">na mapie</a>.</p>
+</div>
+</section>
 </Strona>

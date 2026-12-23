@@ -1,0 +1,110 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import Zdjecie from '../../components/Zdjecie.astro';
+import fers from '../../assets/partnerzy/fers.png';
+import inkubatorPomyslow from '../../assets/partnerzy/inkubator-pomyslow.png';
+import komitetPozytku from '../../assets/partnerzy/komitet-pozytku.png';
+import niw from '../../assets/partnerzy/niw.svg';
+import nowefio from '../../assets/partnerzy/nowefio.png';
+import warszawa from '../../assets/partnerzy/warszawa.png';
+import '../../styles/strony/projekty.css';
+---
+
+<Strona jezyk="en" strona="projekty" tytul="Projects and funding | Wzajemnia" opis="Wzajemnia works thanks to public funds, partners and donors. Here you will find our current and past projects and their reports. We want it to be clear where our money comes from and what we spend it on.">
+<section class="bez">
+<div class="wrap pro-n">
+<p class="okr"><a href="/en">Home</a> / <a href="/en/o-nas">About us</a> / Projects and funding</p>
+<h1>Projects and funding</h1>
+<p class="lead" style="max-width: 860px">Wzajemnia works thanks to public funds, partners and donors. Here you will find our current and past projects and their reports. We want it to be clear where our money comes from and what we spend it on.</p>
+</div>
+</section>
+
+<section aria-labelledby="projekty-h">
+<div class="wrap sek">
+<h2 id="projekty-h">Publicly funded projects</h2>
+<table class="tab">
+<thead>
+<tr><th scope="col">Project</th><th scope="col">Funding</th><th scope="col">Period</th><th scope="col">Grant</th><th scope="col">Documents</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="naz">Wzajemnia, a place for group meetings at Wolny Jazdów</span>Developing the peer support groups at Jazdów, and this website</td>
+<td data-l="Funding">National Freedom Institute, Government Programme Civil Initiatives Fund NOWEFIO (NEWCIF) for 2021–2030</td>
+<td data-l="Period">04.2026 to 11.2027</td>
+<td data-l="Grant"><span class="kw">PLN 299,950</span></td>
+<td data-l="Documents">We will add the 2026 report once it has been settled</td>
+</tr>
+<tr>
+<td><span class="naz">Wzajemnia, a culture of mutual care</span>Groups at Jazdów, supervision, workshops and cultural events for the groups</td>
+<td data-l="Funding">Culture Department of the Capital City of Warsaw</td>
+<td data-l="Period">2026, until 31 December</td>
+<td data-l="Grant"><span class="kw">PLN 130,000</span></td>
+<td data-l="Documents">We will add the report once it has been settled, in 2027</td>
+</tr>
+<tr>
+<td><span class="naz">Acceleration of the Wzajemnia innovation</span>Developing and evaluating the model, pilot in libraries</td>
+<td data-l="Funding">Inkubator pomysłów (Ideas Incubator): Stocznia Foundation, KIK, Ośrodek Ewaluacji; European Funds for Social Development Programme</td>
+<td data-l="Period">08.2025 to 2026</td>
+<td data-l="Grant"><span class="kw">Within the Incubator’s budget</span></td>
+<td data-l="Documents"><a href="/en/instytucje#wiedza">Handbook and guide</a><br>Evaluation report: coming soon</td>
+</tr>
+<tr>
+<td><span class="naz">Cultural Self-Help Centre, towards an inclusive culture</span>11 groups and 206 people at Jazdów</td>
+<td data-l="Funding">Culture Department of the Capital City of Warsaw</td>
+<td data-l="Period">03.2025 to 11.2025</td>
+<td data-l="Grant"><span class="kw">PLN 130,000</span></td>
+<td data-l="Documents"><a href="https://jazdow.pl/sprawozdania/2025_sprawozdanie_merytoryczne_43147.pdf" target="_blank" rel="noopener">2025 report (in Polish)</a></td>
+</tr>
+<tr>
+<td><span class="naz">Together. Self-help groups, an important step towards social participation</span>12 groups, 142 people and 150 meetings at Jazdów</td>
+<td data-l="Funding">Culture Department of the Capital City of Warsaw</td>
+<td data-l="Period">03.2024 to 12.2024</td>
+<td data-l="Grant"><span class="kw">PLN 130,000</span></td>
+<td data-l="Documents"><a href="https://jazdow.pl/sprawozdania/2024_sprawozdanie_merytoryczne_36087.pdf" target="_blank" rel="noopener">2024 report (in Polish)</a></td>
+</tr>
+<tr>
+<td><span class="naz">Cultural Self-Help Centre</span>Testing the innovation at Jazdów and at Dom Kultury Śródmieście</td>
+<td data-l="Funding">Social Innovation Incubator of the Stocznia Foundation; European Social Fund and the Polish state budget</td>
+<td data-l="Period">2022 to 2023</td>
+<td data-l="Grant"><span class="kw">PLN 32,000</span></td>
+<td data-l="Documents"><a href="https://cdn.innowacjespoleczne.pl/app/public/docs/innovations/24399/Kulturalne_Centrum_Samopomocy_przewodnik_dost%C4%99pny.pdf" target="_blank" rel="noopener">Guide from this stage (in Polish)</a></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</section>
+
+<section class="lila" aria-labelledby="obowiazki">
+<div class="wrap sek">
+<h2 id="obowiazki" style="font-size: clamp(30px, 3.6vw, 46px)">Funding information</h2>
+<p class="lead" style="margin-top: 16px; max-width: 860px">This website was made possible by a grant from the National Freedom Institute.</p>
+<div class="inf">
+<div><div class="lo"><a href="https://um.warszawa.pl/" target="_blank" rel="noopener"><Zdjecie src={warszawa} alt="The Capital City of Warsaw" style="height: 58px" /></a></div><p>Funded by the Culture Department of the Capital City of Warsaw.</p></div>
+<div><div class="lo"><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><img src={niw.src} alt="National Freedom Institute, Centre for Civil Society Development" style="height: 40px"></a><a href="https://www.gov.pl/web/pozytek" target="_blank" rel="noopener"><Zdjecie src={komitetPozytku} alt="Committee for Public Benefit" style="height: 40px" /></a><a href="https://niw.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={nowefio} alt="NOWEFIO Programme" style="height: 40px" /></a></div><p>Funded by the National Freedom Institute – Centre for Civil Society Development from the Government Programme Civil Initiatives Fund NOWEFIO (NEWCIF) for 2021–2030.</p></div>
+<div><div class="lo"><a href="https://www.rozwojspoleczny.gov.pl/" target="_blank" rel="noopener"><Zdjecie src={fers} alt="European Funds for Social Development, Republic of Poland, co-funded by the European Union" style="height: 34px" /></a><a href="https://inkubatorpomyslow.org.pl/" target="_blank" rel="noopener"><Zdjecie src={inkubatorPomyslow} alt="Inkubator pomysłów (Ideas Incubator)" style="height: 34px" /></a></div><p>“Wzajemnia, a place for group meetings” is a social innovation created by Wojciech Matejko at Wolny Jazdów. It is developed and supported by the Stocznia Foundation, KIK and Ośrodek Ewaluacji within the Inkubator pomysłów (Ideas Incubator), financed from the European Funds for Social Development Programme.</p></div>
+</div>
+
+</div>
+</section>
+
+<section aria-labelledby="sprawozdania">
+<div class="wrap sek spr">
+<div>
+<h2 id="sprawozdania" style="font-size: clamp(32px, 4vw, 52px); margin-bottom: 20px">The organisation’s reports</h2>
+<p style="max-width: 620px">Wzajemnia is run by Związek Stowarzyszeń Wolny Jazdów, a public benefit organisation. Its annual activity and financial reports are public.</p>
+<ul>
+<li><a href="https://jazdow.pl/sprawozdania/2025_sprawozdanie_merytoryczne_43147.pdf" target="_blank" rel="noopener">2025 report (in Polish)</a></li>
+<li><a href="https://jazdow.pl/sprawozdania/2024_sprawozdanie_merytoryczne_36087.pdf" target="_blank" rel="noopener">2024 report (in Polish)</a></li>
+<li><a href="https://jazdow.pl/sprawozdania/2023_finansowe.pdf" target="_blank" rel="noopener">2023 financial report (in Polish)</a></li>
+</ul>
+<a href="https://jazdow.pl/sprawozdania/" target="_blank" rel="noopener" style="font-weight: 800">All reports, including financial ones</a>
+</div>
+<div class="dar">
+<h2 id="darczyncy" style="font-size: clamp(32px, 3.6vw, 46px)">Donors and patrons</h2>
+<p>For now we rely mainly on grants. Each of them ends one day, but the groups keep meeting. We are looking for people and companies who will help us keep this going.</p>
+<a class="btn" href="/en/mecenasi">Become a donor</a>
+</div>
+</div>
+</section>
+</Strona>

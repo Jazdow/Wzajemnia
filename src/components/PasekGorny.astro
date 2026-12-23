@@ -1,58 +1,101 @@
 ---
-import Krag from './Krag.astro';
-import { SZYBKIE_WYJSCIE } from '../data/kontakt';
+import { adres, jezyki, type Jezyk, type KluczStrony } from '../i18n/jezyki';
+import { teksty } from '../i18n/teksty';
+
+interface Props { jezyk: Jezyk; strona?: KluczStrony }
+const { jezyk, strona = 'glowna' } = Astro.props;
+const t = teksty[jezyk].dostepnosc;
+const rozmiary = [[1, 'A'], [1.15, 'A+'], [1.3, 'A++']] as const;
 ---
 
-<div class="topbar">
-  <div class="wrap">
-    <div class="grupa">
-      <a href="#pomoc"><Krag rozmiar={20} kropka={2.4} kolor="var(--koral)" linia={false} />Pilna pomoc: 800 70 2222, 112</a>
-      <a href="/w-skrocie#etr"><span class="aa" aria-hidden="true">Aa</span>Tekst łatwy do czytania</a>
+<div class="pasek">
+  <div class="wrap rzad">
+    <button type="button" class="tog" aria-expanded="false" aria-controls="dostepnosc" id="dostepnosc-przycisk">{t.przycisk}</button>
+    <div role="group" aria-label="Język / Language / Мова" class="grupa">
+      {
+        jezyki.map((j) => (
+          <a
+            class:list={['tog', { 'tog-on': j.kod === jezyk }]}
+            href={adres(strona, j.kod)}
+            lang={j.lang}
+            hreflang={j.lang}
+            aria-label={j.nazwa}
+            aria-current={j.kod === jezyk ? 'true' : undefined}
+          >
+            {j.skrot}
+          </a>
+        ))
+      }
     </div>
-    <div class="grupa jezyki">
-      <span class="pl" aria-current="true">PL</span>
-      <a href="/w-skrocie#ua" lang="uk">Українська</a>
-      <a href="/w-skrocie#ru" lang="ru">Русский</a>
-      <a href="/w-skrocie#en" lang="en">English</a>
-      <a class="wyjscie" href={SZYBKIE_WYJSCIE} rel="noreferrer" data-szybkie-wyjscie title="Natychmiast przechodzi na neutralną stronę. Możesz też dwa razy nacisnąć Esc.">Szybkie wyjście <span aria-hidden="true">×</span></a>
+  </div>
+  <div class="wrap rzad panel" id="dostepnosc" hidden>
+    <div role="group" aria-label={t.wielkosc} class="grupa">
+      <span class="etykieta">{t.wielkosc}</span>
+      {rozmiary.map(([v, znak]) => <button type="button" class="tog" data-rozmiar={v} aria-pressed="false">{znak}</button>)}
     </div>
+    <button type="button" class="tog" data-klasa="hc" aria-pressed="false">{t.kontrast}</button>
+    <button type="button" class="tog" data-klasa="ul" aria-pressed="false">{t.podkresl}</button>
+    <button type="button" class="tog" data-przywroc>{t.przywroc}</button>
   </div>
 </div>
 
 <script>
-  const link = document.querySelector<HTMLAnchorElement>('[data-szybkie-wyjscie]');
-  if (link) {
-    // replace() podmienia wpis w historii, więc „Wstecz” nie wraca na tę podstronę.
-    const wyjdz = () => window.location.replace(link.href);
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      wyjdz();
-    });
-    let ostatniEsc = -Infinity;
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || e.repeat) return;
-      if (e.timeStamp - ostatniEsc < 1000) wyjdz();
-      ostatniEsc = e.timeStamp;
-    });
+  interface Ustawienia { size?: number; hc?: boolean; ul?: boolean }
+  const KLUCZ = 'wz-prefs';
+
+  const strona = document.getElementById('strona')!;
+  const panel = document.getElementById('dostepnosc')!;
+  const przelacznik = document.getElementById('dostepnosc-przycisk')!;
+
+  let ustawienia: Ustawienia = {};
+  try {
+    ustawienia = JSON.parse(localStorage.getItem(KLUCZ) ?? '{}') ?? {};
+  } catch {}
+
+  function zaznacz(el: Element, tak: boolean) {
+    el.classList.toggle('tog-on', tak);
+    el.setAttribute('aria-pressed', String(tak));
   }
+
+  function pokaz() {
+    const { size = 1, hc = false, ul = false } = ustawienia;
+    strona.style.zoom = String(size);
+    strona.classList.toggle('hc', hc);
+    strona.classList.toggle('ul', ul);
+    panel.querySelectorAll<HTMLElement>('[data-rozmiar]').forEach((b) => zaznacz(b, Number(b.dataset.rozmiar) === size));
+    zaznacz(panel.querySelector('[data-klasa="hc"]')!, hc);
+    zaznacz(panel.querySelector('[data-klasa="ul"]')!, ul);
+  }
+
+  function zmien(zmiana: Ustawienia) {
+    ustawienia = { ...ustawienia, ...zmiana };
+    try {
+      localStorage.setItem(KLUCZ, JSON.stringify(ustawienia));
+    } catch {}
+    pokaz();
+  }
+
+  przelacznik.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    przelacznik.setAttribute('aria-expanded', String(!panel.hidden));
+    przelacznik.classList.toggle('tog-on', !panel.hidden);
+  });
+
+  panel.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.rozmiar) zmien({ size: Number(b.dataset.rozmiar) });
+    else if (b.dataset.klasa === 'hc') zmien({ hc: !ustawienia.hc });
+    else if (b.dataset.klasa === 'ul') zmien({ ul: !ustawienia.ul });
+    else zmien({ size: 1, hc: false, ul: false });
+  });
+
+  pokaz();
 </script>
 
 <style>
-  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bez); border-bottom: 1px solid var(--fiolet-jasny); font-size: 15px; }
-  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 44px; }
-  .grupa { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
-  .jezyki { column-gap: 18px; }
-  a { color: var(--fiolet-ciemny); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-  a:hover { text-decoration: underline; }
-  .aa { font-family: var(--font-tytul); font-weight: 800; border: 2px solid var(--fiolet-ciemny); border-radius: 6px; padding: 0 5px; line-height: 1.3; font-size: 13px; }
-  .pl { font-weight: 800; color: var(--fiolet); }
-  .wyjscie { background: var(--fiolet-ciemny); color: #fff; padding: 0 14px; border-radius: 10px; min-height: 36px; }
-  .wyjscie span { font-size: 18px; line-height: 1; }
-
-  /* Na telefonie pasek zająłby pół ekranu, więc przyklejone zostaje samo wyjście. */
-  @media (max-width: 760px) {
-    .topbar { position: static; }
-    .wrap { padding-top: 4px; padding-bottom: 4px; }
-    .wyjscie { position: fixed; right: 12px; bottom: 12px; z-index: 25; min-height: 44px; box-shadow: 0 2px 12px rgb(41 29 70 / .35); }
-  }
+  .rzad { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 20px; padding-top: 2px; padding-bottom: 2px; }
+  .panel { gap: 4px 16px; padding-top: 4px; padding-bottom: 12px; }
+  .grupa { display: flex; align-items: center; gap: 2px; }
+  .etykieta { font-weight: 700; margin-right: 6px; }
 </style>

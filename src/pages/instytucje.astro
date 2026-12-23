@@ -1,468 +1,209 @@
 ---
-import Formularz from '../components/Formularz.astro';
-import Kroki from '../components/Kroki.astro';
-import Mapa from '../components/Mapa.astro';
-import Zgoda from '../components/Zgoda.astro';
-import ZnakMiejsca from '../components/ZnakMiejsca.astro';
 import Strona from '../layouts/Strona.astro';
-import { ETAPY } from '../data/etapy';
+import MapaMiast from '../components/MapaMiast.astro';
+import Zdjecie from '../components/Zdjecie.astro';
+import ksiazki from '../assets/zdjecia/ksiazki.jpg';
+import modelDomku from '../assets/zdjecia/model-domku.jpg';
+import okladkaKrokPoKroku from '../assets/zdjecia/okladka-krok-po-kroku.jpg';
+import okladkaPoradnikFacylitacji from '../assets/zdjecia/okladka-poradnik-facylitacji.jpg';
+import wojciechMale from '../assets/zdjecia/wojciech-male.jpg';
+import zofiaMale from '../assets/zdjecia/zofia-male.jpg';
+import '../styles/strony/instytucje.css';
 ---
 
-<Strona
-  tytul="Wzajemnia u Ciebie: dla bibliotek i domów kultury | Wzajemnia"
-  opis="Pomożemy Waszej bibliotece albo domowi kultury otworzyć grupy wzajemnego wsparcia, krok po kroku i bez psychologa w zespole."
->
-  <section class="s-lil">
-    <div class="wrap grid-fit gap-48 items-center pt-56 pb-64" style="--min: 420px">
-      <div class="stack gap-20">
-        <p class="fs-15" style="font-weight: 700">
-          <a href="/">Strona główna</a> / Dla instytucji
-        </p>
-        <h1 class="h-xl">Wzajemnia u Ciebie</h1>
-        <p class="fs-20">
-          Wasza biblioteka albo dom kultury może stać się miejscem, do którego przychodzi się także po relacje i wsparcie. Pomożemy Wam to zrobić, krok po
-          kroku.
-        </p>
-        <p>Nie potrzebujesz psychologa w zespole. Model jest pomyślany dla osób animatorskich bez przygotowania psychologicznego.</p>
-        <div class="cluster gap-12">
-          <a class="btn b-braz" href="#kontakt-inst">
-            Umów rozmowę
-          </a>
-          <a class="btn b-obrys" href="#sciezka">
-            Zobacz drogę wdrożenia
-          </a>
-        </div>
-      </div>
-      <div class="mw-460" style="position: relative; justify-self: center; width: 100%">
-        <div class="ph bg-bez" style="aspect-ratio: 1 / 1; border-radius: 50%">
-          Zdjęcie: zespół biblioteki w kręgu, bez twarzy osób z grup
-        </div>
-        <div style="position: absolute; right: -24px; bottom: -24px">
-          <ZnakMiejsca />
-        </div>
-      </div>
-    </div>
-  </section>
+<Strona jezyk="pl" strona="instytucje" tytul="Wzajemnia u Ciebie | Wzajemnia" opis="Pomożemy Twojej bibliotece, domowi kultury albo innej instytucji otworzyć miejsce, w którym grupy wzajemnego wsparcia spotykają się regularnie, bezpłatnie i bezpiecznie.">
+<section class="bez">
+<div class="wrap nag">
+<div class="nag-t">
+<p class="okr"><a href="/">Strona główna</a> / Wzajemnia u Ciebie</p>
+<h1>Wzajemnia u Ciebie</h1>
+<p class="lead">Pomożemy Twojej bibliotece, domowi kultury albo innej instytucji otworzyć miejsce, w którym grupy wzajemnego wsparcia spotykają się regularnie, bezpłatnie i bezpiecznie.</p>
+<p>Nie potrzebujesz psychologa w zespole. Osobę, która będzie animować grupę wzajemnego wsparcia, przygotujemy do tej roli, a potem towarzyszymy Wam na każdym etapie.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a class="btn" href="#szkolenia">Zobacz szkolenia</a>
+<a class="btn2" href="#wiedza">Wiedza do pobrania</a>
+</div>
+</div>
+<div class="dom" style="--k: 38%">
+<span class="dach tylko-ozdoba" style="background: #853E36" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={modelDomku} alt="Mały drewniany model domku fińskiego stoi w słońcu na stole" style="object-position: 78% 50%" pierwsze /></div>
+</div>
+</div>
+</section>
 
-  <section aria-labelledby="dlaczego">
-    <div class="wrap pt-88 pb-40">
-      <div class="card k-ciem stack r-40 gap-32" style="padding: clamp(32px, 5vw, 64px)">
-        <div class="stack gap-14 mw-760">
-          <p class="eyebrow c-lila">Dlaczego Wzajemnia</p>
-          <h2 id="dlaczego" style="font-size: clamp(34px, 4vw, 52px)">
-            Od kryzysu do wspólnoty
-          </h2>
-          <p class="fs-20">
-            Samotność i kryzysy psychiczne dotyczą coraz większej części ludzi wokół Waszej instytucji. Łatwiej stawić im czoła we wspólnocie.
-          </p>
-        </div>
-        <div class="grid-fit gap-32 items-start" style="--min: 260px">
-          <div class="stack gap-10">
-            <p class="eyebrow c-bez-ciemny">Wyzwanie</p>
-            <p class="disp c-lila" style="font-size: clamp(26px, 2.8vw, 36px)">
-              multikryzys
-              <br />
-              osamotnienie
-              <br />
-              kryzysy psychiczne
-            </p>
-          </div>
-          <div class="stack gap-10">
-            <p class="eyebrow c-bez-ciemny">Odpowiedź</p>
-            <p class="disp c-zolty" style="font-size: clamp(26px, 2.8vw, 36px)">
-              łączenie
-              <br />
-              oddolność
-              <br />
-              wspólnota
-            </p>
-          </div>
-          <div class="stack gap-12" style="border-left: 3px solid var(--fiolet); padding-left: 24px">
-            <p class="fs-20" style="font-weight: 700">
-              Grupa daje ludziom regularny kontakt z osobami, które rozumieją, bo same przez to przechodzą. Instytucja daje jej miejsce i stałą porę.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="szkolenia" aria-labelledby="szkolenia-h">
+<div class="wrap sek">
+<h2 id="szkolenia-h">Szkolenia dla instytucji</h2>
+<p class="lead" style="max-width: 1040px; margin-top: 18px">Zacznijcie od bezpłatnego warsztatu i sprawdźcie, czy Wzajemnia to pomysł dla Was. Szkolenie wdrożeniowe właśnie przygotowujemy.</p>
+<div class="ter">
+<div class="ter-g"><h3>Najbliższe warsztaty informacyjne</h3><p>Trzy terminy, ten sam program: idea samopomocy, jak działa Wzajemnia, od czego zacząć w swojej instytucji i skąd wziąć środki. Bezpłatnie, liczba miejsc jest ograniczona.</p></div>
+<ol>
+<li><div><strong class="disp">26 stycznia</strong><span>wtorek, 10:00 do 16:00</span></div><div><strong>Warszawa</strong><span>Osiedle Jazdów, adres jest w formularzu</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdqH6pwvoeg3y6NHAKnKWo8JBcn6OwdkwMoj631tUVjjoJy2A/viewform" target="_blank" rel="noopener" aria-label="Zapisz się na warsztat 26 stycznia w Warszawie (nowa karta)">Zapisz się</a></li>
+<li><div><strong class="disp">2 lutego</strong><span>wtorek, 10:00 do 16:00</span></div><div><strong>Kraków</strong><span>Cricoteka, ul. Nadwiślańska 2-4, razem z Psychologiem w Kulturze</span></div><a class="btn btn-j" href="/kontakt" aria-label="Napisz do nas w sprawie warsztatu 2 lutego w Krakowie">Napisz, żeby się zapisać</a></li>
+<li><div><strong class="disp">24 lutego</strong><span>środa, 10:00 do 16:00</span></div><div><strong>Warszawa</strong><span>Osiedle Jazdów, adres jest w formularzu</span></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdqH6pwvoeg3y6NHAKnKWo8JBcn6OwdkwMoj631tUVjjoJy2A/viewform" target="_blank" rel="noopener" aria-label="Zapisz się na warsztat 24 lutego w Warszawie (nowa karta)">Zapisz się</a></li>
+</ol>
+</div>
+<div class="szk">
+<div><h3>Pierwszy krok w stronę Wzajemni</h3><p>Warsztat dla liderek i liderów grup samoorganizujących się: jak zebrać ludzi, jak poprowadzić pierwsze spotkania, jak dzielić się odpowiedzialnością.</p><p class="muted" style="font-size: 16px">Bezpłatnie. Terminy podajemy w <a href="/aktualnosci">aktualnościach</a>.</p></div>
+<div><h3>Superwizje dla zespołów</h3><p>Dla zespołów bibliotek i instytucji kultury, które już pracują z grupami. Prowadzimy je we dwójkę.</p></div>
+<div><h3>Wizyty studyjne na Jazdowie</h3><p>Przyjedźcie zobaczyć, jak działa Wzajemnia na co dzień: rozmowy z osobami animatorskimi i liderskimi, spacer po Osiedlu.</p></div>
+<div><h3>Konsultacje</h3><p>Rozmowa o Waszej sytuacji: od czego zacząć, jaką grupę wybrać, co zrobić, gdy na pierwsze spotkanie nikt nie przychodzi.</p></div>
+<div><h3>Sieć osób animatorskich</h3><p>Wymiana doświadczeń z osobami, które prowadzą Wzajemnie w innych miastach. Spotykamy się w zamkniętej <a href="https://www.facebook.com/groups/2077676012773934" target="_blank" rel="noopener">grupie na Facebooku</a>.</p></div>
+</div>
 
-  <section id="liczby" aria-labelledby="liczby-h">
-    <div class="wrap grid-fit pt-56 pb-72 items-center" style="--min: 480px; gap: 40px 64px">
-      <div class="flex gap-24 items-center wynik">
-        <div style="position: relative; width: 200px; height: 200px; flex-shrink: 0">
-          <svg viewBox="0 0 260 260" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
-            <circle cx="130" cy="130" r="110" fill="none" stroke="var(--fiolet-jasny)" stroke-width="22" />
-            <circle
-              cx="130"
-              cy="130"
-              r="110"
-              fill="none"
-              stroke="var(--braz)"
-              stroke-width="22"
-              stroke-linecap="round"
-              stroke-dasharray="649 692"
-              transform="rotate(-90 130 130)"
-            />
-          </svg>
-          <span class="disp flex items-center fs-40 c-braz" style="position: absolute; inset: 0; justify-content: center">
-            93,9%
-          </span>
-        </div>
-        <div class="stack gap-10">
-          <h2 class="fs-26" id="liczby-h">
-            uczestniczek i uczestników czuje się mniej samotnie
-          </h2>
-          <p class="muted fs-16">ewaluacja zewnętrzna</p>
-        </div>
-      </div>
-      <figure class="card k-bez stack m-0 gap-14 r-32">
-        <blockquote class="disp m-0 fs-26" style="line-height: 1.25">
-          „[Jedno zdanie osoby animatorskiej z biblioteki pilotażu o tym, co grupa zmieniła w instytucji.]”
-        </blockquote>
-        <figcaption class="muted">[Imię], [biblioteka, miejscowość]</figcaption>
-      </figure>
-      <div class="grid-fit gap-24 pt-28" style="--min: 220px; grid-column: 1 / -1; border-top: 2px solid var(--fiolet-jasny)">
-        <div class="flex gap-14 items-center">
-          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
-            30
-          </span>
-          <span>grup wspieraliśmy od 2022 roku w Warszawie</span>
-        </div>
-        <div class="flex gap-14 items-center">
-          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
-            ok. 300
-          </span>
-          <span>osób w grupach, ze społeczności z 9 krajów</span>
-        </div>
-        <div class="flex gap-14 items-center">
-          <span class="disp fs-44 c-fiolet" style="white-space: nowrap">
-            20
-          </span>
-          <span>nowych grup w bibliotekach w 2026 roku</span>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section id="sciezka" class="s-bez" aria-labelledby="sciezka-h">
-    <div class="wrap stack pt-88 pb-88 gap-32">
-      <div class="stack gap-12 mw-820">
-        <h2 class="h-lg" id="sciezka-h">
-          Droga wdrożenia: od decyzji do samodzielnej grupy
-        </h2>
-        <p class="fs-19">Siedem kropek, jak krzesła w kręgu. Kliknij, żeby zobaczyć, co się dzieje na każdym etapie i jak Wam pomożemy.</p>
-      </div>
-      <Kroki kroki={ETAPY.map((e, i) => ({ numer: i, nazwa: e.nazwa }))} class="etapy">
-        {ETAPY.map((e, i) => (
-          <div class="grid-fit" style="--min: 320px; gap: 24px 48px" data-panel={i} hidden={i !== 0}>
-            <div class="stack gap-16">
-              <p class="eyebrow c-fiolet">
-                Etap {i} z {ETAPY.length - 1}
-              </p>
-              <h3 class="tytul-etapu">{e.tytul}</h3>
-              <p class="fs-19">{e.opis}</p>
-            </div>
-            <div class="stack gap-16">
-              <div class="card k-lil r-20" style="padding: 20px 24px">
-                <strong>Po czym poznasz, że możesz iść dalej:</strong> {e.kamien}
-              </div>
-              <div class="stack gap-4">
-                <strong class="c-braz">Jak Wam pomożemy</strong>
-                <span>{e.pomoc}</span>
-              </div>
-              <p class="muted fs-16">W podręczniku: {e.rozdzial}</p>
-              <div class="cluster gap-12 mt-auto">
-                {i > 0 && (
-                  <button type="button" class="btn b-obrys" data-idz={i - 1}>
-                    Poprzedni
-                  </button>
-                )}
-                {i < ETAPY.length - 1 ? (
-                  <button type="button" class="btn b-fiolet" data-idz={i + 1}>
-                    Następny etap
-                  </button>
-                ) : (
-                  <a class="btn b-braz" href="#kontakt-inst">
-                    Porozmawiajmy
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </Kroki>
-    </div>
-  </section>
-  <section id="oferta" aria-labelledby="oferta-h">
-    <div class="wrap stack pt-88 pb-88 gap-32">
-      <h2 class="h-lg" id="oferta-h">
-        Co oferujemy
-      </h2>
-      <div class="grid-fit gap-24" style="--min: 320px">
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Warsztaty wdrożeniowe</h3>
-          <p>Dla zespołów instytucji: czym jest Wzajemnia, jak przygotować miejsce, jak towarzyszyć grupie i jak reagować w trudnych sytuacjach.</p>
-          <p class="muted fs-16">[Format: liczba godzin; u Was, na Jazdowie albo online] · [Koszt]</p>
-        </div>
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Wizyty studyjne na Jazdowie</h3>
-          <p>Przyjedźcie zobaczyć, jak działa Wzajemnia na co dzień: rozmowy z osobami animatorskimi i liderskimi, spacer po Osiedlu.</p>
-        </div>
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Superwizje dla zespołów</h3>
-          <p>Dla zespołów bibliotek i instytucji kultury, które już pracują z grupami. Prowadzimy je we dwójkę.</p>
-        </div>
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Konsultacje</h3>
-          <p>Rozmowa o Waszej sytuacji: od czego zacząć, jaką grupę wybrać, co zrobić, gdy na pierwsze spotkanie nikt nie przychodzi.</p>
-        </div>
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Podręcznik i poradnik</h3>
-          <p>
-            Bezpłatny podręcznik wdrożeniowy oraz poradnik facylitacji i moderacji.{' '}
-            <a class="bold" href="/wiedza#publikacje">
-              Pobierz
-            </a>
-          </p>
-        </div>
-        <div class="card k-bez stack r-32 gap-12">
-          <h3 class="fs-24">Sieć osób animatorskich</h3>
-          <p>Wymiana doświadczeń z osobami, które prowadzą Wzajemnie w innych miastach. [Forma: spotkania online, zjazdy]</p>
-        </div>
-      </div>
-      <div class="card k-fiol cluster r-32 items-center" style="gap: 20px 40px; padding: 36px 40px">
-        <div class="stack gap-6" style="flex: 1 1 420px">
-          <p class="eyebrow c-zolty">Najbliższy warsztat wdrożeniowy</p>
-          <p class="disp fs-30 c-bialy">[Data] · [Miejsce albo online]</p>
-          <p>Zapisy do [data]. Liczba miejsc ograniczona.</p>
-        </div>
-        <a class="btn b-zolty" href="#kontakt-inst">
-          Zapisz instytucję
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="lila" aria-labelledby="dlaczego">
+<div class="wrap sek dla">
+<h2 id="dlaczego">Dlaczego warto</h2>
+<div class="dla-l">
+<div><h3>Odpowiedź na samotność</h3><p>Grupy dają ludziom regularny kontakt z osobami, które rozumieją, bo same przez to przechodzą. W naszej ankiecie 93,9% osób z grup odpowiedziało, że czuje się mniej samotnie.</p></div>
+<div><h3>Nowa rola instytucji</h3><p>Biblioteka czy dom kultury staje się miejscem, do którego przychodzi się także po relacje i wsparcie, a nie tylko po książkę czy na zajęcia.</p></div>
+<div><h3>Grupy z czasem są samodzielne</h3><p>Instytucja jest gospodarzem miejsca, a grupa stopniowo przejmuje odpowiedzialność za swoje spotkania.</p></div>
+<div><h3>Kultura współtworzona</h3><p>Grupy włączają się w program instytucji i same zaczynają tworzyć wydarzenia.</p></div>
+</div>
+</div>
+</section>
 
-  <section id="miejsce" class="s-bez" aria-labelledby="miejsce-h">
-    <div class="wrap miejsce-uklad pt-88 pb-88">
-      <ZnakMiejsca />
-      <div class="stack gap-18">
-        <p class="eyebrow c-braz">Propozycja</p>
-        <h2 class="h-lg" id="miejsce-h">
-          Miejsce Wzajemni
-        </h2>
-        <p class="fs-19">
-          Znak dla instytucji, które dają grupom bezpieczne, stałe miejsce. Dla osoby szukającej grupy to sygnał: tu możesz przyjść spokojnie.
-        </p>
-        <ul class="plain grid-fit" style="--min: 260px; gap: 10px 28px">
-          <li class="flex gap-10 items-start">
-            <span class="bg-zolty" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Stała sala o
-            stałej porze
-          </li>
-          <li class="flex gap-10 items-start">
-            <span class="bg-pomarancz" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>
-            Przygotowana osoba animatorska z superwizją
-          </li>
-          <li class="flex gap-10 items-start">
-            <span class="bg-koral" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Grupy
-            bezpłatne i otwarte na nowe osoby
-          </li>
-          <li class="flex gap-10 items-start">
-            <span class="bg-lawenda" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Lista
-            miejsc pomocy na trudne sytuacje
-          </li>
-          <li class="flex gap-10 items-start">
-            <span class="bg-niebieski" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Język,
-            który zaprasza, a nie etykietuje
-          </li>
-          <li class="flex gap-10 items-start">
-            <span class="bg-zielony" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; flex-shrink: 0"></span>Opisana
-            dostępność miejsca
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="s-lil" aria-labelledby="miasta">
-    <div class="wrap pt-88 pb-88">
-      <Mapa ctaHref="#kontakt-inst" ctaTekst="Połączymy Was z tym zespołem">
-        <h2 id="miasta" class="h-lg">
-          Gdzie już działa Wzajemnia
-        </h2>
-        <p class="fs-19">
-          W 2026 roku w bibliotekach pilotażu w ośmiu miejscowościach powstało <strong class="c-fiolet">20 nowych grup</strong>. Kliknij punkt, żeby zobaczyć,
-          kto to zrobił.
-        </p>
-      </Mapa>
-    </div>
-  </section>
+<section class="licz" aria-labelledby="liczby-h" id="liczby">
+<div class="wrap" style="padding-top: clamp(60px, 6.4vw, 84px); padding-bottom: clamp(64px, 7vw, 92px)">
+<h2 id="liczby-h" style="font-size: clamp(30px, 3.4vw, 44px)">Wzajemnia w liczbach</h2>
+<div class="licz-l">
+<div><strong>30</strong><span>grup objęliśmy wsparciem od 2022 roku w Warszawie i na Jazdowie</span></div>
+<div><strong>ok. 300</strong><span>osób w grupach, ze społeczności z 9 krajów</span></div>
+<div><strong>12 do 14</strong><span>grup działało w 2026 roku w 8 bibliotekach w Polsce, 10 z nich powstało od zera</span></div>
+<div><strong>93,9%</strong><span>uczestniczek i uczestników czuje się mniej samotnie (nasza ankieta, listopad 2025, 51 osób)</span></div>
+</div>
 
-  <section aria-labelledby="faq-inst">
-    <div class="wrap grid-fit pt-88 pb-72 gap-48 items-start" style="--min: 380px">
-      <div class="stack gap-14">
-        <h2 class="h-lg" id="faq-inst">
-          Pytania, które słyszymy najczęściej
-        </h2>
-        <p class="fs-19">Nie ma tu Twojego pytania? Napisz do nas albo umów rozmowę.</p>
-      </div>
-      <div>
-        <details open="">
-          <summary>Czy potrzebujemy psychologa?</summary>
-          <p>
-            Nie. Wzajemnia jest pomyślana dla osób animatorskich bez przygotowania psychologicznego. Ważne są: przygotowana osoba, superwizja i prosta lista
-            miejsc, do których można kogoś skierować, gdy temat przerasta grupę.
-          </p>
-        </details>
-        <details>
-          <summary>Ile czasu to zajmuje zespołowi?</summary>
-          <p>Potrzebny jest czas jednej osoby z zespołu i sala dostępna o stałej porze. [Ile godzin w tygodniu na starcie, ile później]</p>
-        </details>
-        <details>
-          <summary>Ile to kosztuje?</summary>
-          <p>
-            Udział w grupach jest zawsze bezpłatny dla uczestników. [Koszt warsztatów i wsparcia dla instytucji]. W podręczniku jest rozdział o źródłach
-            finansowania.
-          </p>
-        </details>
-        <details>
-          <summary>Co, jeśli nikt nie przyjdzie?</summary>
-          <p>To się zdarza i nie jest porażką. Rekrutację często trzeba prowadzić kilka razy. Startujemy, gdy jest minimum 6 osób gotowych przyjść.</p>
-        </details>
-        <details>
-          <summary>Dla kogo są grupy?</summary>
-          <p>
-            Dla grup wrażliwych, czyli osób w momencie życia, który wymaga więcej wsparcia, niż mają wokół siebie. To nie etykieta ani diagnoza, tylko sytuacja,
-            w której każdy może się kiedyś znaleźć.
-          </p>
-        </details>
-        <details>
-          <summary>Czy musimy być biblioteką?</summary>
-          <p>Nie. Wzajemnia działa w bibliotekach, domach kultury, lokalnych centrach i miejscach aktywności lokalnej.</p>
-        </details>
-        <details>
-          <summary>A co z danymi osobowymi i bezpieczeństwem?</summary>
-          <p>W podręczniku są wzory dokumentów: regulamin, zasady RODO i standardy ochrony małoletnich. Pomożemy je dopasować do Waszej instytucji.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section id="kontakt-inst" aria-labelledby="kontakt-inst-h">
-    <div class="wrap pt-24 pb-40">
-      <div class="card k-lil grid-fit gap-40 items-start" style="--min: 360px; padding: clamp(28px, 4vw, 56px)">
-        <div class="stack gap-18">
-          <h2 id="kontakt-inst-h" style="font-size: clamp(30px, 3.4vw, 42px)">
-            Porozmawiajmy o Waszej Wzajemni
-          </h2>
-          <p class="fs-19">Napisz kilka zdań o Waszej instytucji i o tym, na jakim etapie jesteście. Odezwiemy się, żeby umówić rozmowę.</p>
-          <div class="card stack bg-bialy gap-12 p-22">
-            <p class="eyebrow c-braz">Kto odpisze i kiedy</p>
-            <div class="flex gap-12 items-center">
-              <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0">
-                foto
-              </div>
-              <div class="ph fs-12" style="width: 64px; height: 64px; border-radius: 50%; padding: 0">
-                foto
-              </div>
-              <span>
-                <a class="bold" href="/o-nas#zespol">
-                  Wojciech Matejko i Zofia Stopa
-                </a>
-              </span>
-            </div>
-            <p>Odpowiadamy w ciągu 5 dni roboczych i proponujemy termin rozmowy.</p>
-          </div>
-          <p>
-            Wolisz mailem?{' '}
-            <a class="bold" href="mailto:wzajemnia@jazdow.pl">
-              wzajemnia@jazdow.pl
-            </a>
-          </p>
-        </div>
-        <div class="card bg-bialy">
-          <Formularz nazwa="instytucja">
-            <div>
-              <label for="bi-nazwa">Nazwa instytucji</label>
-              <input id="bi-nazwa" name="instytucja" autocomplete="organization" required type="text" />
-            </div>
-            <div class="grid-fit gap-16" style="--min: 200px">
-              <div>
-                <label for="bi-miasto">Miejscowość</label>
-                <input id="bi-miasto" name="miejscowosc" required type="text" />
-              </div>
-              <div>
-                <label for="bi-osoba">Imię i nazwisko</label>
-                <input id="bi-osoba" name="osoba" autocomplete="name" required type="text" />
-              </div>
-            </div>
-            <div class="grid-fit gap-16" style="--min: 200px">
-              <div>
-                <label for="bi-mail">E-mail</label>
-                <input id="bi-mail" name="email" autocomplete="email" required type="email" />
-              </div>
-              <div>
-                <label for="bi-tel">Telefon (nieobowiązkowo)</label>
-                <input id="bi-tel" name="telefon" autocomplete="tel" type="tel" />
-              </div>
-            </div>
-            <div>
-              <label for="bi-etap">Na jakim etapie jesteście?</label>
-              <select id="bi-etap" name="etap">
-                <option>Dopiero się zastanawiamy (etap 0)</option>
-                <option>Mamy decyzję i przygotowujemy się (etapy 1 i 2)</option>
-                <option>Wybieramy grupę i szukamy osób (etapy 3 i 4)</option>
-                <option>Grupa już się spotyka (etapy 5 i 6)</option>
-                <option>Chcemy zapisać się na warsztat wdrożeniowy</option>
-              </select>
-            </div>
-            <div>
-              <label for="bi-msg">Wiadomość</label>
-              <textarea id="bi-msg" name="wiadomosc" rows="4" style="min-height: 120px"></textarea>
-            </div>
-            <Zgoda id="bi-rodo">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</Zgoda>
-            <button class="btn b-braz self-start" type="submit">
-              Wyślij
-            </button>
-            <div class="stack gap-12" slot="sukces">
-              <h3 class="fs-26 c-fiolet">Dziękujemy!</h3>
-              <p>Dostaliśmy Twoją wiadomość. Odezwiemy się w ciągu 5 dni roboczych.</p>
-              <button type="button" class="btn b-obrys self-start" data-ponow>
-                Wyślij kolejną
-              </button>
-            </div>
-          </Formularz>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="sciezka" aria-labelledby="sciezka-h">
+<div class="wrap sek sci">
+<div class="stos">
+<h2 id="sciezka-h">Ścieżka wdrożenia</h2>
+<p>Od decyzji do samodzielnej grupy, zwykle w około trzy miesiące. Nie musisz robić wszystkiego naraz. Cała droga jest opisana w <a href="#wiedza">podręczniku</a>.</p>
+
+</div>
+<div>
+<details><summary><span class="nr" style="--t: #E0D3E8; --n: #291D46">0<span style="position: absolute; opacity: 0">.</span></span>Decyzja</summary><p>Rozmawiacie w instytucji: po co Wam Wzajemnia i czy znajdziecie dla niej salę oraz czas jednej osoby. <strong>Dalej, gdy</strong> dyrekcja i zespół chcą spróbować.</p></details>
+<details><summary><span class="nr" style="--t: #CDB9DC; --n: #291D46">1<span style="position: absolute; opacity: 0">.</span></span>Przygotowanie instytucji</summary><p>Wybieracie salę i osobę animatorską, dzielicie role, porządkujecie regulaminy, RODO i standardy ochrony małoletnich. <strong>Dalej, gdy</strong> jest miejsce, osoba i dokumenty.</p></details>
+<details><summary><span class="nr" style="--t: #A88CC2; --n: #291D46">2<span style="position: absolute; opacity: 0">.</span></span>Szkolenie, diagnoza i wybór grupy</summary><p>Osoba animatorska poznaje podręcznik i bierze udział w szkoleniu i warsztatach, które przygotowujemy. Już w ich trakcie razem sprawdzacie, kto w okolicy potrzebuje grupy, co już działa i kto może pomóc, i wybieracie pierwszą grupę. <strong>Dalej, gdy</strong> osoba animatorska czuje się przygotowana i wiecie, dla kogo będzie grupa.</p></details>
+<details><summary><span class="nr" style="--t: #8264A9; --n: #fff">3<span style="position: absolute; opacity: 0">.</span></span>Nabór</summary><p>Ogłaszacie nabór prostym, zapraszającym językiem. Czasem trzeba go powtórzyć. <strong>Dalej, gdy</strong> co najmniej 6 osób chce przyjść.</p></details>
+<details><summary><span class="nr" style="--t: #6A4D8F; --n: #fff">4<span style="position: absolute; opacity: 0">.</span></span>Pierwsze spotkania</summary><p>Grupa się poznaje i spisuje kontrakt. Osoba animatorska prowadzi spotkania. <strong>Dalej, gdy</strong> osoby chcą wracać.</p></details>
+<details><summary><span class="nr" style="--t: #EFC726; --n: #291D46">5<span style="position: absolute; opacity: 0">.</span></span>Samodzielna grupa</summary><p>Grupa stopniowo przejmuje prowadzenie. Instytucja pozostaje gospodarzem miejsca. <strong>Dalej, gdy</strong> grupa spotyka się sama, bo chce.</p></details>
+</div>
+</div>
+</section>
+
+<section id="wiedza" class="bez" aria-labelledby="wiedza-h">
+<div class="wrap sek">
+<h2 id="wiedza-h">Wiedza do pobrania</h2>
+<div class="nas">
+<p class="etk">Od nas</p>
+<div class="nas-l">
+<article>
+<a class="okl" href="/pliki/wzajemnia-krok-po-kroku.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Zdjecie src={okladkaKrokPoKroku} alt="" /></a>
+<div>
+<h3>Wzajemnia krok po kroku</h3>
+<p>Podręcznik wdrożeniowy dla bibliotek i innych instytucji kultury: jak się przygotować i uruchomić grupę. Są w nim scenariusze pierwszych spotkań, wzory regulaminów, 15 kart refleksji i źródła finansowania.</p>
+<a class="btn" href="/pliki/wzajemnia-krok-po-kroku.pdf" target="_blank" rel="noopener">Pobierz PDF, 1 MB</a>
+<span class="muted">176 stron</span>
+</div>
+</article>
+<article>
+<a class="okl" href="/pliki/poradnik-facylitacji-i-moderacji.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Zdjecie src={okladkaPoradnikFacylitacji} alt="" /></a>
+<div>
+<h3>Poradnik facylitacji i moderacji</h3>
+<p>Jak wspierać rozmowę, relacje i rozwój grupy: rundka, aktywne słuchanie, role w grupie i trudne momenty.</p>
+<a class="btn" href="/pliki/poradnik-facylitacji-i-moderacji.pdf" target="_blank" rel="noopener">Pobierz PDF, 0,5 MB</a>
+<span class="muted">90 stron</span>
+</div>
+</article>
+</div>
+<p class="muted lic">Autorzy: Wojciech Matejko i Zofia Stopa. Wydawca: Fundacja Stocznia, 2026. Możesz z nich swobodnie korzystać i je udostępniać, podając autorów (licencja CC BY 4.0).</p>
+
+</div>
+</div>
+<div class="inni" id="literatura">
+<div class="wrap">
+<div class="inni-g">
+<div><p class="etk">Od innych</p><h3>Bezpłatna literatura o samopomocy</h3></div>
+<p>To nie są nasze publikacje. Zebraliśmy te, które warto poznać i które można przeczytać w internecie za darmo.</p>
+</div>
+<div class="inni-l">
+<div>
+<h4>Po polsku</h4>
+<ul>
+<li><a href="https://www.rcin.org.pl/ifis/dlibra/publication/21220/edition/32291/content" target="_blank" rel="noopener"><strong>Pomoc wzajemna jako czynnik rozwoju</strong></a><span>Piotr Kropotkin. Klasyka z początku XX wieku, od której wiele się zaczęło.</span></li>
+<li><a href="https://kn.pfron.org.pl/kne/articles/archive/nr-iii201932/512,Grupy-samopomocowe-osob-chorujacych-psychicznie.html" target="_blank" rel="noopener"><strong>Grupy samopomocowe osób chorujących psychicznie</strong></a><span>Aleksandra Zadrożna, kwartalnik „Niepełnosprawność”, PFRON, 2019</span></li>
+<li><a href="https://www.aps.edu.pl/media/2272077/grupa-wsparcia-trop.pdf" target="_blank" rel="noopener"><strong>Grupa wsparcia TROP</strong></a><span>„Postępy Psychiatrii i Neurologii”, 2016. O grupie, którą gościmy na Jazdowie</span></li>
+<li><a href="https://www.bag-selbsthilfe.de/fileadmin/user_upload/_Informationen_fuer_SELBSTHILFE-AKTIVE/Projekte/Migration/Was_ist_Selbsthife_polnisch.pdf" target="_blank" rel="noopener"><strong>Samopomoc, co to właściwie jest?</strong></a><span>Krótka broszura po polsku, BAG Selbsthilfe, Niemcy</span></li>
+<li><a href="https://stowarzyszeniemudita.pl/wp-content/uploads/2024/06/Grupy-wsparcia_manual_Stowarzyszenie-Mudita-i-Mercy-Corps.pdf" target="_blank" rel="noopener"><strong>Grupy wsparcia dla osób uchodźczych z niepełnosprawnością swoją lub członka rodziny</strong></a><span>Poradnik krok po kroku ze scenariuszem i ćwiczeniami, Stowarzyszenie Mudita, 2023</span></li>
+<li><a href="https://banksamopomocy.fam.org.pl/wp-content/uploads/2021/03/1.-Bank-Samopomocy-cz.1-skonwertowany.pdf" target="_blank" rel="noopener"><strong>Jak zakładać i prowadzić grupy samopomocowe seniorów</strong></a><span>Bank Samopomocy, część 1. W <a href="http://samopomoc.fam.org.pl/wp-content/uploads/2020/11/2.-cz%C4%99sc-II-Materia%C5%82y-samopomoc..pdf" target="_blank" rel="noopener">części 2</a>: pierwsze spotkanie, zasady i scenariusz</span></li>
+<li><a href="https://ejournals.eu/czasopismo/niepelnosprawnosc/artykul/co-mozna-wlasnymi-silami-przyklad-aktywnosci-samopomocowej-grupy-rodzicow-i-opiekunow-osob-z-autyzmem-i-zespolem-aspergera-z-olsztyna" target="_blank" rel="noopener"><strong>Co można własnymi siłami?</strong></a><span>Bożena Chrostowska, 2018. O samopomocowej grupie rodziców osób z autyzmem z Olsztyna</span></li>
+<li><a href="http://www.osl.org.pl/jak-prowadzic-grupe-samopomocowa-w-procesie-osl/" target="_blank" rel="noopener"><strong>Jak prowadzić grupę samopomocową w procesie OSL?</strong></a><span>Krótki artykuł dla osób, które organizują społeczność lokalną</span></li>
+<li class="pap"><strong>Od pomocy do samopomocy</strong><span>Tylko na papierze: red. Paweł Jordan, Centrum Wspierania Aktywności Lokalnej CAL, 2003. Zapytaj w bibliotece.</span></li>
+</ul>
+</div>
+<div>
+<h4>Po angielsku</h4>
+<ul>
+<li lang="en"><a href="https://www.mind.org.uk/about-us/our-policy-work/side-by-side/peer-support-in-your-community-a-toolkit/" target="_blank" rel="noopener"><strong>Peer support in your community: a toolkit</strong></a><span>Mind</span></li>
+<li lang="en"><a href="https://mind.org.uk/about-us/our-policy-work/women-side-by-side/women-side-by-side-toolkit/introduction/" target="_blank" rel="noopener"><strong>Women Side by Side toolkit</strong></a><span>Mind</span></li>
+<li lang="en"><a href="https://scottishrecovery.net/?p=4754" target="_blank" rel="noopener"><strong>Peer Group Facilitation guides</strong></a><span>Scottish Recovery Network</span></li>
+<li lang="en"><a href="https://www.shareable.net/mutual-aid-101-toolkit-pdf/" target="_blank" rel="noopener"><strong>Mutual Aid 101: Solidarity, Survival, and Resistance</strong></a><span>Shareable, 2025</span></li>
+<li lang="en"><a href="https://commonslibrary.org/mutual-aid-an-introduction/" target="_blank" rel="noopener"><strong>Mutual Aid: An Introduction</strong></a><span>Josie Sparrow, Commons Library</span></li>
+<li lang="en"><a href="https://www.gutenberg.org/ebooks/4341" target="_blank" rel="noopener"><strong>Mutual Aid: A Factor of Evolution</strong></a><span>Piotr Kropotkin, Project Gutenberg</span></li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section aria-labelledby="gdzie">
+<MapaMiast jezyk="pl">
+<h2 id="gdzie">Gdzie już działa Wzajemnia</h2>
+<p>W Warszawie Wzajemnia działa na razie w jednym miejscu: na Osiedlu Jazdów, od 2022 roku. W 2026 roku grupy spotykały się też w ośmiu bibliotekach w Polsce. Na mapie są te, które prowadzą je dalej i chcą się tu pokazać.</p>
+<Fragment slot="pod"><p>Kliknij punkt na mapie, żeby zobaczyć kontakt.</p></Fragment>
+</MapaMiast>
+</section>
+
+<section class="lila" aria-labelledby="faq-inst">
+<div class="wrap sek pie">
+<div class="stos">
+<h2 id="faq-inst" style="font-size: clamp(32px, 3.5vw, 46px)">Pytania, które słyszymy najczęściej</h2>
+<p>Nie ma tu Twojego pytania? Napisz do nas.</p>
+</div>
+<div class="faq faq-b">
+<details><summary>Czy potrzebujemy psychologa?</summary><p>Nie. Potrzebna jest osoba przygotowana do roli animatorki albo animatora grupy wzajemnego wsparcia. Tej roli można się nauczyć na naszych szkoleniach i z podręcznika, wykształcenie psychologiczne nie jest konieczne. Ważne są też superwizja i prosta lista miejsc, do których można kogoś skierować, gdy temat przerasta grupę.</p></details>
+<details><summary>Ile czasu zajmuje wdrożenie?</summary><p>Szacujemy, że około trzech miesięcy: od decyzji, przez szkolenie i nabór, do pierwszych spotkań grupy. Zmotywowany zespół może przejść tę drogę szybciej.</p></details>
+<details><summary>Ile godzin w tygodniu potrzebuje na to zespół?</summary><p>To zależy od tego, jak chcecie działać.</p><p><strong>Pomagacie nowej grupie wystartować.</strong> Osoba z zespołu prowadzi nabór i pierwsze spotkania. Na czas wdrożenia, przy jednej nowej grupie, to około 5 do 6 godzin tygodniowo. Dążymy do tego, żeby później, gdy grupa radzi sobie sama, wystarczyło 5 do 6 godzin w miesiącu.</p><p><strong>Otwieracie drzwi grupom, które już istnieją.</strong> Zapraszacie je do siebie, dajecie salę o stałej porze i dbacie o miejsce, ale w spotkaniach nie uczestniczycie. To od początku około 5 do 6 godzin w miesiącu. W podręczniku ta rola nazywa się nocna strażniczka albo nocny stróż.</p></details>
+<details><summary>Ile to kosztuje?</summary><p>Udział w grupach jest zawsze bezpłatny dla uczestniczek i uczestników. Koszt naszego wsparcia zależy od budżetu Waszej instytucji i może się bardzo różnić, dlatego ustalamy go w rozmowie.</p><p>W podręczniku pokazujemy możliwe źródła finansowania. Sami też szukamy środków i od czasu do czasu ogłaszamy nabory, w których instytucje wdrażają Wzajemnię bezpłatnie. Żeby nie przegapić następnego, <a href="/aktualnosci#list-mailowy">zapisz się na newsletter</a>.</p></details>
+<details><summary>Co, jeśli nikt nie przyjdzie?</summary><p>To się zdarza i nie jest porażką. Rekrutację często trzeba prowadzić kilka razy. Startujemy, gdy jest minimum 6 osób gotowych przyjść. Jeśli grupa mimo prób się nie zbiera, to informacja: być może w Waszej okolicy potrzebna jest inna.</p></details>
+<details><summary>Dla kogo są grupy?</summary><p>Dla osób z grup wrażliwych. Rozumiemy to szeroko. To osoby tradycyjnie uważane za zagrożone wykluczeniem, na przykład z niepełnosprawnością, z doświadczeniem migracji albo uzależnienia. To także osoby w różnych momentach życia, w których przydaje się więcej wsparcia: po narodzinach dziecka, w chorobie, w żałobie, po przeprowadzce, na początku emerytury. To nie etykieta ani diagnoza, tylko sytuacja, w której każdy może się kiedyś znaleźć.</p></details>
+<details><summary>Jakie instytucje mogą założyć Wzajemnię?</summary><p>Biblioteki i domy kultury, ale też lokalne centra, miejsca aktywności lokalnej i inne instytucje kultury. Wystarczy sala dostępna o stałej porze i osoba z zespołu, która zaopiekuje się grupą.</p></details>
+<details><summary>A co z danymi osobowymi i bezpieczeństwem?</summary><p>W podręczniku są wzory dokumentów: regulamin, zasady RODO i standardy ochrony małoletnich. Pomożemy je dopasować do Waszej instytucji.</p></details>
+</div>
+</div>
+</section>
+
+<section id="kontakt-inst" aria-labelledby="kontakt-inst-h" style="padding: clamp(72px, 6.4vw, 84px) 0">
+<div class="kon kon-o">
+<div class="kon-t stos" style="gap: 24px">
+<h2 id="kontakt-inst-h">Porozmawiajmy o Waszej Wzajemni</h2>
+<p>Napisz kilka zdań o Waszej instytucji i o tym, na jakim etapie jesteście. Odezwiemy się, żeby umówić rozmowę.</p>
+<div class="roz">
+<Zdjecie src={wojciechMale} alt="Wojciech Matejko" />
+<Zdjecie src={zofiaMale} alt="Zofia Stopa" />
+<span>Rozmowy prowadzą <a href="/o-nas#zespol">Wojciech Matejko i Zofia Stopa</a></span>
+</div>
+<a class="btn" href="/kontakt">Napisz do nas</a>
+</div>
+<div class="kon-f"><Zdjecie class="foto" src={ksiazki} alt="Dłoń na otwartej książce, obok szklanki i stos książek na stole w ogrodzie" /></div>
+</div>
+</section>
 </Strona>
-
-<style>
-  .miejsce-uklad {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 40px 64px;
-    align-items: center;
-  }
-  :global(.etapy) {
-    background: #fff;
-    border-radius: 32px;
-    padding: 40px;
-  }
-  .tytul-etapu {
-    font-size: clamp(28px, 3vw, 36px);
-  }
-
-  @media (max-width: 760px) {
-    .wynik {
-      flex-wrap: wrap;
-    }
-    .miejsce-uklad {
-      grid-template-columns: 1fr;
-    }
-    :global(.etapy) {
-      padding: 28px;
-    }
-  }
-</style>

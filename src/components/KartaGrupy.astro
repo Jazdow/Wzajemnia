@@ -1,33 +1,34 @@
 ---
-import Status from './Status.astro';
-import Znak from './Znak.astro';
 import type { Grupa } from '../data/grupy';
+import type { Jezyk } from '../i18n/jezyki';
 
-interface Props { grupa: Grupa; hidden?: boolean }
-const { grupa: g, hidden = false } = Astro.props;
-const doFormularza = g.href === '#zostaw';
+interface Props extends Grupa { jezyk: Jezyk }
+const { jezyk, dzien, ton, status, nazwa, krotko, opis, kiedy, gdzie, przycisk, adres } = Astro.props;
+const t = {
+  pl: { wiecej: 'Więcej', zwin: 'Zwiń', kiedy: 'Kiedy:', gdzie: 'Gdzie:' },
+  en: { wiecej: 'More', zwin: 'Show less', kiedy: 'When:', gdzie: 'Where:' },
+  ua: { wiecej: 'Більше', zwin: 'Згорнути', kiedy: 'Коли:', gdzie: 'Де:' },
+}[jezyk];
+const zewnetrzny = adres.startsWith('http');
 ---
 
-<article class="card k-bez" data-tagi={g.tematy.join(' ')} hidden={hidden}>
-  <div class="glowa">
-    <Znak kolor={g.kolor} />
-    <div><h3>{g.nazwa}</h3><span class="muted">{g.dlaKogo}</span></div>
+<details class:list={['grp', ton]}>
+  <summary>
+    <span class="pigulki">
+      {dzien && <span class="pil dzien">{dzien}</span>}
+      <span class:list={['pil', { zamknieta: !dzien }]}>{status}</span>
+    </span>
+    <strong class="naz">{nazwa}</strong>
+    <span class="krotko">{krotko}</span>
+    <span class="wiecej"><span class="wi-z">{t.wiecej}</span><span class="wi-o">{t.zwin}</span></span>
+  </summary>
+  <div class="srodek">
+    <p class:list={{ lead: !!dzien }}>{opis}</p>
+    {kiedy && <p><strong>{t.kiedy}</strong> {kiedy}<br /><strong>{t.gdzie}</strong> {gdzie}</p>}
+    <a class={dzien ? 'btn' : 'btn2'} href={adres} target={zewnetrzny ? '_blank' : undefined} rel={zewnetrzny ? 'noopener' : undefined}>{przycisk}</a>
   </div>
-  <p class="motto">„{g.motto}”</p>
-  <div class="termin">
-    <div><strong>{g.dzien}, {g.godzina}</strong><br /><span class="muted">{g.miejsce}, Osiedle Jazdów</span></div>
-    <Status status={g.status} />
-  </div>
-  <a class="btn b-zolty self-start mt-auto" href={doFormularza ? '/grupy#zostaw' : g.href} data-wybierz-grupe={doFormularza ? g.id : undefined}>{g.cta}</a>
-</article>
+</details>
 
 <style>
-  article { display: flex; flex-direction: column; gap: 14px; border-radius: 32px; }
-  .glowa { display: flex; gap: 16px; align-items: center; }
-  .glowa div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  h3 { font-size: 24px; }
-  .glowa .muted { font-size: 16px; }
-  .termin { background: #fff; border-radius: 20px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .termin strong { font-size: 19px; }
-  .termin .muted { font-size: 15px; }
+  .zamknieta { border-color: #9C6B60; }
 </style>

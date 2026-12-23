@@ -1,0 +1,114 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import KartaGrupy from '../../components/KartaGrupy.astro';
+import Krzeslo from '../../components/Krzeslo.astro';
+import MapaMiast from '../../components/MapaMiast.astro';
+import Zdjecie from '../../components/Zdjecie.astro';
+import { grupyOtwarte, grupyZamkniete } from '../../data/grupy';
+import mieta from '../../assets/zdjecia/mieta.jpg';
+import spacerWOgrodzie from '../../assets/zdjecia/spacer-w-ogrodzie.jpg';
+import '../../styles/strony/grupy.css';
+---
+
+<Strona jezyk="en" strona="grupy" tytul="Find your group | Wzajemnia" opis="Peer support groups meet at Jazdów. All of them are free to join.">
+<section class="lila">
+<div class="wrap nag">
+<div class="nag-t">
+<p class="okr"><a href="/en">Home</a> / Find your group</p>
+<h1>Find your group</h1>
+<p class="lead">Peer support groups meet at Jazdów. All of them are free to join.</p>
+</div>
+<div class="dom" style="--k: 62%">
+<span class="dach tylko-ozdoba" style="background: #6A4D8F" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={spacerWOgrodzie} alt="Three people, seen from behind, walking through a green garden at Jazdów" style="object-position: 50% 78%" pierwsze /></div>
+</div>
+</div>
+</section>
+<section class="kro">
+<div class="wrap">
+<ol aria-label="How to join a group">
+<li><span aria-hidden="true">1</span>Choose a group</li>
+<li><span aria-hidden="true">2</span>Get in touch</li>
+<li><span aria-hidden="true">3</span>Come, see, decide</li>
+</ol>
+</div>
+</section>
+
+<section aria-labelledby="lista">
+<div class="wrap sek">
+<h2 id="lista">Groups at Jazdów</h2>
+<p class="lead" style="margin-top: 16px">Click a group to see more.</p>
+<h3 style="margin: 56px 0 8px; font-size: clamp(26px, 2.8vw, 34px)">You can join now</h3>
+<p style="margin-bottom: 24px">Some groups are looking for new people, others are open all the time.</p>
+<div class="kar">
+{grupyOtwarte.en.map((grupa) => <KartaGrupy jezyk="en" {...grupa} />)}
+</div>
+<h3 style="margin: 80px 0 8px; font-size: clamp(26px, 2.8vw, 34px)">Closed groups</h3>
+<p style="margin-bottom: 24px">These groups are not taking new people at the moment. Leave us your contact details and we will let you know when they open.</p>
+<div class="kar zam">
+{grupyZamkniete.en.map((grupa) => <KartaGrupy jezyk="en" {...grupa} />)}
+</div>
+
+</div>
+</section>
+
+<section id="zaloz" aria-labelledby="zaloz-h">
+<div class="wrap" style="padding-bottom: clamp(72px, 8.4vw, 112px)">
+<div class="zal">
+<div class="stos" style="gap: 24px">
+<h2 id="zaloz-h">No group for you yet? Write to us</h2>
+<p>Many of our groups began with one person who came to us with an idea. We already have a lot of them, and our resources are limited.</p>
+<p>This is why we cannot promise that a new group will start. Write to us anyway: we will read your idea and tell you what is possible now.</p>
+<a class="btn" href="/en/kontakt">Send us your idea</a>
+</div>
+<div>
+<h3>If the group starts, we give you</h3>
+<ul>
+<li><Krzeslo /><span>A place to meet at Jazdów, free of charge</span></li>
+<li><Krzeslo /><span>Support at the start: help with finding people and with the first meetings</span></li>
+<li><Krzeslo /><span>Materials: a group agreement, rounds, plans for the first meetings</span></li>
+<li><Krzeslo /><span>Support as the group grows, once you are meeting</span></li>
+<li><Krzeslo /><span>A chance to take part in the life of Wolny Jazdów</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pierwszy-raz" class="bez" aria-labelledby="pierwszy">
+<div class="wrap sek pie">
+<div class="stos">
+<h2 id="pierwszy" style="font-size: clamp(34px, 4vw, 52px)"><span style="display: block">First time? </span>What to expect</h2>
+<p>Coming to a group for the first time can feel intimidating. That is normal. Below are answers to the questions we hear most often.</p>
+<p>Would you rather ask first? Write to <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>. Someone from our team will reply.</p>
+
+<Zdjecie class="foto pie-f" src={mieta} alt="Sprigs of mint in a garden at Jazdów" style="border-radius: 28px; aspect-ratio: 1.3; margin-top: 20px; object-position: 50% 80%" />
+</div>
+<div class="faq">
+<details open=""><summary>Do I have to sign up?</summary><p>It depends on the group. You can simply come to some of them, while others ask you to get in touch first. Check the description of the group on the list.</p></details>
+<details><summary>Do I have to talk about myself?</summary><p>No. Taking part in rounds and exercises is voluntary. You can listen, say “pass” and come back next week.</p></details>
+<details><summary>Is this therapy?</summary><p>No. The groups themselves often stress that these are not therapy sessions. People with similar experiences meet and support each other as equals.</p><p>If a group is for people in a more difficult mental health situation, you can join it on condition that you are in therapy of your own. The group will not replace it.</p><p>If you need a specialist, we will help you find a place that offers this kind of help. In an urgent situation call: <a href="tel:800702222"><strong>800 70 2222</strong></a> (Support Centre, 24 hours a day), <a href="tel:116123"><strong>116 123</strong></a> (helpline for adults, 24 hours a day), <a href="tel:116111"><strong>116 111</strong></a> (for children and teenagers) or <a href="tel:112"><strong>112</strong></a> (danger to life).</p></details>
+<details><summary>How much does it cost?</summary><p>Nothing. Taking part in the groups is free. The cultural events we organise for people from the groups are free too.</p></details>
+<details><summary>What happens to what I say?</summary><p>What we say in the group stays in the group. This rule is part of the agreement that every group writes at the beginning.</p></details>
+<details><summary>I don’t speak Polish well</summary><p>Some groups meet in other languages, for example in Russian. Write to us and we will check what is possible.</p></details>
+<details><summary>How do I get there?</summary><p>The Jazdów estate is behind Ujazdowski Park, close to Agrykola and the German Embassy. The nearest stop is Plac Na Rozdrożu. The houses are numbered and you can find them on the <a href="https://jazdow.pl/mapa/" target="_blank" rel="noopener">map of the estate</a>. We will give you the house number once you contact us about a group.</p></details>
+<details><summary>Is the place accessible?</summary><p>Several houses at Jazdów are accessible: you can enter them in a wheelchair and they have a toilet for people with disabilities. Tell us what you need when you get in touch, and we will arrange the meetings in one of these houses.</p><p>The group decides whether you can bring someone with you.</p></details>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="miasta">
+<MapaMiast jezyk="en">
+<h2 id="miasta">Wzajemnia in other cities</h2>
+<p>Do you live outside Warsaw? These libraries run Wzajemnia groups and you can contact them.</p>
+<Fragment slot="pod"><p>Click a point on the map to see the contact details.</p></Fragment>
+</MapaMiast>
+</section>
+
+<section class="lila pyt" aria-labelledby="pytania">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 96px">
+<h2 id="pytania" style="font-size: clamp(28px, 3vw, 38px); margin-bottom: 20px">Any questions?</h2>
+<p>Write to: <br><a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a></p>
+</div>
+</section>
+</Strona>

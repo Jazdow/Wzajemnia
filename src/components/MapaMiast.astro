@@ -1,0 +1,66 @@
+---
+import { miasta } from '../data/miasta';
+import type { Jezyk } from '../i18n/jezyki';
+import MapaPolski from './MapaPolski.astro';
+
+/** Slot domyślny: nagłówek i wstęp. Slot `pod`: tekst pod kartą wybranego miasta. */
+interface Props { jezyk: Jezyk }
+const lista = miasta[Astro.props.jezyk];
+const [pierwsze] = lista;
+---
+
+<mapa-miast class="wrap sek map-g">
+  <div class="stos" style="gap: 24px">
+    <slot />
+    <div class="mia" aria-live="polite">
+      <strong class="disp" data-pole="miasto">{pierwsze.miasto}</strong>
+      <span data-pole="miejsce">{pierwsze.miejsce}</span>
+      <span class="muted" data-pole="opis">{pierwsze.opis}</span>
+      <a data-pole="email" href={`mailto:${pierwsze.email}`}>{pierwsze.email}</a>
+    </div>
+    <slot name="pod" />
+  </div>
+  <div class="mapa">
+    <MapaPolski />
+    {
+      lista.map((m) => (
+        <>
+          <button
+            type="button"
+            class:list={['pin', { 'pin-on': m === pierwsze }]}
+            style={`left: ${m.x}; top: ${m.y}`}
+            aria-pressed={m === pierwsze ? 'true' : 'false'}
+            aria-label={m.miasto}
+            data-miasto={m.miasto}
+            data-miejsce={m.miejsce}
+            data-opis={m.opis}
+            data-email={m.email}
+          />
+          <span class:list={['pin-lab', { 'pin-lab-l': m.podpisZLewej }]} style={`left: ${m.x}; top: ${m.y}`}>{m.miasto}</span>
+        </>
+      ))
+    }
+  </div>
+</mapa-miast>
+
+<script>
+  class MapaMiast extends HTMLElement {
+    connectedCallback() {
+      const piny = this.querySelectorAll<HTMLButtonElement>('.pin');
+      piny.forEach((pin) =>
+        pin.addEventListener('click', () => {
+          piny.forEach((p) => {
+            p.classList.toggle('pin-on', p === pin);
+            p.setAttribute('aria-pressed', String(p === pin));
+          });
+          this.querySelectorAll<HTMLElement>('[data-pole]').forEach((el) => {
+            const wartosc = pin.dataset[el.dataset.pole!]!;
+            el.textContent = wartosc;
+            if (el instanceof HTMLAnchorElement) el.href = `mailto:${wartosc}`;
+          });
+        }),
+      );
+    }
+  }
+  customElements.define('mapa-miast', MapaMiast);
+</script>

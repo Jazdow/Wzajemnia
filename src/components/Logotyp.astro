@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { Logotyp } from '../data/logotypy';
+import type { Jezyk } from '../i18n/jezyki';
+
+interface Props {
+  logotyp: Logotyp;
+  jezyk: Jezyk;
+  wysokosc: number;
+  /** Kopia w ruchomym pasku: niewidoczna dla czytników i klawiatury. */
+  kopia?: boolean;
+}
+const { logotyp, jezyk, wysokosc, kopia = false } = Astro.props;
+const { plik } = logotyp;
+const alt = kopia ? '' : logotyp.nazwa[jezyk];
+const styl = `height: ${wysokosc}px`;
+---
+
+<a href={logotyp.adres} target="_blank" rel="noopener" tabindex={kopia ? -1 : undefined} aria-hidden={kopia ? 'true' : undefined}>
+  {plik.format === 'svg' ? <img src={plik.src} width={plik.width} height={plik.height} alt={alt} style={styl} loading="lazy" /> : <Image src={plik} alt={alt} style={styl} />}
+</a>
