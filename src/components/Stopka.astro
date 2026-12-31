@@ -52,6 +52,8 @@ const logotypy = [
       <a href={adres('projekty', jezyk)}>{t.sprawozdania}</a>
       <a href={adres('regulamin', jezyk)}>{t.regulamin}</a>
       <a href={adres('licencja', jezyk)}>{t.licencja}</a>
+      {/* Zwykły HTML w `public/`, poza Astro. */}
+      <a href="/kulturalne-centrum-samopomocy/" hreflang="pl">{t.archiwum}</a>
       {/* Link i jego treść to warunek darmowego planu Netlify dla projektów open source. */}
       <a href="https://www.netlify.com" lang="en">This site is powered by Netlify</a>
     </div>

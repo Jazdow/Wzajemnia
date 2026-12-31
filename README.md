@@ -23,6 +23,7 @@ npm run build    # gotowa strona w katalogu dist/
 | Style wspólne i style podstron | `src/styles/global.css`, `src/styles/strony/` |
 | Zdjęcia i logotypy | `src/assets/` |
 | PDF-y i film | `public/pliki/`, `public/film/` |
+| Archiwalna strona (zwykły HTML) | `public/kulturalne-centrum-samopomocy/` |
 | Napisy do filmu | `src/data/napisy/` |
 | Daty i telefon w deklaracji dostępności | `src/data/dostepnosc.ts` |
 

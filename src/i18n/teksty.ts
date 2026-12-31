@@ -29,6 +29,7 @@ export interface Teksty {
     sprawozdania: string;
     regulamin: string;
     licencja: string;
+    archiwum: string;
   };
 }
 
@@ -156,6 +157,7 @@ export const teksty: Record<Jezyk, Teksty> = {
       sprawozdania: 'Sprawozdania',
       regulamin: 'Regulamin darowizn',
       licencja: 'Licencja: kod MIT, treści CC BY-NC-SA 4.0',
+      archiwum: 'Archiwalna strona',
     },
   },
   en: {
@@ -281,6 +283,7 @@ export const teksty: Record<Jezyk, Teksty> = {
       sprawozdania: 'Reports',
       regulamin: 'Donation terms',
       licencja: 'Licence: code MIT, content CC BY-NC-SA 4.0',
+      archiwum: 'Archived website (in Polish)',
     },
   },
   ua: {
@@ -406,6 +409,7 @@ export const teksty: Record<Jezyk, Teksty> = {
       sprawozdania: 'Звіти',
       regulamin: 'Правила надання внесків',
       licencja: 'Ліцензія: код MIT, тексти CC BY-NC-SA 4.0',
+      archiwum: 'Архівний сайт (польською)',
     },
   },
 };
