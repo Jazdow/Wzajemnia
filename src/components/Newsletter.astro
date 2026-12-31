@@ -1,5 +1,5 @@
 ---
-import type { Jezyk } from '../i18n/jezyki';
+import { adres, type Jezyk } from '../i18n/jezyki';
 import Formularz from './Formularz.astro';
 
 /** Zapis na newsletter. Slot: podziękowanie po wysłaniu. */
@@ -12,18 +12,20 @@ interface Props {
 }
 const { id, jezyk, przyklad, pionowo = false } = Astro.props;
 const t = {
-  pl: { email: 'Adres e-mail', zapisz: 'Zapisz mnie' },
-  en: { email: 'Email address', zapisz: 'Sign me up' },
-  ua: { email: 'Електронна адреса', zapisz: 'Підписатися' },
+  pl: { email: 'Adres e-mail', zapisz: 'Zapisz mnie', nota: 'Użyjemy adresu tylko do wysyłki listu. Wypiszesz się w każdej chwili.', polityka: 'Polityka prywatności' },
+  en: { email: 'Email address', zapisz: 'Sign me up', nota: 'We will use your address only to send the letter. You can unsubscribe at any time.', polityka: 'Privacy policy' },
+  ua: { email: 'Електронна адреса', zapisz: 'Підписатися', nota: 'Ми використаємо адресу лише для надсилання листа. Відписатися можна будь-коли.', polityka: 'Політика конфіденційності' },
 }[jezyk];
 ---
 
 <Formularz nazwa="newsletter" jezyk={jezyk} class={pionowo ? 'pionowo' : undefined}>
   <div><label for={id}>{t.email}</label><input id={id} name="email" type="email" autocomplete="email" placeholder={przyklad} required /></div>
   <button class="btn" type="submit">{t.zapisz}</button>
+  <p slot="nota" class="nota">{t.nota} <a href={adres('prywatnosc', jezyk)}>{t.polityka}</a></p>
   <p slot="sukces" class:list={{ lead: !pionowo }}><strong><slot /></strong></p>
 </Formularz>
 
 <style is:global>
   form.pionowo { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  .dz .nota { font-size: 16px; margin-top: 14px; }
 </style>

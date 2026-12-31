@@ -17,13 +17,20 @@ const sciezki = {
   wesprzyj: 'wesprzyj',
   mecenasi: 'mecenasi',
   kontakt: 'kontakt',
+  regulamin: 'regulamin-darowizn',
+  prywatnosc: 'polityka-prywatnosci',
+  licencja: 'licencja',
+  deklaracja: 'deklaracja-dostepnosci',
 };
 
 export type KluczStrony = keyof typeof sciezki;
 
-/** Adres strony w danym języku, np. `adres('grupy', 'en')` to `/en/grupy`. */
+/**
+ * Adres strony w danym języku, np. `adres('grupy', 'en')` to `/en/grupy/`.
+ * Ukośnik na końcu jest potrzebny: bez niego Netlify przekierowuje.
+ */
 export function adres(strona: KluczStrony, jezyk: Jezyk): string {
-  return '/' + [jezyk === 'pl' ? '' : jezyk, sciezki[strona]].filter(Boolean).join('/');
+  return '/' + [jezyk === 'pl' ? '' : jezyk, sciezki[strona]].filter(Boolean).map((c) => `${c}/`).join('');
 }
 
 /** Kod dla atrybutu `lang`: ukraiński to `uk`, nie `ua`. */

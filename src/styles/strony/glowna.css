@@ -88,6 +88,11 @@
 .hero-f .orn{width:57%;left:35%;top:22%}
 }
 
+/* Na wąskiej okładce podpis musi się zmieścić pod przyciskiem odtwarzania. */
+@media (max-width:1100px){.film-p strong{font-size:18px;line-height:1.25;margin-bottom:4px}.dz .film .film-p{padding:40px 20px 16px;font-size:15px}}
+@media (max-width:599px){.film-p strong{font-size:17px}.film .graj,.film:hover .graj{top:32%;transform:scale(.7)}}
+@media (max-width:360px){.film-p strong{font-size:16px}.film .graj,.film:hover .graj{top:27%;transform:scale(.6)}}
+
 /*ciasniej na szerokim*/
 @media (min-width:1021px){.hero-g{padding-top:76px;padding-bottom:108px}.sek{padding-top:92px;padding-bottom:92px}}
 

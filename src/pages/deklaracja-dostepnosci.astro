@@ -1,0 +1,91 @@
+---
+import { deklaracja as d, slownie } from '../data/dostepnosc';
+import Strona from '../layouts/Strona.astro';
+import '../styles/strony/regulamin.css';
+---
+
+{/* Identyfikatory `a11y-…` i część zdań narzuca wzór rządowy. Nie zmieniaj ich. */}
+<Strona jezyk="pl" strona="deklaracja" tytul="Deklaracja dostępności | Wzajemnia" opis="Jak ze strony wzajemnia.pl mogą korzystać osoby z niepełnosprawnościami.">
+<section class="bez">
+<div class="wrap reg-n">
+<p class="okr"><a href="/">Strona główna</a> / Deklaracja dostępności</p>
+<h1>Deklaracja dostępności</h1>
+<p class="lead">Jak ze strony wzajemnia.pl mogą korzystać osoby z&nbsp;niepełnosprawnościami.</p>
+</div>
+</section>
+
+<div class="wrap sek reg">
+<section id="a11y-wstep">
+<p><span id="a11y-podmiot">Związek Stowarzyszeń Wolny Jazdów</span> zobowiązuje się zapewnić dostępność swojej strony internetowej zgodnie z&nbsp;przepisami ustawy z&nbsp;dnia 4 kwietnia 2019 r. o&nbsp;dostępności cyfrowej stron internetowych i&nbsp;aplikacji mobilnych podmiotów publicznych.</p>
+<p>Deklaracja dostępności dotyczy strony internetowej <a id="a11y-url" href="https://wzajemnia.pl">wzajemnia.pl</a>. Wzajemnię prowadzi Związek.</p>
+{d.publikacja && <p>Data publikacji strony internetowej: <time id="a11y-data-publikacja" datetime={d.publikacja}>{slownie(d.publikacja, 'pl')}</time></p>}
+{d.aktualizacja && <p>Data ostatniej istotnej aktualizacji: <time id="a11y-data-aktualizacja" datetime={d.aktualizacja}>{slownie(d.aktualizacja, 'pl')}</time></p>}
+</section>
+<section aria-labelledby="stan">
+<h2 id="stan">Stan dostępności cyfrowej</h2>
+<p id="a11y-status">Ta strona internetowa jest częściowo zgodna z&nbsp;załącznikiem do ustawy z&nbsp;dnia 4 kwietnia 2019 r. o&nbsp;dostępności cyfrowej stron internetowych i&nbsp;aplikacji mobilnych podmiotów publicznych z&nbsp;powodu niezgodności i&nbsp;wyłączeń wymienionych poniżej.</p>
+</section>
+<section aria-labelledby="niedostepne">
+<h2 id="niedostepne">Niedostępne treści</h2>
+<h3>Niezgodność z&nbsp;załącznikiem</h3>
+<ul>
+<li>Film na stronie głównej nie ma audiodeskrypcji. Ma napisy, a&nbsp;pod filmem jest jego tekst z&nbsp;opisem tego, co widać.</li>
+<li>Dwa przewodniki PDF na podstronie „Wzajemnia u&nbsp;Ciebie” nie mają znaczników dla czytników ekranu. Napisz do nas, jeśli potrzebujesz ich treści w&nbsp;innej formie.</li>
+</ul>
+<h3>Treści nieobjęte przepisami</h3>
+<ul>
+<li>Mapa miast i&nbsp;mapka dojazdu. Adres, przystanki i&nbsp;kontakty podajemy też tekstem.</li>
+<li>Strony i&nbsp;formularze innych firm, do których prowadzą nasze linki, np. Formularze Google i&nbsp;Facebook. Nie mamy wpływu na ich dostępność. Jeśli formularz zapisu sprawia Ci trudność, zapisz się mailem.</li>
+</ul>
+</section>
+<section aria-labelledby="ulatwienia">
+<h2 id="ulatwienia">Ułatwienia na stronie</h2>
+<ul>
+<li>Przycisk „Ułatwienia dostępu” na górze każdej strony powiększa tekst, włącza wysoki kontrast i&nbsp;podkreśla linki.</li>
+<li>Całą stronę obsłużysz klawiaturą. Pierwszy link przenosi od razu do treści.</li>
+<li>Animacje wyłączają się, jeśli masz tak ustawione w&nbsp;systemie. Ruchome logotypy zatrzymasz przyciskiem.</li>
+</ul>
+<h3>Skróty klawiaturowe</h3>
+<p>Strona nie ma własnych skrótów. Działają standardowe skróty przeglądarki.</p>
+</section>
+<section aria-labelledby="przygotowanie">
+<h2 id="przygotowanie">Przygotowanie deklaracji</h2>
+{d.sporzadzenie && <p>Deklarację sporządzono dnia: <time id="a11y-data-sporzadzenie" datetime={d.sporzadzenie}>{slownie(d.sporzadzenie, 'pl')}</time></p>}
+{d.przeglad && <p>Data ostatniego przeglądu deklaracji: <time id="a11y-data-przeglad" datetime={d.przeglad}>{slownie(d.przeglad, 'pl')}</time></p>}
+<p id="a11y-ocena">Deklarację sporządzono na podstawie samooceny przeprowadzonej przez podmiot publiczny.</p>
+<p>Wszystkie podstrony sprawdziliśmy programem axe-core. Ręcznie sprawdziliśmy obsługę klawiaturą, widoczność fokusu, powiększenie, odstępy w&nbsp;tekście i&nbsp;opisy zdjęć. Strony nie testowały jeszcze osoby, które na co dzień używają czytników ekranu.</p>
+</section>
+<section aria-labelledby="kontakt-dostepnosc">
+<h2 id="kontakt-dostepnosc">Informacje zwrotne i&nbsp;dane kontaktowe</h2>
+<p>Coś na stronie jest dla Ciebie niedostępne? Napisz do <span id="a11y-kontakt">zespołu Wzajemni</span>: <a id="a11y-email" href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>.</p>
+{d.telefon && <p>Telefon: <a id="a11y-telefon" href={`tel:${d.telefon.replaceAll(' ', '')}`}>{d.telefon}</a></p>}
+<p>Adres: Związek Stowarzyszeń Wolny Jazdów, ul. Jazdów 10/5, 00-467 Warszawa.</p>
+<p>W&nbsp;zgłoszeniu podaj:</p>
+<ul>
+<li>swoje dane kontaktowe i&nbsp;to, jak mamy odpowiedzieć,</li>
+<li>adres strony, na której jest problem,</li>
+<li>na czym polega problem i&nbsp;jaka forma byłaby dla Ciebie wygodna.</li>
+</ul>
+<div id="a11y-procedura">
+<h3>Obsługa wniosków i&nbsp;skarg</h3>
+<p>Odpowiemy jak najszybciej, najpóźniej w&nbsp;ciągu 7 dni od zgłoszenia.</p>
+<p>Jeśli potrzebujemy więcej czasu, napiszemy dlaczego i&nbsp;podamy nowy termin. Nie będzie dłuższy niż 2 miesiące od zgłoszenia.</p>
+<p>Jeśli nie możemy poprawić danej treści, zaproponujemy inny sposób dostępu do niej.</p>
+<p>Jeśli odmówimy albo nasza propozycja Ci nie odpowiada, możesz złożyć skargę do Zarządu Związku: <a href="mailto:wolny@jazdow.pl">wolny@jazdow.pl</a> lub listem na adres powyżej. Możesz też zwrócić się do <a href="https://bip.brpo.gov.pl/" target="_blank" rel="noopener">Rzecznika Praw Obywatelskich</a>.</p>
+</div>
+</section>
+<section aria-labelledby="pozostale">
+<h2 id="pozostale">Pozostałe informacje</h2>
+<div id="a11y-architektura">
+<h3>Dostępność architektoniczna</h3>
+<p>Siedziba Związku i&nbsp;Wzajemni to domek Sołectwo, ul. Jazdów 10/5, 00-467 Warszawa. To drewniany domek z&nbsp;lat czterdziestych.</p>
+<p>Kilka domków na Jazdowie jest dostępnych: można do nich wjechać wózkiem i&nbsp;mają toaletę dla osób z&nbsp;niepełnosprawnościami. Jeśli tego potrzebujesz, zorganizujemy spotkanie w&nbsp;takim domku.</p>
+<p>Przed pierwszą wizytą napisz na <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>, czego potrzebujesz, np. wejścia bez progu. Opiszemy, jak jest na miejscu. Dojazd i&nbsp;przystanki są na stronie <a href="/kontakt/#dojazd">Kontakt</a>.</p>
+</div>
+<div id="a11y-komunikacja">
+<h3>Dostępność komunikacyjno-informacyjna</h3>
+<p>Możesz do nas pisać mailem i&nbsp;przez <a href="/kontakt/">formularz kontaktowy</a>. Jeśli potrzebujesz tłumacza polskiego języka migowego, napisz na <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a> przed spotkaniem. Ustalimy, co jest możliwe.</p>
+</div>
+</section>
+</div>
+</Strona>

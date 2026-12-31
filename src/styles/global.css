@@ -1,5 +1,6 @@
 body { margin: 0; }
 [hidden] { display: none !important; }
+.ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Atrybuty width i height rezerwują miejsce, a o rozmiarze decydują style. */
 :where(.dz img[width]) { width: auto; height: auto; }
 .skip { position: absolute; left: -9999px; top: 0; z-index: 50; padding: 14px 22px; background: #fff; border-radius: 0 0 12px 0; font-weight: 800; }
@@ -30,7 +31,9 @@ main:focus { outline: none; }
 .dz .okr{font-size:15px;color:#5B4E6E}.dz .okr a{color:#291D46}
 .pil{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:16px;border:2px solid #291D46;font-size:15px;font-weight:700;line-height:1.2;box-sizing:border-box;white-space:nowrap}
 .pil-f{background:#6A4D8F;border-color:#6A4D8F;color:#fff}
-.dz :focus-visible{outline:3px solid #6A4D8F;outline-offset:3px}
+/* Dwa kolory: fioletowy obrys widać na jasnym tle, a biały pasek na ciemnym. */
+.dz :focus-visible{outline:3px solid #6A4D8F;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.dz.hc :focus-visible{outline-color:#ffe600}
 .dz input,.dz select,.dz textarea{font:inherit;font-weight:500;padding:13px 16px;border:2px solid #9C6B60;border-radius:12px;min-height:58px;box-sizing:border-box;width:100%;background:#fff;color:#291D46}
 .dz textarea{line-height:1.5}
 .dz label{font-weight:800;font-size:16px;display:block;margin-bottom:6px}
@@ -53,14 +56,16 @@ main:focus { outline: none; }
 .dd>a .strz,.dd-b .strz{width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);box-sizing:border-box;flex:none}
 .dd-list{display:none;position:absolute;left:-18px;top:100%;min-width:280px;flex-direction:column;background:#fff;border-radius:18px;padding:12px 0;z-index:20;box-shadow:0 0 0 1px #E0D3E8,0 18px 40px rgba(41,29,70,.18)}
 .dd-right .dd-list{left:auto;right:0}
-.dd:hover .dd-list,.dd:has(:focus-visible) .dd-list{display:flex}
-@media (hover:none){.dd:has(.dd-b:focus) .dd-list{display:flex}.dd-right>a .strz{display:none}}
+.dd-on .dd-list,.dd-right:not(.dd-off):has(:focus-visible) .dd-list{display:flex}
+@media (hover:hover){.dd:not(.dd-off):hover .dd-list{display:flex}}
+@media (hover:none){.dd-right>a .strz{display:none}}
 .dz .dd .dd-list a{display:flex;align-items:center;min-height:44px;padding:0 22px;text-decoration:none;font-weight:600;font-size:17px;color:#291D46}
 .dz .dd .dd-list a:hover{background:#F4EBEA;color:#6A4D8F}
 .men-btn{display:none;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid #291D46;background:#fff;color:#291D46;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 .men{display:none}
 .dz .men-w{display:none}
-main [id]{scroll-margin-top:128px}
+/* Przyklejony nagłówek nie zasłania celu odnośnika ani elementu z fokusem. */
+html{scroll-padding-top:128px}
 .sos{background:#fff;border-top:6px solid #E25C51}
 .sos .wrap{padding-top:44px;padding-bottom:52px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px 64px;align-items:center}
 .sos .disp{font-size:clamp(28px,2.8vw,36px);line-height:1.08;letter-spacing:-.012em}

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Po ustaleniu domeny dodaj tu `site: 'https://…'`. Wtedy strony dostaną też
-// adres kanoniczny i odnośniki do wersji językowych dla wyszukiwarek.
 export default defineConfig({
+  // Z tej domeny powstają adresy kanoniczne i odnośniki do wersji językowych.
+  site: 'https://wzajemnia.pl',
   devToolbar: { enabled: false },
 });

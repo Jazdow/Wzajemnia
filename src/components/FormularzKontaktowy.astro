@@ -1,6 +1,6 @@
 ---
 import { EMAIL } from '../data/kontakt';
-import type { Jezyk } from '../i18n/jezyki';
+import { adres, type Jezyk } from '../i18n/jezyki';
 import Formularz from './Formularz.astro';
 
 interface Props { jezyk: Jezyk }
@@ -61,8 +61,7 @@ const t = {
     <p class="muted" id="k-msg-opis" style="margin: 0 0 8px; font-size: 16px">{t.podpowiedz}</p>
     <textarea id="k-msg" name="wiadomosc" rows="6" style="min-height: 180px" aria-describedby="k-msg-opis" required></textarea>
   </div>
-  {/* Adres polityki prywatności do uzupełnienia, gdy powstanie podstrona. */}
-  <div class="zgo"><input id="k-rodo" name="zgoda" value="tak" type="checkbox" required /><label for="k-rodo">{t.zgoda} <a href="#">{t.polityka}</a></label></div>
+  <div class="zgo"><input id="k-rodo" name="zgoda" value="tak" type="checkbox" required /><label for="k-rodo">{t.zgoda} <a href={adres('prywatnosc', jezyk)}>{t.polityka}</a></label></div>
   <button class="btn" type="submit" style="align-self: flex-start">{t.wyslij}</button>
   <p>{t.pilne} <a href="#kryzys">{t.numery}</a>.</p>
   <div slot="sukces" style="display: flex; flex-direction: column; gap: 14px; margin-top: 24px">

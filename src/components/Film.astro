@@ -1,18 +1,70 @@
 ---
 import kadr from '../assets/zdjecia/film-kadr.jpg';
+import napisyPl from '../data/napisy/pl.vtt?url&no-inline';
+import napisyEn from '../data/napisy/en.vtt?url&no-inline';
+import napisyUa from '../data/napisy/ua.vtt?url&no-inline';
+import trescPl from '../data/napisy/pl.vtt?raw';
+import trescEn from '../data/napisy/en.vtt?raw';
+import trescUa from '../data/napisy/ua.vtt?raw';
+import { jezyki, type Jezyk } from '../i18n/jezyki';
 import Zdjecie from './Zdjecie.astro';
 
-/** Plik filmu pobiera się dopiero po kliknięciu. Slot: podpis na okładce. */
-interface Props { odtworz: string; opis: string }
-const { odtworz, opis } = Astro.props;
+/**
+ * Plik filmu pobiera się dopiero po kliknięciu. Slot: podpis na okładce.
+ * Napisy są w `src/data/napisy/`. Z tych samych plików powstaje tekst filmu pod spodem.
+ */
+interface Props { jezyk: Jezyk; opis: string }
+const { jezyk, opis } = Astro.props;
+
+const napisy = { pl: napisyPl, en: napisyEn, ua: napisyUa };
+const t = {
+  pl: {
+    odtworz: 'Odtwórz film.',
+    tekst: 'Przeczytaj tekst filmu',
+    obraz: 'Osoby z grup opowiadają o spotkaniach w domkach i w ogrodzie na Jazdowie. Między wypowiedziami widać rozmowy przy stole i na kanapie, drewniany domek i rośliny w ogrodzie.',
+    koniec: 'Na końcu pojawia się plansza: „W 2025 roku działało u nas 10 grup samopomocowych: grupa kobiet 50+, grupa dla kobiet z doświadczeniem migracji, Białoruski Chór Recha, grupa wsparcia dla osób z ADHD i AuDHD, grupa kobiet w okresie menopauzy, 3 grupy osób z doświadczeniem kryzysu psychicznego, grupa wsparcia dla osób z Ukrainy, grupa zdrowiejących uzależnionych, grupa mam małych dzieci”. Potem widać logotypy: Wolny Jazdów, a pod napisem „Wspierają nas” Warszawa, BORIS i Fundacja Stocznia. Realizacja filmu: Blue Raven Visual Arts.',
+  },
+  en: {
+    odtworz: 'Play the film.',
+    tekst: 'Read the text of the film',
+    obraz: 'People from the groups talk about their meetings in the wooden houses and the garden at Jazdów. Between their stories we see people talking at a table and on a sofa, a wooden house and plants in the garden.',
+    koniec: 'At the end there is a text on the screen: “In 2025 we had 10 self-help groups: a group for women over 50, a group for women with experience of migration, the Belarusian Recha Choir, a support group for people with ADHD and AuDHD, a group for women in menopause, 3 groups for people with experience of a mental health crisis, a support group for people from Ukraine, a group for people recovering from addiction, a group for mothers of small children”. Then we see logos: Wolny Jazdów and, under the words “We are supported by”, Warsaw, BORIS and Fundacja Stocznia. Film made by Blue Raven Visual Arts.',
+  },
+  ua: {
+    odtworz: 'Увімкнути фільм.',
+    tekst: 'Прочитати текст фільму',
+    obraz: 'Люди з груп розповідають про зустрічі в будиночках і в саду на Яздові. Між розповідями видно розмови за столом і на дивані, дерев’яний будиночок і рослини в саду.',
+    koniec: 'Наприкінці з’являється текст: «У 2025 році в нас діяло 10 груп самодопомоги: група жінок 50+, група для жінок із досвідом міграції, Білоруський хор Recha, група підтримки для людей із РДУГ та AuDHD, група жінок у період менопаузи, 3 групи людей із досвідом психічної кризи, група підтримки для людей з України, група людей, які одужують від залежності, група мам маленьких дітей». Потім видно логотипи: Wolny Jazdów, а під написом «Нас підтримують» Варшава, BORIS і Fundacja Stocznia. Створення фільму: Blue Raven Visual Arts.',
+  },
+}[jezyk];
+
+/** Łączy kolejne napisy tej samej osoby w jedną wypowiedź. */
+const wypowiedzi: { kto: string; tekst: string }[] = [];
+for (const blok of { pl: trescPl, en: trescEn, ua: trescUa }[jezyk].split('\n\n').slice(1)) {
+  const m = blok.split('\n').slice(1).join(' ').trim().match(/^<v ([^>]+)>(.*)$/);
+  if (!m) continue;
+  const ostatnia = wypowiedzi.at(-1);
+  if (ostatnia?.kto === m[1]) ostatnia.tekst += ` ${m[2]}`;
+  else wypowiedzi.push({ kto: m[1], tekst: m[2] });
+}
 ---
 
-<button type="button" class="film" aria-label={odtworz}>
+<button type="button" class="film">
   <Zdjecie class="foto" src={kadr} alt="" />
   <span class="graj tylko-ozdoba" aria-hidden="true"></span>
-  <span class="film-p"><slot /></span>
+  <span class="film-p"><span class="ukryte">{t.odtworz} </span><slot /></span>
 </button>
-<template><video class="film-v" src="/film/wzajemnia.mp4" poster={kadr.src} controls autoplay playsinline aria-label={opis}></video></template>
+<template>
+  <video class="film-v" src="/film/wzajemnia.mp4" poster={kadr.src} controls autoplay playsinline aria-label={opis}>
+    {jezyki.map((j) => <track kind={j.kod === 'pl' ? 'captions' : 'subtitles'} src={napisy[j.kod]} srclang={j.lang} label={j.nazwa} default={j.kod === jezyk} />)}
+  </video>
+</template>
+<details class="film-t">
+  <summary>{t.tekst}</summary>
+  <p>{t.obraz}</p>
+  {wypowiedzi.map((w) => <p><strong>{w.kto}:</strong> {w.tekst}</p>)}
+  <p>{t.koniec}</p>
+</details>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('button.film').forEach((przycisk) => {
@@ -24,3 +76,9 @@ const { odtworz, opis } = Astro.props;
     });
   });
 </script>
+
+<style>
+  .film-t { margin-top: 16px; }
+  .film-t summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .film-t p { margin-top: 12px; font-size: 17px; }
+</style>

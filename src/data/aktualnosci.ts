@@ -42,7 +42,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Grupy i nabory',
       tytul: 'Kończymy rok: 13 grup i ponad 250 osób',
       zajawka: 'Tyle grup spotyka się teraz regularnie na Jazdowie. Są wśród nich osoby z ADHD i AuDHD, rodzice, seniorki, grupa 40+, uchodźczynie z Ukrainy i chór kobiet z Białorusi. Dziękujemy wszystkim, którzy tworzyli z nami Wzajemnię.',
-      adres: '/grupy',
+      adres: '/grupy/',
     },
     {
       zdjecie: zeszyt,
@@ -50,7 +50,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Szkolenia',
       tytul: 'Trzy bezpłatne warsztaty dla instytucji',
       zajawka: 'Dwa razy na Jazdowie i raz w Krakowie pokażemy, jak działa Wzajemnia i od czego zacząć u siebie. Zapraszamy biblioteki, domy kultury i inne instytucje. Zapisy trwają, liczba miejsc jest ograniczona.',
-      adres: '/instytucje#szkolenia',
+      adres: '/instytucje/#szkolenia',
     },
     {
       zdjecie: mieta,
@@ -68,7 +68,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Grupy i nabory',
       tytul: 'Grupa dla rodziców dzieci i młodzieży w kryzysie psychicznym czeka na nowe osoby',
       zajawka: 'W grudniu spotkaliśmy się, żeby porozmawiać o zdrowiu psychicznym dzieci i młodzieży. Grupa rodziców działa dalej i można do niej dołączyć.',
-      adres: '/grupy',
+      adres: '/grupy/',
     },
     {
       zdjecie: ksiazki,
@@ -76,7 +76,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Konferencje i wystąpienia',
       tytul: 'Wzajemnia na Kongresie Bibliotek',
       zajawka: 'Na 17. Kongresie Bibliotek rozmawialiśmy z bibliotekarkami i bibliotekarzami z całej Polski o tym, jak otworzyć u siebie miejsce dla grup wzajemnego wsparcia. Po kongresie wysłaliśmy chętnym nasz podręcznik.',
-      adres: '/instytucje#wiedza',
+      adres: '/instytucje/#wiedza',
     },
     {
       zdjecie: komunikacja,
@@ -101,7 +101,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Wzajemnia w Polsce',
       tytul: 'Osiem bibliotek sprawdziło Wzajemnię u siebie',
       zajawka: 'Miało powstać 9 grup, działało od 12 do 14, a przyszło na nie od 120 do 140 osób. Najczęściej spotykały się mamy dzieci neuroróżnorodnych i z niepełnosprawnością. Większość bibliotek prowadzi grupy dalej.',
-      adres: '/instytucje#gdzie',
+      adres: '/instytucje/#gdzie',
     },
     {
       zdjecie: welna,
@@ -110,7 +110,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Projekty i dotacje',
       tytul: 'Rusza projekt w programie NOWEFIO',
       zajawka: 'Do listopada 2027 roku rozwijamy grupy na Jazdowie dzięki dotacji Narodowego Instytutu Wolności. Z tych środków powstała też ta strona.',
-      adres: '/projekty',
+      adres: '/projekty/',
     },
   ],
   en: [
@@ -130,7 +130,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Groups',
       tytul: 'The year in numbers: 13 groups and over 250 people',
       zajawka: 'This is how many groups now meet regularly at Jazdów. They include people with ADHD and AuDHD, parents, older women, the 40+ group, refugee women from Ukraine and a choir of women from Belarus. Thank you to everyone who created Wzajemnia with us.',
-      adres: '/en/grupy',
+      adres: '/en/grupy/',
     },
     {
       zdjecie: zeszyt,
@@ -138,7 +138,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Training',
       tytul: 'Three free workshops for institutions',
       zajawka: 'Twice at Jazdów and once in Kraków, we will show how Wzajemnia works and where to start. Libraries, cultural centres and other institutions are welcome. Sign-up is open, places are limited.',
-      adres: '/en/instytucje#szkolenia',
+      adres: '/en/instytucje/#szkolenia',
     },
     {
       zdjecie: mieta,
@@ -156,7 +156,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Groups',
       tytul: 'The group for parents of children and teenagers in a mental health crisis welcomes new people',
       zajawka: 'In December we met to talk about the mental health of children and teenagers. The parents’ group continues and you can join it.',
-      adres: '/en/grupy',
+      adres: '/en/grupy/',
     },
     {
       zdjecie: ksiazki,
@@ -164,7 +164,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Conferences and talks',
       tytul: 'Wzajemnia at the Congress of Libraries',
       zajawka: 'At the 17th Congress of Libraries we talked with librarians from all over Poland about how to open a place for peer support groups. After the congress we sent our handbook to those who asked for it.',
-      adres: '/en/instytucje#wiedza',
+      adres: '/en/instytucje/#wiedza',
     },
     {
       zdjecie: komunikacja,
@@ -189,7 +189,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Wzajemnia across Poland',
       tytul: 'Eight libraries tried out Wzajemnia',
       zajawka: 'The plan was for 9 groups, between 12 and 14 were active, and 120 to 140 people came. Most often these were mothers of neurodivergent children and children with disabilities. Most of the libraries are continuing their groups.',
-      adres: '/en/instytucje#gdzie',
+      adres: '/en/instytucje/#gdzie',
     },
     {
       zdjecie: welna,
@@ -198,7 +198,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Projects and grants',
       tytul: 'Our NOWEFIO project begins',
       zajawka: 'Until November 2027 we are developing the groups at Jazdów with a grant from the National Freedom Institute. This website was also made with these funds.',
-      adres: '/en/projekty',
+      adres: '/en/projekty/',
     },
   ],
   ua: [
@@ -218,7 +218,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Групи та набори',
       tytul: 'Завершуємо рік: 13 груп і понад 250 людей',
       zajawka: 'Саме стільки груп зараз регулярно зустрічається на Яздові. Серед них люди з РДУГ та AuDHD, батьки, старші жінки, група 40+, біженки з України та хор жінок із Білорусі. Дякуємо всім, хто творив Wzajemnia разом із нами.',
-      adres: '/ua/grupy',
+      adres: '/ua/grupy/',
     },
     {
       zdjecie: zeszyt,
@@ -226,7 +226,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Навчання',
       tytul: 'Три безкоштовні воркшопи для установ',
       zajawka: 'Двічі на Яздові та один раз у Кракові ми покажемо, як працює Wzajemnia і з чого почати у себе. Запрошуємо бібліотеки, будинки культури та інші установи. Запис триває, кількість місць обмежена.',
-      adres: '/ua/instytucje#szkolenia',
+      adres: '/ua/instytucje/#szkolenia',
     },
     {
       zdjecie: mieta,
@@ -244,7 +244,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Групи та набори',
       tytul: 'Група для батьків дітей і молоді у психічній кризі чекає на нових людей',
       zajawka: 'У грудні ми зустрілися, щоб поговорити про психічне здоров’я дітей і молоді. Група батьків працює далі, і до неї можна приєднатися.',
-      adres: '/ua/grupy',
+      adres: '/ua/grupy/',
     },
     {
       zdjecie: ksiazki,
@@ -252,7 +252,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Конференції та виступи',
       tytul: 'Wzajemnia на Конгресі бібліотек',
       zajawka: 'На 17-му Конгресі бібліотек ми говорили з бібліотекарками та бібліотекарями з усієї Польщі про те, як відкрити у себе місце для груп взаємної підтримки. Після конгресу ми надіслали охочим наш посібник.',
-      adres: '/ua/instytucje#wiedza',
+      adres: '/ua/instytucje/#wiedza',
     },
     {
       zdjecie: komunikacja,
@@ -277,7 +277,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Wzajemnia в Польщі',
       tytul: 'Вісім бібліотек випробували Wzajemnia у себе',
       zajawka: 'Планували створити 9 груп, діяло від 12 до 14, а прийшло до них від 120 до 140 людей. Найчастіше зустрічалися мами нейровідмінних дітей і дітей з інвалідністю. Більшість бібліотек ведуть групи далі.',
-      adres: '/ua/instytucje#gdzie',
+      adres: '/ua/instytucje/#gdzie',
     },
     {
       zdjecie: welna,
@@ -286,7 +286,7 @@ export const aktualnosci: Record<Jezyk, Aktualnosc[]> = {
       dzial: 'Проєкти та гранти',
       tytul: 'Стартує проєкт у програмі NOWEFIO',
       zajawka: 'До листопада 2027 року ми розвиваємо групи на Яздові завдяки гранту Національного інституту свободи. За ці кошти створено і цей сайт.',
-      adres: '/ua/projekty',
+      adres: '/ua/projekty/',
     },
   ],
 };

@@ -1,15 +1,22 @@
 ---
-import type { Jezyk } from '../i18n/jezyki';
+import { adres, type Jezyk } from '../i18n/jezyki';
 
 /**
  * Wybór wpłaty. Drugi ekran to miejsce na bramkę płatności: operator nie jest
  * jeszcze wybrany, więc formularz niczego nie wysyła ani nie pobiera.
  */
+
+/** Zmień na `true`, gdy bramka będzie podłączona: formularz się odblokuje, a komunikat zniknie. */
+const AKTYWNY: boolean = false;
+
 interface Props { jezyk: Jezyk }
 const { jezyk } = Astro.props;
 const t = {
   pl: {
     tytul: 'Wpłać darowiznę',
+    akceptacja: ['Wpłacając, akceptujesz ', 'regulamin darowizn', '.'],
+    wkrotce: 'Ten formularz wkrótce będzie aktywny.',
+    przelew: ['Do tego czasu możesz nas wesprzeć ', 'przelewem tradycyjnym', '.'],
     miesiac: 'Co miesiąc', raz: 'Jednorazowo',
     coMiesiac: 'co miesiąc', jednorazowo: 'jednorazowo',
     kwota: 'Kwota', inna: 'Inna', twojaKwota: 'Twoja kwota w złotych',
@@ -22,6 +29,9 @@ const t = {
   },
   en: {
     tytul: 'Make a donation',
+    akceptacja: ['By donating, you accept the ', 'donation terms', '.'],
+    wkrotce: 'This form will be available soon.',
+    przelew: ['Until then, you can support us by ', 'bank transfer', '.'],
     miesiac: 'Monthly', raz: 'One-off',
     coMiesiac: 'every month', jednorazowo: 'once',
     kwota: 'Amount in Polish złoty (PLN)', inna: 'Other', twojaKwota: 'Your amount in złoty (PLN)',
@@ -34,6 +44,9 @@ const t = {
   },
   ua: {
     tytul: 'Зробити внесок',
+    akceptacja: ['Роблячи внесок, ви приймаєте ', 'правила надання внесків', '.'],
+    wkrotce: 'Ця форма незабаром запрацює.',
+    przelew: ['А поки що нас можна підтримати ', 'банківським переказом', '.'],
     miesiac: 'Щомісяця', raz: 'Одноразово',
     coMiesiac: 'щомісяця', jednorazowo: 'одноразово',
     kwota: 'Сума', inna: 'Інша', twojaKwota: 'Ваша сума у злотих',
@@ -56,36 +69,44 @@ const DOMYSLNA = 50;
 <wplata-wzajemni class="wid">
   <form class="kolumna" data-ekran="wybor">
     <h2>{t.tytul}</h2>
-    <div class="wyb" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
-      {czestotliwosci.map((c, i) => <button type="button" class:list={['op', { 'op-on': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-czestotliwosc={c.opis}>{c.tekst}</button>)}
-    </div>
-    <div role="group" aria-labelledby="w-kwoty">
-      <strong id="w-kwoty" style="display: block; font-size: 16px; margin-bottom: 8px">{t.kwota}</strong>
-      <div class="wyb" style="grid-template-columns: repeat(auto-fit, minmax(84px, 1fr))">
-        {kwoty.map((k) => <button type="button" class:list={['op', { 'op-on': k === DOMYSLNA }]} aria-pressed={k === DOMYSLNA ? 'true' : 'false'} data-kwota={k}>{k} zł</button>)}
-        <button type="button" class="op" aria-pressed="false" data-kwota="inna">{t.inna}</button>
+    {!AKTYWNY && <p class="wkrotce"><strong>{t.wkrotce}</strong> {t.przelew[0]}<a href="#przelew">{t.przelew[1]}</a>{t.przelew[2]}</p>}
+    <fieldset class="kolumna" disabled={!AKTYWNY}>
+      <div class="wyb" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+        {czestotliwosci.map((c, i) => <button type="button" class:list={['op', { 'op-on': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-czestotliwosc={c.opis}>{c.tekst}</button>)}
       </div>
-    </div>
-    <div data-inna hidden><label for="w-kwota">{t.twojaKwota}</label><input id="w-kwota" type="number" min="5" step="1" /></div>
-    <div><label for="w-mail">{t.email}</label><input id="w-mail" type="email" autocomplete="email" /></div>
-    <div class="zgo"><input id="w-news" type="checkbox" /><label for="w-news">{t.list}</label></div>
-    <div class="pod" aria-live="polite">{t.wplacasz} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</div>
-    <button type="submit" class="btn btn-zolty">{t.dalej}</button>
-    <p class="muted" style="font-size: 16px">{t.patronite[0]}<a href="https://patronite.pl/jazdow" target="_blank" rel="noopener">{t.patronite[1]}</a>{t.patronite[2]}</p>
+      <div role="group" aria-labelledby="w-kwoty">
+        <strong id="w-kwoty" style="display: block; font-size: 16px; margin-bottom: 8px">{t.kwota}</strong>
+        <div class="wyb" style="grid-template-columns: repeat(auto-fit, minmax(84px, 1fr))">
+          {kwoty.map((k) => <button type="button" class:list={['op', { 'op-on': k === DOMYSLNA }]} aria-pressed={k === DOMYSLNA ? 'true' : 'false'} data-kwota={k}>{k} zł</button>)}
+          <button type="button" class="op" aria-pressed="false" data-kwota="inna">{t.inna}</button>
+        </div>
+      </div>
+      <div data-inna hidden><label for="w-kwota">{t.twojaKwota}</label><input id="w-kwota" type="number" min="5" step="1" /></div>
+      <div><label for="w-mail">{t.email}</label><input id="w-mail" type="email" autocomplete="email" /></div>
+      <div class="zgo"><input id="w-news" type="checkbox" /><label for="w-news">{t.list}</label></div>
+      <div class="pod" aria-live="polite">{t.wplacasz} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</div>
+      <button type="submit" class="btn btn-zolty">{t.dalej}</button>
+    </fieldset>
+    <p class="muted" style="font-size: 16px">{t.patronite[0]}<a href="https://patronite.pl/jazdow" target="_blank" rel="noopener">{t.patronite[1]}</a>{t.patronite[2]} {t.akceptacja[0]}<a href={adres('regulamin', jezyk)}>{t.akceptacja[1]}</a>{t.akceptacja[2]}</p>
   </form>
-  <div class="kolumna platnosc" data-ekran="platnosc" hidden>
-    <h2 tabindex="-1">{t.bramka}</h2>
-    <p>{t.kwotaEtykieta} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</p>
-    <div class="ph" style="height: 220px">{t.ekran}</div>
-    <button type="button" class="btn2" data-wroc style="align-self: flex-start">{t.wroc}</button>
-  </div>
+  {
+    AKTYWNY && (
+      <div class="kolumna platnosc" data-ekran="platnosc" hidden>
+        <h2 tabindex="-1">{t.bramka}</h2>
+        <p>{t.kwotaEtykieta} <strong data-suma>{DOMYSLNA} zł</strong> <span data-jak>{t.coMiesiac}</span>.</p>
+        <div class="ph" style="height: 220px">{t.ekran}</div>
+        <button type="button" class="btn2" data-wroc style="align-self: flex-start">{t.wroc}</button>
+      </div>
+    )
+  }
 </wplata-wzajemni>
 
 <script>
   class WplataWzajemni extends HTMLElement {
     connectedCallback() {
       const wybor = this.querySelector<HTMLFormElement>('[data-ekran="wybor"]')!;
-      const platnosc = this.querySelector<HTMLElement>('[data-ekran="platnosc"]')!;
+      const platnosc = this.querySelector<HTMLElement>('[data-ekran="platnosc"]');
+      if (!platnosc) return; // Formularz zablokowany.
       const inna = this.querySelector<HTMLElement>('[data-inna]')!;
       const pole = inna.querySelector('input')!;
 
@@ -133,6 +154,11 @@ const DOMYSLNA = 50;
 
 <style>
   .kolumna { display: flex; flex-direction: column; gap: 24px; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  fieldset:disabled { opacity: .5; }
+  .dz fieldset:disabled :is(button, input, label) { cursor: not-allowed; }
+  fieldset:disabled .op, .dz fieldset:disabled .btn { pointer-events: none; }
+  .wkrotce { padding: 16px 20px; border-radius: 12px; background: #E0D3E8; }
   .platnosc { gap: 22px; }
   .platnosc h2:focus { outline: none; }
 </style>

@@ -33,6 +33,50 @@ import '../styles/strony/glowna.css';
 </div>
 </section>
 
+<section aria-labelledby="buduj">
+<div class="wrap sek bud">
+<div>
+<Film jezyk="pl" opis="Film: osoby z naszych grup opowiadają, co dają im spotkania">
+<strong>Co daje grupa? Posłuchaj osób z&nbsp;naszych grup</strong>Film, 3 min 21 s
+</Film>
+
+</div>
+<div class="stos" style="gap: 24px">
+<h2 id="buduj">Buduj z&nbsp;nami świat bez samotności</h2>
+<p>Udział w&nbsp;grupach jest bezpłatny i&nbsp;chcemy, żeby tak zostało. Twoja wpłata pomaga utrzymać miejsca spotkań na Jazdowie i&nbsp;otwierać nowe grupy.</p>
+<a class="btn btn-zolty" href="/wesprzyj/">Wesprzyj Wzajemnię</a>
+<a href="/wesprzyj/#procent" style="font-weight: 800">Przekaż 1,5% podatku</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="drzwi">
+<div class="wrap">
+<h2 id="drzwi" style="text-align: center; margin-bottom: clamp(48px, 5vw, 72px)">Czego szukasz?</h2>
+<div class="drz">
+<div class="dom" style="--k: 62%">
+<span class="dach tylko-ozdoba" style="background: #6A4D8F" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={spacerWOgrodzie} alt="Trzy osoby, widziane od tyłu, idą przez zielony ogród na Jazdowie" style="object-position: 50% 74%" /></div>
+<div class="dom-t lila">
+<h3>Interesuje mnie Wzajemnia na Jazdowie</h3>
+<p>Chcesz dołączyć do grupy albo założyć ją u&nbsp;nas? Zobacz, jakie grupy mają teraz nabór.</p>
+<a class="btn" href="/grupy/">Zobacz nasze grupy</a>
+</div>
+</div>
+<div class="dom" style="--k: 38%">
+<span class="dach tylko-ozdoba" style="background: #853E36" aria-hidden="true"></span>
+<div class="dom-f"><Zdjecie class="foto" src={modelDomku} alt="Mały drewniany model domku fińskiego stoi w słońcu na stole" style="object-position: 60% 60%" /></div>
+<div class="dom-t bez">
+<h3>Chcę założyć Wzajemnię u&nbsp;siebie</h3>
+<p>Dla bibliotek, domów kultury, innych instytucji i&nbsp;osób, które chcą otworzyć takie miejsce u&nbsp;siebie: szkolenia, wiedza i&nbsp;materiały do pobrania.</p>
+<a class="btn" href="/instytucje/">Szkolenia i&nbsp;wiedza</a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
 <section class="mis" aria-labelledby="misja">
 <div class="wrap sek">
 <h2 id="misja">Dobrostan <span class="b">budujemy razem</span></h2>
@@ -55,33 +99,6 @@ import '../styles/strony/glowna.css';
 </div>
 </section>
 
-<section aria-labelledby="drzwi">
-<div class="wrap" style="padding-bottom: clamp(76px, 8.4vw, 112px)">
-<h2 id="drzwi" style="text-align: center; margin-bottom: clamp(48px, 5vw, 72px)">Czego szukasz?</h2>
-<div class="drz">
-<div class="dom" style="--k: 62%">
-<span class="dach tylko-ozdoba" style="background: #6A4D8F" aria-hidden="true"></span>
-<div class="dom-f"><Zdjecie class="foto" src={spacerWOgrodzie} alt="Trzy osoby, widziane od tyłu, idą przez zielony ogród na Jazdowie" style="object-position: 50% 74%" /></div>
-<div class="dom-t lila">
-<h3>Interesuje mnie Wzajemnia na Jazdowie</h3>
-<p>Chcesz dołączyć do grupy albo założyć ją u&nbsp;nas? Zobacz, jakie grupy mają teraz nabór.</p>
-<a class="btn" href="/grupy">Zobacz nasze grupy</a>
-</div>
-</div>
-<div class="dom" style="--k: 38%">
-<span class="dach tylko-ozdoba" style="background: #853E36" aria-hidden="true"></span>
-<div class="dom-f"><Zdjecie class="foto" src={modelDomku} alt="Mały drewniany model domku fińskiego stoi w słońcu na stole" style="object-position: 60% 60%" /></div>
-<div class="dom-t bez">
-<h3>Chcę założyć Wzajemnię u&nbsp;siebie</h3>
-<p>Dla bibliotek, domów kultury, innych instytucji i&nbsp;osób, które chcą otworzyć takie miejsce u&nbsp;siebie: szkolenia, wiedza i&nbsp;materiały do pobrania.</p>
-<a class="btn" href="/instytucje">Szkolenia i&nbsp;wiedza</a>
-</div>
-</div>
-</div>
-
-</div>
-</section>
-
 <section aria-labelledby="czym" style="padding-bottom: clamp(76px, 8.4vw, 112px)">
 <div class="kon">
 <div class="kon-f"><Zdjecie class="foto" src={zeszyt} alt="Dłoń zapisuje kartkę w zeszycie na zielonym obrusie, obok flamastry" /></div>
@@ -89,7 +106,7 @@ import '../styles/strony/glowna.css';
 <h2 id="czym">Jak działają grupy we Wzajemni</h2>
 <p>W&nbsp;grupie spotykają się osoby z&nbsp;podobnym doświadczeniem, regularnie, w&nbsp;stałym miejscu i&nbsp;o&nbsp;stałej porze. Nie ma prowadzącego eksperta: wszyscy są tak samo odpowiedzialni za grupę.</p>
 <p>Na pierwszych spotkaniach grupa wspólnie spisuje kontrakt: co jest dla niej ważne i&nbsp;jak o&nbsp;siebie dba. Z&nbsp;czasem wiele grup robi też coś razem na Jazdowie.</p>
-<a class="btn2" href="/grupy" style="margin-top: 8px; font-size: 21px; min-height: 64px">Grupy, na które możesz przyjść</a>
+<a class="btn2" href="/grupy/" style="margin-top: 8px; font-size: 21px; min-height: 64px">Grupy, na które możesz przyjść</a>
 
 </div>
 </div>
@@ -142,23 +159,6 @@ import '../styles/strony/glowna.css';
 </div>
 </section>
 
-<section class="bez" aria-labelledby="buduj">
-<div class="wrap sek bud">
-<div>
-<Film odtworz="Odtwórz film: osoby z naszych grup opowiadają, co dają im spotkania. 3 minuty 21 sekund" opis="Film: osoby z naszych grup opowiadają, co dają im spotkania">
-<strong>Co daje grupa? Posłuchaj osób z&nbsp;naszych grup</strong>Film, 3 min 21 s
-</Film>
-
-</div>
-<div class="stos" style="gap: 24px">
-<h2 id="buduj">Buduj z&nbsp;nami świat bez samotności</h2>
-<p>Udział w&nbsp;grupach jest bezpłatny i&nbsp;chcemy, żeby tak zostało. Twoja wpłata pomaga utrzymać miejsca spotkań na Jazdowie i&nbsp;otwierać nowe grupy.</p>
-<a class="btn btn-zolty" href="/wesprzyj">Wesprzyj Wzajemnię</a>
-<a href="/wesprzyj#procent" style="font-weight: 800">Przekaż 1,5% podatku</a>
-</div>
-</div>
-</section>
-
 <section class="jaz" aria-labelledby="jazdow-h">
 <Zdjecie src={domekJazdow} alt="Szczyt drewnianego domku fińskiego wśród drzew, nad nim jasne niebo" sizes="100vw" />
 <div class="wrap">
@@ -174,10 +174,10 @@ import '../styles/strony/glowna.css';
 <div class="wrap">
 <div class="stos" style="gap: 12px">
 <h2 id="newsletter">Raz w&nbsp;miesiącu: nowe grupy i&nbsp;otwarte spotkania</h2>
-<p>Krótki list. Bez spamu, wypisujesz się jednym kliknięciem.</p>
+<p>Krótki list. Bez spamu, wypisujesz się, kiedy chcesz.</p>
 </div>
 <div>
-<Newsletter id="nl-mail" jezyk="pl" przyklad="twoj@adres.pl">Dziękujemy! Sprawdź skrzynkę i&nbsp;potwierdź zapis.</Newsletter>
+<Newsletter id="nl-mail" jezyk="pl" przyklad="twoj@adres.pl">Dziękujemy! Mamy Twój adres i&nbsp;wyślemy Ci najbliższy list.</Newsletter>
 
 </div>
 </div>

@@ -19,7 +19,7 @@ const biezaca = (klucz: KluczStrony) => (klucz === strona ? 'page' : undefined);
         sekcje.map((s) => (
           <div class="dd">
             <a href={adres(s.strona, jezyk)} aria-current={biezaca(s.strona)}>{s.tekst}</a>
-            <button type="button" class="dd-b" aria-label={`${s.tekst}: ${t.pokazPodstrony}`} aria-haspopup="true">
+            <button type="button" class="dd-b" aria-label={`${s.tekst}: ${t.pokazPodstrony}`} aria-expanded="false">
               <span class="strz" aria-hidden="true" />
             </button>
             <div class="dd-list">{s.podstrony.map((p) => <a href={p.adres}>{p.tekst}</a>)}</div>
@@ -56,6 +56,37 @@ const biezaca = (klucz: KluczStrony) => (klucz === strona ? 'page' : undefined);
 </header>
 
 <script>
+  // Rozwijane menu: mysz otwiera je najechaniem, klawiatura i dotyk przyciskiem, Escape zamyka.
+  const rozwijane = document.querySelectorAll<HTMLElement>('.dd');
+  function rozwin(dd: HTMLElement, tak: boolean) {
+    dd.classList.toggle('dd-on', tak);
+    dd.querySelector('.dd-b')?.setAttribute('aria-expanded', String(tak));
+  }
+  rozwijane.forEach((dd) => {
+    dd.querySelector('.dd-b')?.addEventListener('click', () => rozwin(dd, !dd.classList.contains('dd-on')));
+    dd.addEventListener('focusout', (e) => {
+      if (dd.contains(e.relatedTarget as Node | null)) return;
+      rozwin(dd, false);
+      dd.classList.remove('dd-off');
+    });
+    dd.addEventListener('mouseleave', () => {
+      rozwin(dd, false);
+      dd.classList.remove('dd-off');
+    });
+  });
+  document.addEventListener('pointerdown', (e) => {
+    rozwijane.forEach((dd) => !dd.contains(e.target as Node) && rozwin(dd, false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    rozwijane.forEach((dd) => {
+      if (!dd.matches(':hover, .dd-on, :focus-within')) return;
+      if (dd.querySelector('.dd-list')!.contains(document.activeElement)) (dd.querySelector<HTMLElement>('.dd-b') ?? dd.querySelector('a')!).focus();
+      rozwin(dd, false);
+      dd.classList.add('dd-off');
+    });
+  });
+
   const przycisk = document.querySelector<HTMLButtonElement>('.men-btn')!;
   const menu = document.getElementById('menu')!;
 

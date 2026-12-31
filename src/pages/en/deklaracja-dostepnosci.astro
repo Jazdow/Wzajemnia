@@ -1,0 +1,91 @@
+---
+import { deklaracja as d, slownie } from '../../data/dostepnosc';
+import Strona from '../../layouts/Strona.astro';
+import '../../styles/strony/regulamin.css';
+---
+
+{/* Identyfikatory `a11y-…` i część zdań narzuca wzór rządowy. Nie zmieniaj ich. */}
+<Strona jezyk="en" strona="deklaracja" tytul="Accessibility statement | Wzajemnia" opis="How people with disabilities can use wzajemnia.pl.">
+<section class="bez">
+<div class="wrap reg-n">
+<p class="okr"><a href="/en/">Home</a> / Accessibility statement</p>
+<h1>Accessibility statement</h1>
+<p class="lead">How people with disabilities can use wzajemnia.pl.</p>
+</div>
+</section>
+
+<div class="wrap sek reg">
+<section id="a11y-wstep">
+<p><span id="a11y-podmiot">Związek Stowarzyszeń Wolny Jazdów</span> is committed to making its website accessible in accordance with the Polish Act of 4 April 2019 on the digital accessibility of websites and mobile applications of public sector bodies.</p>
+<p>This accessibility statement applies to <a id="a11y-url" href="https://wzajemnia.pl">wzajemnia.pl</a>. The Association runs Wzajemnia.</p>
+{d.publikacja && <p>Website published on: <time id="a11y-data-publikacja" datetime={d.publikacja}>{slownie(d.publikacja, 'en')}</time></p>}
+{d.aktualizacja && <p>Last major update: <time id="a11y-data-aktualizacja" datetime={d.aktualizacja}>{slownie(d.aktualizacja, 'en')}</time></p>}
+</section>
+<section aria-labelledby="stan">
+<h2 id="stan">Compliance status</h2>
+<p id="a11y-status">This website is partially compliant with the annex to the Act of 4 April 2019 on the digital accessibility of websites and mobile applications of public sector bodies, due to the non-compliances and exemptions listed below.</p>
+</section>
+<section aria-labelledby="niedostepne">
+<h2 id="niedostepne">Non-accessible content</h2>
+<h3>Non-compliance with the annex</h3>
+<ul>
+<li>The film on the home page has no audio description. It has captions, and below the film you can read its text with a description of what is shown.</li>
+<li>The two PDF guides on the “Start your own” page have no tags for screen readers. They are in Polish. Write to us if you need their content in another form.</li>
+</ul>
+<h3>Content not covered by the Act</h3>
+<ul>
+<li>The map of cities and the map showing how to get here. We also give the address, stops and contacts as text.</li>
+<li>Websites and forms of other companies that we link to, such as Google Forms and Facebook. We cannot change how accessible they are. If a sign-up form is difficult for you, sign up by email.</li>
+</ul>
+</section>
+<section aria-labelledby="ulatwienia">
+<h2 id="ulatwienia">Accessibility features</h2>
+<ul>
+<li>The “Accessibility” button at the top of every page makes the text larger, turns on high contrast and underlines links.</li>
+<li>You can use the whole website with a keyboard. The first link takes you straight to the content.</li>
+<li>Animations are off if you have set this in your system. You can stop the moving logos with a button.</li>
+</ul>
+<h3>Keyboard shortcuts</h3>
+<p>The website has no shortcuts of its own. Standard browser shortcuts work.</p>
+</section>
+<section aria-labelledby="przygotowanie">
+<h2 id="przygotowanie">Preparation of this statement</h2>
+{d.sporzadzenie && <p>This statement was prepared on: <time id="a11y-data-sporzadzenie" datetime={d.sporzadzenie}>{slownie(d.sporzadzenie, 'en')}</time></p>}
+{d.przeglad && <p>This statement was last reviewed on: <time id="a11y-data-przeglad" datetime={d.przeglad}>{slownie(d.przeglad, 'en')}</time></p>}
+<p id="a11y-ocena">This statement is based on a self-assessment carried out by the public sector body.</p>
+<p>We checked all pages with axe-core. We manually checked keyboard use, visible focus, zoom, text spacing and image descriptions. People who use screen readers every day have not tested the website yet.</p>
+</section>
+<section aria-labelledby="kontakt-dostepnosc">
+<h2 id="kontakt-dostepnosc">Feedback and contact information</h2>
+<p>Is something on this website not accessible to you? Write to <span id="a11y-kontakt">the Wzajemnia team</span>: <a id="a11y-email" href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>.</p>
+{d.telefon && <p>Phone: <a id="a11y-telefon" href={`tel:${d.telefon.replaceAll(' ', '')}`}>{d.telefon}</a></p>}
+<p>Address: Związek Stowarzyszeń Wolny Jazdów, ul. Jazdów 10/5, 00-467 Warszawa, Poland.</p>
+<p>Please tell us:</p>
+<ul>
+<li>your contact details and how you would like us to reply,</li>
+<li>the address of the page with the problem,</li>
+<li>what the problem is and what form would be convenient for you.</li>
+</ul>
+<div id="a11y-procedura">
+<h3>Requests and complaints</h3>
+<p>We will reply as soon as we can, within 7 days of your request at the latest.</p>
+<p>If we need more time, we will tell you why and give you a new date. It will be no later than 2 months after your request.</p>
+<p>If we cannot fix the content, we will offer you another way to access it.</p>
+<p>If we refuse, or if our offer does not suit you, you can complain to the board of the Association: <a href="mailto:wolny@jazdow.pl">wolny@jazdow.pl</a> or by letter to the address above. You can also contact the <a href="https://bip.brpo.gov.pl/" target="_blank" rel="noopener">Polish Commissioner for Human Rights</a>.</p>
+</div>
+</section>
+<section aria-labelledby="pozostale">
+<h2 id="pozostale">Other information</h2>
+<div id="a11y-architektura">
+<h3>Accessibility of the building</h3>
+<p>The Association and Wzajemnia are based in the Sołectwo house, ul. Jazdów 10/5, 00-467 Warszawa. It is a wooden house from the 1940s.</p>
+<p>Several houses at Jazdów are accessible: you can enter them in a wheelchair and they have a toilet for people with disabilities. If you need this, we will organise the meeting in one of them.</p>
+<p>Before your first visit, write to <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a> and tell us what you need, for example step-free access. We will describe what the place is like. Directions and stops are on the <a href="/en/kontakt/#dojazd">Contact</a> page.</p>
+</div>
+<div id="a11y-komunikacja">
+<h3>Communication</h3>
+<p>You can write to us by email or with the <a href="/en/kontakt/">contact form</a>. If you need a Polish Sign Language interpreter, write to <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a> before the meeting. We will work out what is possible.</p>
+</div>
+</section>
+</div>
+</Strona>

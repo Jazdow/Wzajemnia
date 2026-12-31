@@ -1,0 +1,91 @@
+---
+import { deklaracja as d, slownie } from '../../data/dostepnosc';
+import Strona from '../../layouts/Strona.astro';
+import '../../styles/strony/regulamin.css';
+---
+
+{/* Identyfikatory `a11y-…` i część zdań narzuca wzór rządowy. Nie zmieniaj ich. */}
+<Strona jezyk="ua" strona="deklaracja" tytul="Декларація доступності | Wzajemnia" opis="Як сайтом wzajemnia.pl можуть користуватися люди з інвалідністю.">
+<section class="bez">
+<div class="wrap reg-n">
+<p class="okr"><a href="/ua/">Головна сторінка</a> / Декларація доступності</p>
+<h1>Декларація доступності</h1>
+<p class="lead">Як сайтом wzajemnia.pl можуть користуватися люди з&nbsp;інвалідністю.</p>
+</div>
+</section>
+
+<div class="wrap sek reg">
+<section id="a11y-wstep">
+<p><span id="a11y-podmiot">Związek Stowarzyszeń Wolny Jazdów</span> зобов’язується забезпечити доступність свого сайту відповідно до польського закону від 4 квітня 2019 року про цифрову доступність сайтів і&nbsp;мобільних застосунків публічних установ.</p>
+<p>Декларація доступності стосується сайту <a id="a11y-url" href="https://wzajemnia.pl">wzajemnia.pl</a>. Wzajemnia веде ця Спілка.</p>
+{d.publikacja && <p>Дата публікації сайту: <time id="a11y-data-publikacja" datetime={d.publikacja}>{slownie(d.publikacja, 'ua')}</time></p>}
+{d.aktualizacja && <p>Дата останнього суттєвого оновлення: <time id="a11y-data-aktualizacja" datetime={d.aktualizacja}>{slownie(d.aktualizacja, 'ua')}</time></p>}
+</section>
+<section aria-labelledby="stan">
+<h2 id="stan">Стан цифрової доступності</h2>
+<p id="a11y-status">Цей сайт частково відповідає додатку до закону від 4 квітня 2019 року про цифрову доступність сайтів і&nbsp;мобільних застосунків публічних установ через невідповідності та винятки, перелічені нижче.</p>
+</section>
+<section aria-labelledby="niedostepne">
+<h2 id="niedostepne">Недоступний вміст</h2>
+<h3>Невідповідність додатку</h3>
+<ul>
+<li>Фільм на головній сторінці не має аудіодескрипції. Він має субтитри, а&nbsp;під фільмом є його текст з&nbsp;описом того, що видно.</li>
+<li>Два посібники PDF на сторінці «Відкрити у&nbsp;себе» не мають позначок для програм читання з&nbsp;екрана. Вони польською мовою. Напишіть нам, якщо вам потрібен їхній зміст в&nbsp;іншій формі.</li>
+</ul>
+<h3>Вміст, на який закон не поширюється</h3>
+<ul>
+<li>Мапа міст і&nbsp;мапа проїзду. Адресу, зупинки й&nbsp;контакти ми подаємо також текстом.</li>
+<li>Сайти й&nbsp;форми інших компаній, на які ведуть наші посилання, наприклад Google Forms і&nbsp;Facebook. Ми не впливаємо на їхню доступність. Якщо форма запису для вас незручна, запишіться електронною поштою.</li>
+</ul>
+</section>
+<section aria-labelledby="ulatwienia">
+<h2 id="ulatwienia">Зручності на сайті</h2>
+<ul>
+<li>Кнопка «Доступність» угорі кожної сторінки збільшує текст, вмикає високий контраст і&nbsp;підкреслює посилання.</li>
+<li>Усім сайтом можна користуватися з&nbsp;клавіатури. Перше посилання веде одразу до змісту.</li>
+<li>Анімації вимикаються, якщо так налаштовано у&nbsp;вашій системі. Рухомі логотипи можна зупинити кнопкою.</li>
+</ul>
+<h3>Клавіатурні скорочення</h3>
+<p>Сайт не має власних скорочень. Працюють стандартні скорочення браузера.</p>
+</section>
+<section aria-labelledby="przygotowanie">
+<h2 id="przygotowanie">Підготовка декларації</h2>
+{d.sporzadzenie && <p>Декларацію складено: <time id="a11y-data-sporzadzenie" datetime={d.sporzadzenie}>{slownie(d.sporzadzenie, 'ua')}</time></p>}
+{d.przeglad && <p>Дата останнього перегляду декларації: <time id="a11y-data-przeglad" datetime={d.przeglad}>{slownie(d.przeglad, 'ua')}</time></p>}
+<p id="a11y-ocena">Декларацію складено на підставі самооцінки, яку провела публічна установа.</p>
+<p>Усі сторінки ми перевірили програмою axe-core. Вручну перевірили роботу з&nbsp;клавіатури, видимість фокуса, збільшення, інтервали в&nbsp;тексті та описи фото. Люди, які щодня користуються програмами читання з&nbsp;екрана, сайт ще не тестували.</p>
+</section>
+<section aria-labelledby="kontakt-dostepnosc">
+<h2 id="kontakt-dostepnosc">Зворотний зв’язок і&nbsp;контактні дані</h2>
+<p>Щось на сайті для вас недоступне? Напишіть <span id="a11y-kontakt">команді Wzajemnia</span>: <a id="a11y-email" href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>.</p>
+{d.telefon && <p>Телефон: <a id="a11y-telefon" href={`tel:${d.telefon.replaceAll(' ', '')}`}>{d.telefon}</a></p>}
+<p>Адреса: Związek Stowarzyszeń Wolny Jazdów, ul. Jazdów 10/5, 00-467 Warszawa.</p>
+<p>У&nbsp;повідомленні вкажіть:</p>
+<ul>
+<li>свої контактні дані та як вам відповісти,</li>
+<li>адресу сторінки, на якій є проблема,</li>
+<li>у&nbsp;чому полягає проблема і&nbsp;яка форма була б для вас зручною.</li>
+</ul>
+<div id="a11y-procedura">
+<h3>Розгляд звернень і&nbsp;скарг</h3>
+<p>Ми відповімо якнайшвидше, щонайпізніше протягом 7 днів від звернення.</p>
+<p>Якщо нам потрібно більше часу, ми пояснимо чому й&nbsp;назвемо новий термін. Він не перевищить 2 місяців від звернення.</p>
+<p>Якщо ми не можемо виправити певний вміст, запропонуємо інший спосіб доступу до нього.</p>
+<p>Якщо ми відмовимо або наша пропозиція вам не підійде, ви можете подати скаргу до правління Спілки: <a href="mailto:wolny@jazdow.pl">wolny@jazdow.pl</a> або листом на адресу вище. Ви також можете звернутися до <a href="https://bip.brpo.gov.pl/" target="_blank" rel="noopener">Уповноваженого з&nbsp;прав людини</a> у&nbsp;Польщі.</p>
+</div>
+</section>
+<section aria-labelledby="pozostale">
+<h2 id="pozostale">Інша інформація</h2>
+<div id="a11y-architektura">
+<h3>Архітектурна доступність</h3>
+<p>Спілка та Wzajemnia розташовані в&nbsp;будиночку Sołectwo, ul. Jazdów 10/5, 00-467 Warszawa. Це дерев’яний будиночок сорокових років.</p>
+<p>Кілька будиночків на Яздові доступні: до них можна заїхати на візку, і&nbsp;в&nbsp;них є туалет для людей з&nbsp;інвалідністю. Якщо вам це потрібно, ми організуємо зустріч у&nbsp;такому будиночку.</p>
+<p>Перед першим візитом напишіть на <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a>, що вам потрібно, наприклад вхід без порога. Ми опишемо, як усе виглядає на місці. Проїзд і&nbsp;зупинки є на сторінці <a href="/ua/kontakt/#dojazd">Контакт</a>.</p>
+</div>
+<div id="a11y-komunikacja">
+<h3>Комунікаційно-інформаційна доступність</h3>
+<p>Ви можете писати нам електронною поштою та через <a href="/ua/kontakt/">контактну форму</a>. Якщо вам потрібен перекладач польської жестової мови, напишіть на <a href="mailto:wzajemnia@jazdow.pl">wzajemnia@jazdow.pl</a> перед зустріччю. Ми з’ясуємо, що можливо.</p>
+</div>
+</section>
+</div>
+</Strona>

@@ -47,10 +47,13 @@ const logotypy = [
     </div>
     <div class="noty">{t.noty.map((n) => <span set:html={n} />)}</div>
     <div class="linki">
-      {/* Do uzupełnienia, gdy powstaną obie podstrony. */}
-      <a href="#">{t.prywatnosc}</a>
-      <a href="#">{t.deklaracja}</a>
+      <a href={adres('prywatnosc', jezyk)}>{t.prywatnosc}</a>
+      <a href={adres('deklaracja', jezyk)}>{t.deklaracja}</a>
       <a href={adres('projekty', jezyk)}>{t.sprawozdania}</a>
+      <a href={adres('regulamin', jezyk)}>{t.regulamin}</a>
+      <a href={adres('licencja', jezyk)}>{t.licencja}</a>
+      {/* Link i jego treść to warunek darmowego planu Netlify dla projektów open source. */}
+      <a href="https://www.netlify.com" lang="en">This site is powered by Netlify</a>
     </div>
   </div>
 </footer>

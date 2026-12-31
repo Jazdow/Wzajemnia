@@ -213,7 +213,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla osób z doświadczeniem kryzysu psychicznego.',
       opis: 'Nieformalna grupa, która od lat wspiera swoich członków i działa na rzecz innych osób w kryzysie. Na zimę zawiesza spotkania na Jazdowie.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -222,7 +222,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla osób w wieku 40 do 60 lat.',
       opis: 'O tym, jak wygląda druga połowa życia: o zmianach, o sensie, o nowych kierunkach. I o wspólnym spędzaniu czasu.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -231,7 +231,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla kobiet z ADHD i AuDHD.',
       opis: 'O codzienności z ADHD i AuDHD, o tym, co pomaga, i o tym, czego nie widać z zewnątrz.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -240,7 +240,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla dorosłych z ADHD i AuDHD.',
       opis: 'Spotykamy się, żeby ułożyć się ze swoją diagnozą, w sercu i w rozumie. Są tu osoby z oficjalną diagnozą i takie, które dopiero coś podejrzewają.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -249,7 +249,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla dorosłych z ADHD i AuDHD.',
       opis: 'Dzielimy się tym, co przyniósł tydzień, i szukamy praktycznych sposobów na codzienność: od organizacji pracy po radzenie sobie z emocjami.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -258,7 +258,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Chór kobiet z Białorusi.',
       opis: 'Spotykamy się, żeby śpiewać białoruskie pieśni ludowe, słuchać siebie nawzajem i wspierać się w życiu na emigracji.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -267,7 +267,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Wspólne szycie i rozmowa dla osób queerowych.',
       opis: 'Wspólne szycie i rozmowa w bezpiecznym gronie.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
     {
       ton: 't-zam',
@@ -276,7 +276,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Dla osób działających społecznie.',
       opis: 'Wzajemne wsparcie osób, które działają na rzecz zmiany i chcą przy tym zadbać o siebie.',
       przycisk: 'Zostaw kontakt',
-      adres: '/kontakt',
+      adres: '/kontakt/',
     },
   ],
   en: [
@@ -287,7 +287,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For people who have experienced a mental health crisis.',
       opis: 'An informal group that has supported its members for years and works for other people in crisis. It pauses its meetings at Jazdów for the winter.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -296,7 +296,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For people aged 40 to 60.',
       opis: 'About what the second half of life looks like: change, meaning, new directions. And about spending time together.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -305,7 +305,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For women with ADHD and AuDHD.',
       opis: 'About everyday life with ADHD and AuDHD, about what helps, and about what others cannot see.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -314,7 +314,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For adults with ADHD and AuDHD.',
       opis: 'We meet to come to terms with our diagnosis, in our hearts and in our minds. Some of us have an official diagnosis, others are only beginning to suspect something.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -323,7 +323,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For adults with ADHD and AuDHD.',
       opis: 'We share what the week has brought and look for practical ways to handle everyday life: from organising work to dealing with emotions.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -332,7 +332,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'A choir of women from Belarus.',
       opis: 'We meet to sing Belarusian folk songs, listen to each other and support one another in life away from home.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -341,7 +341,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Sewing and conversation for queer people.',
       opis: 'Sewing and conversation in safe company.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
     {
       ton: 't-zam',
@@ -350,7 +350,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'For people active in social causes.',
       opis: 'Mutual support for people who work for change and want to take care of themselves along the way.',
       przycisk: 'Leave your contact details',
-      adres: '/en/kontakt',
+      adres: '/en/kontakt/',
     },
   ],
   ua: [
@@ -361,7 +361,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для людей, які пережили психічну кризу.',
       opis: 'Неформальна група, яка роками підтримує своїх учасників і діє для інших людей у кризі. На зиму вона призупиняє зустрічі на Яздові.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -370,7 +370,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для людей віком від 40 до 60 років.',
       opis: 'Про те, якою є друга половина життя: про зміни, про сенс, про нові напрямки. І про спільний час.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -379,7 +379,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для жінок із РДУГ (ADHD) та AuDHD.',
       opis: 'Про щоденне життя з РДУГ та AuDHD, про те, що допомагає, і про те, чого не видно зовні.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -388,7 +388,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для дорослих із РДУГ (ADHD) та AuDHD.',
       opis: 'Ми зустрічаємося, щоб прийняти свій діагноз, серцем і розумом. Тут є люди з офіційним діагнозом і ті, хто лише щось підозрює.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -397,7 +397,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для дорослих із РДУГ (ADHD) та AuDHD.',
       opis: 'Ділимося тим, що приніс тиждень, і шукаємо практичні способи для щоденного життя: від організації роботи до того, як давати раду емоціям.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -406,7 +406,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Хор жінок із Білорусі.',
       opis: 'Ми зустрічаємося, щоб співати білоруських народних пісень, слухати одна одну і підтримувати в житті на еміграції.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -415,7 +415,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Спільне шиття та розмови для квір-людей.',
       opis: 'Спільне шиття та розмови в безпечному колі.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
     {
       ton: 't-zam',
@@ -424,7 +424,7 @@ export const grupyZamkniete: Record<Jezyk, Grupa[]> = {
       krotko: 'Для людей, які займаються громадською діяльністю.',
       opis: 'Взаємна підтримка людей, які діють заради змін і хочуть при цьому подбати про себе.',
       przycisk: 'Залишити контакт',
-      adres: '/ua/kontakt',
+      adres: '/ua/kontakt/',
     },
   ],
 };
