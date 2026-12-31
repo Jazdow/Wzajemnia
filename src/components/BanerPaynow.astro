@@ -1,0 +1,25 @@
+---
+import baner from '../assets/platnosci/paynow.webp';
+import banerTelefon from '../assets/platnosci/paynow-telefon.webp';
+import type { Jezyk } from '../i18n/jezyki';
+
+/** Baner Paynow z logotypami banków i kart. Na telefonie logotypy są ułożone w kilku rzędach. */
+interface Props { jezyk: Jezyk }
+const { jezyk } = Astro.props;
+const banki = 'mBank, Alior Bank, Erste, Millennium, Nest Bank, BNP Paribas, Toyota Bank, ING, BOŚ Bank, Crédit Agricole, VeloBank, PKO, Plus Bank, Bank Pocztowy, Bank Pekao, Bank Nowy, Citi Handlowy, Inteligo, SGB Bank, Bank BPS';
+const opis = {
+  pl: `Logotypy: Paynow, BLIK, ${banki}, Google Pay, Apple Pay, Mastercard i Visa.`,
+  en: `Logos: Paynow, BLIK, ${banki}, Google Pay, Apple Pay, Mastercard and Visa.`,
+  ua: `Логотипи: Paynow, BLIK, ${banki}, Google Pay, Apple Pay, Mastercard і Visa.`,
+}[jezyk];
+---
+
+<picture class="paynow">
+  <source media="(max-width: 700px)" srcset={encodeURI(banerTelefon.src)} width={banerTelefon.width} height={banerTelefon.height} />
+  <img src={baner.src} width={baner.width} height={baner.height} alt={opis} loading="lazy" decoding="async" />
+</picture>
+
+<style>
+  .paynow { display: block; margin-top: 18px; }
+  .paynow img { display: block; width: 100%; height: auto; background: #fff; }
+</style>
