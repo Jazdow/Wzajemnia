@@ -29,29 +29,13 @@ npm run build    # gotowa strona w katalogu dist/
 Zmianę w treści trzeba wprowadzić w trzech językach. Podstrony mają w każdym języku tę samą
 nazwę, np. `/grupy/`, `/en/grupy/`, `/ua/grupy/`.
 
-## Formularze
+## Formularze i wdrożenie
 
-Kontakt i newsletter obsługuje Netlify Forms (formularze `kontakt` i `newsletter`, pole `jezyk`
-ma wartość `pl`, `en` albo `ua`). Lokalnie formularz niczego nie wysyła, tylko pokazuje komunikat
-z adresem e-mail. Tak samo działa na Netlify, dopóki nie włączysz wykrywania formularzy.
+Stronę hostuje Netlify. Ustawienia budowania są w `netlify.toml`, a każda zmiana w głównej gałęzi
+wdraża stronę od nowa.
 
-1. W panelu Netlify: Forms → Enable form detection. Potem wdróż stronę jeszcze raz.
-2. Forms → Submission notifications → Add notification: dodaj adres, na który mają przychodzić
-   zgłoszenia, i potwierdź go w mailu od Netlify.
-3. Wyślij próbne zgłoszenie z obu formularzy. Zaglądaj też do „Spam submissions”.
-
-Netlify tylko zbiera adresy na newsletter. Nie wysyła listów ani maila z potwierdzeniem zapisu.
-Zgłoszenia usuwaj zgodnie z polityką prywatności: wiadomości do 12 miesięcy od zakończenia sprawy,
-adresy po wypisaniu się.
-
-Formularz wpłat (`src/components/Wplata.astro`) jest zablokowany i ma komunikat, że wkrótce
-będzie aktywny. Po podłączeniu bramki płatności zmień w tym pliku `AKTYWNY` na `true`.
-
-## Wdrożenie: GitHub i Netlify
-
-1. W panelu Netlify: Add new project → Import an existing project → wybierz repozytorium z GitHuba.
-2. Komendy budowania nie wpisuj: jest w `netlify.toml` razem z folderem `dist` i wersją Node.
-3. Każda zmiana w głównej gałęzi repozytorium wdraża stronę od nowa.
+Formularz kontaktowy i zapis na newsletter obsługuje Netlify Forms. Lokalnie niczego nie wysyłają,
+tylko pokazują komunikat z adresem e-mail.
 
 ## Kodeks postępowania
 
