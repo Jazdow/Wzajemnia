@@ -1,9 +1,8 @@
 # Kodeks postępowania / Code of Conduct
 
-W tym projekcie obowiązuje **Polityka Ochrony Dobrostanu** Związku Stowarzyszeń Wolny Jazdów
-(w Polityce: Partnerstwo Otwarty Jazdów, POJ), który prowadzi Wzajemnię. Dotyczy ona
-przeciwdziałania przemocy, dyskryminacji, molestowaniu seksualnemu i mobbingowi. Przyjęto ją
-26 września 2024 r.
+W tym projekcie obowiązuje **Polityka Ochrony Dobrostanu** Związku Stowarzyszeń Wolny Jazdów,
+który prowadzi Wzajemnię. Dotyczy ona przeciwdziałania przemocy, dyskryminacji, molestowaniu
+seksualnemu i mobbingowi. Przyjęto ją 26 września 2024 r.
 
 **Pełny tekst:** https://jazdow.pl/polityka-ochrony-dobrostanu/
 
@@ -29,8 +28,7 @@ rozdział IV Polityki.
 ## English
 
 This project follows the **Polityka Ochrony Dobrostanu** (Welfare Protection Policy) of Związek
-Stowarzyszeń Wolny Jazdów (called Partnerstwo Otwarty Jazdów in the policy), the organisation that
-runs Wzajemnia. It is a policy against violence, discrimination, sexual harassment and workplace
+Stowarzyszeń Wolny Jazdów, the organisation that runs Wzajemnia. It is a policy against violence, discrimination, sexual harassment and workplace
 bullying, adopted on 26 September 2024. It applies to everyone employed by or cooperating with the
 organisation, including volunteers. The same standards apply to conversations around this project:
 issues, comments and pull requests.

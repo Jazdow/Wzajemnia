@@ -53,19 +53,6 @@ będzie aktywny. Po podłączeniu bramki płatności zmień w tym pliku `AKTYWNY
 2. Komendy budowania nie wpisuj: jest w `netlify.toml` razem z folderem `dist` i wersją Node.
 3. Każda zmiana w głównej gałęzi repozytorium wdraża stronę od nowa.
 
-## Przed startem
-
-- Podłącz domenę `wzajemnia.pl` w panelu Netlify: Domain management → Add a domain.
-  Ten sam adres jest wpisany w `astro.config.mjs` (`site`).
-- W `src/data/dostepnosc.ts` wpisz telefon do spraw dostępności i popraw datę publikacji,
-  jeśli strona ruszy innego dnia niż 31 grudnia 2026 r.
-  Deklarację przeglądaj co roku do 31 marca i po każdej dużej zmianie strony.
-- Sprawdź napisy do filmu (`src/data/napisy/`). Z tych samych plików powstaje tekst pod filmem.
-- Zanim uruchomisz płatności, wysyłkę newslettera, statystyki (także te w Netlify) albo osadzone
-  filmy, popraw politykę prywatności (`polityka-prywatnosci.astro`, trzy języki): dopisz firmy.
-- Włącz formularze (sekcja „Formularze”) i podłącz bramkę płatności. Wpisz wtedy dane operatora i formy
-  płatności do regulaminu darowizn (`regulamin-darowizn.astro`, trzy języki, § 2 i § 3).
-
 ## Kodeks postępowania
 
 W projekcie obowiązuje Polityka Ochrony Dobrostanu. Skrót i kontakt do zgłoszeń są
